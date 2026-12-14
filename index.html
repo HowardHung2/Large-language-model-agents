@@ -85,7 +85,7 @@ nav.bar .tg{flex:none;min-width:64px}
 </div>
 </div>
 <div class="chart" aria-label="Accuracy by tool configuration">
-<h3><span class="en">Accuracy on the 10 hardest calculators (Table 3)</span><span class="zh">10 個最難計算器的準確率（Table 3）</span></h3>
+<h3><span class="en">Accuracy on 10 difficult calculators (Table 3)</span><span class="zh">10 個高難度計算器的準確率（Table 3）</span></h3>
 <p class="sub"><span class="en">1,000 vignettes per bar. Red = task-specific tools (OpenMedCalc).</span><span class="zh">每條長條 1,000 題病例。紅色 = 專用工具（OpenMedCalc）。</span></p>
 <div id="heroBars"></div>
 <p class="foot"><span class="en">Source: Table 3 of the paper, counts of correct answers out of 1,000.</span><span class="zh">資料來源：論文 Table 3，每組 1,000 題中的答對數。</span></p>
@@ -134,8 +134,8 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <div class="pipe en"><span>50 MDCalc calculators</span><i>→</i><span>48 (2 obsolete)</span><i>→</i><span>5 vignettes each</span><i>→</i><span>212 scorable answers</span><i>→</i><span>66% correct</span></div>
 <div class="pipe zh"><span>50 個 MDCalc 計算器</span><i>→</i><span>48 個（2 個已過時）</span><i>→</i><span>每個 5 題病例</span><i>→</i><span>212 個可評分答案</span><i>→</i><span>66% 正確</span></div></div>
 <div><h3><span class="en">Part 2 · Focused analysis</span><span class="zh">第二部分 · 聚焦分析</span></h3>
-<p class="en">The 10 lowest-scoring calculators were turned into 1,000 templated vignettes and given to 10 agents: 2 LLMs (LLaMa-3.1-70B, GPT-4o) × 5 tool configurations.</p>
-<p class="zh">把得分最低的 10 個計算器做成 1,000 題範本化病例，交給 10 個 agent：2 個 LLM（LLaMa-3.1-70B、GPT-4o）× 5 種工具配置。</p>
+<p class="en">Ten calculators were chosen from the lowest-scoring ones, with some attention to diversity, then turned into 1,000 templated vignettes and given to 10 agents: 2 LLMs (LLaMa-3.1-70B, GPT-4o) × 5 tool configurations.</p>
+<p class="zh">從得分最低的計算器中選出 10 個（兼顧多樣性），做成 1,000 題範本化病例，交給 10 個 agent：2 個 LLM（LLaMa-3.1-70B、GPT-4o）× 5 種工具配置。</p>
 <div class="pipe en"><span>10 calculators × 100</span><i>→</i><span>1,000 vignettes</span><i>→</i><span>× 10 arms</span><i>→</i><span>10,000 trials</span><i>→</i><span>GEE + Holm</span></div>
 <div class="pipe zh"><span>10 個計算器 × 100</span><i>→</i><span>1,000 題病例</span><i>→</i><span>× 10 組（arm）</span><i>→</i><span>10,000 次試驗</span><i>→</i><span>GEE + Holm</span></div></div>
 </div>
@@ -321,8 +321,8 @@ $$\underbrace{50}_{\text{MDCalc top}}-\underbrace{2}_{\text{obsolete}}=48,\qquad
 <div><div class="out">89% <small><span class="en">descriptive tasks correct</span><span class="zh">descriptive 任務正確</span></small></div><p class="en">e.g. anion gap, BMI, creatinine clearance: few inputs, well-known formula.</p><p class="zh">例如 anion gap、BMI、肌酸酐清除率：輸入少、公式廣為人知。</p></div>
 <div><div class="out" style="color:var(--red)">39% <small><span class="en">predictive tasks correct</span><span class="zh">predictive 任務正確</span></small></div><p class="en">e.g. SOFA, Caprini, ARISCAT: many criteria with weights derived from regression models.</p><p class="zh">例如 SOFA、Caprini、ARISCAT：條件多，權重來自迴歸模型。</p></div>
 </div>
-<p class="en">Six tasks had zero correct answers and 17 had all five correct. Errors were not random noise but concentrated in calculators with many \((c_k,w_k)\) pairs, which is why the 10 hardest became the focused test set.</p>
-<p class="zh">有 6 個任務全錯，17 個任務 5 次全對。錯誤不是隨機雜訊，而是集中在有很多 \((c_k,w_k)\) 組合的計算器，這也是最難的 10 個被選為聚焦測試集的原因。</p>
+<p class="en">Six tasks had zero correct answers and 17 had all five correct. Errors were not random noise but concentrated in calculators with many \((c_k,w_k)\) pairs. The authors then chose 10 of the lowest-performing calculators as the focused test set.</p>
+<p class="zh">有 6 個任務全錯，17 個任務 5 次全對。錯誤不是隨機雜訊，而是集中在有很多 \((c_k,w_k)\) 組合的計算器。作者再從表現最差的計算器中選出 10 個，作為聚焦測試集。</p>
 </div>
 </section>
 
