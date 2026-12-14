@@ -174,6 +174,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <div class="wrap">
 <span class="kp">KP 2–3 · <span class="en">Background</span><span class="zh">背景</span></span>
 <h2>Why a language model miscounts<span class="hz">為什麼語言模型會算錯</span></h2>
+<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">The authors first ask why LLMs miscount and what has been tried. Each earlier method solves part of the problem.</span><span class="zh">故事從「LLM 為什麼會算錯」開始。過去的每種方法，都只解決了一部分問題。</span></div>
 <p class="en">The paper states that even sophisticated models do poorly at single-digit addition, but it does not explain why. The next two knowledge points supply that mechanism, because it explains every later result: tools help precisely because they take arithmetic away from the next-token predictor.</p>
 <p class="zh">論文指出即使是很強的模型，個位數加法也會出錯，但沒有解釋原因。接下來兩個知識點補上這個機制，因為它能解釋後面所有結果：工具之所以有效，正是因為它把算術從「預測下一個 token」的模型手上拿走。</p>
 
@@ -198,6 +199,16 @@ $$\mathbf z_t=W\mathbf h_t+\mathbf b,\qquad P(x_t=i\mid x_{&lt;t})=\frac{e^{z_{t
 <div class="box"><b class="h">Retrieval (RAG)</b><span class="en">Paste the most relevant document into the prompt. Fixes missing knowledge (criteria, point values) but the model still adds the points itself.</span><span class="zh">把最相關的文件貼進提示。可補足缺漏的知識（評分項目、配分），但加總仍由模型自己做。</span></div>
 <div class="box"><b class="h">Tools (agents)</b><span class="en">The model emits a structured call, an external program computes, the result returns as text. Arithmetic leaves the network entirely.</span><span class="zh">模型輸出結構化的呼叫，由外部程式計算，結果以文字傳回。算術完全離開神經網路。</span></div>
 </div>
+<span class="src d">Derived: comparison</span>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Method</span><span class="zh">方法</span></th><th><span class="en">What it changes</span><span class="zh">改變了什麼</span></th><th><span class="en">What is still left to the LLM</span><span class="zh">仍要靠 LLM 的部分</span></th><th><span class="en">Like an exam where…</span><span class="zh">好比考試時…</span></th></tr></thead>
+<tbody>
+<tr><td>CoT</td><td><span class="en">How the question is asked</span><span class="zh">提問方式</span></td><td><span class="en">Knowing the rules, and the arithmetic</span><span class="zh">記得規則、自己計算</span></td><td><span class="en">you must show your working</span><span class="zh">要求寫出計算過程</span></td></tr>
+<tr><td>RAG</td><td><span class="en">Adds the missing knowledge</span><span class="zh">補上缺少的知識</span></td><td><span class="en">The arithmetic</span><span class="zh">自己計算</span></td><td><span class="en">you may open the book</span><span class="zh">可以翻書</span></td></tr>
+<tr><td><span class="en">Code interpreter</span><span class="zh">程式直譯器（code interpreter）</span></td><td><span class="en">A program does the arithmetic</span><span class="zh">由程式執行計算</span></td><td><span class="en">Writing the correct rules into the program</span><span class="zh">把規則正確寫進程式</span></td><td><span class="en">you may use a calculator</span><span class="zh">可以帶計算機</span></td></tr>
+<tr><td><span class="en">Task-specific tool (OpenMedCalc)</span><span class="zh">專用工具（OpenMedCalc）</span></td><td><span class="en">Rules and arithmetic are both built in</span><span class="zh">規則與計算都已內建</span></td><td><span class="en">Reading the patient description correctly</span><span class="zh">正確讀懂病例</span></td><td><span class="en">the calculator already knows the formula</span><span class="zh">計算機裡已經有公式</span></td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mute)"><span class="en">This comparison and the exam analogy are ours, not the paper's.</span><span class="zh">這張比較表與考試的比喻是我們的整理，非論文原文。</span></p>
 <p class="en">The agent loop used in the paper follows the ReAct pattern. Written as a recursion over a "scratchpad" \(s_k\):</p>
 <p class="zh">論文使用的 agent 迴圈屬於 ReAct 模式。把它寫成對「草稿區」\(s_k\) 的遞迴：</p>
 <div class="eq" id="E3"><span class="tag">(E3)</span>
@@ -210,6 +221,7 @@ $$a_k\sim\pi_\theta(\cdot\mid q,s_{k-1}),\qquad o_k=\text{Tool}(a_k),\qquad s_k=
 <div class="wrap">
 <span class="kp">KP 4–7 · <span class="en">Clinical calculator mathematics</span><span class="zh">臨床計算器數學</span></span>
 <h2>What a clinical calculator actually computes<span class="hz">臨床計算器到底在算什麼</span></h2>
+<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">Before testing the LLM, we need to know what a clinical score is and at which steps it can go wrong.</span><span class="zh">測試 LLM 之前，要先知道臨床分數怎麼算，以及可能錯在哪些步驟。</span></div>
 <p class="en">The paper names calculators but never writes their formulas. To judge "assignment error" or "incorrect formula" we need them. The definitions below come from the original derivation papers (see Reading map); the worked examples use the paper's own vignettes (Table 2, Fig. 3, Fig. 4).</p>
 <p class="zh">論文只列出計算器名稱，從沒寫出公式；但要判斷「assignment error」或「incorrect formula」，就必須知道公式。以下定義來自各計算器的原始推導論文（見參考資料），範例則使用論文自己的病例（Table 2、Fig. 3、Fig. 4）。</p>
 
@@ -306,6 +318,7 @@ $$\hat y=\underbrace{R}_{\text{report}}\circ\underbrace{C}_{\text{calculate}}\ci
 <div class="wrap">
 <span class="kp">KP 8–10 · <span class="en">Part 1: exploratory analysis</span><span class="zh">第一部分：探索性分析</span></span>
 <h2>Consumer ChatGPT is wrong one time in three<span class="hz">探索性分析：ChatGPT 三次錯一次</span></h2>
+<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">Now the first test: how does the ChatGPT that anyone can use perform, and where does it go wrong?</span><span class="zh">第一場測試開始：一般人都能用的 ChatGPT 表現如何？又錯在哪裡？</span></div>
 
 <h3 id="kp8">KP 8 · Counting the 212 scorable answers<span class="hz">212 個可評分答案怎麼來的</span></h3>
 <span class="src p">Paper: Results, Fig. 1a</span><span class="src d">Derived: bookkeeping</span>
@@ -331,17 +344,31 @@ $$\underbrace{50}_{\text{MDCalc top}}-\underbrace{2}_{\text{obsolete}}=48,\qquad
 <p class="en">Eight classes were defined: the six chain errors of KP 7, plus <i>indeterminate</i> and <i>no valid response</i>. One answer can carry more than one error. Shares of the 82 errors the paper classifies:</p>
 <p class="zh">共定義八類錯誤：KP 7 的六種推理鏈錯誤，加上 <i>indeterminate</i>（無法判定）與 <i>no valid response</i>（無有效回答）。一個答案可以同時有多個錯誤。以下是論文分類的 82 個錯誤所占比例：</p>
 <div id="expBars"></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Error</span><span class="zh">錯誤類型</span></th><th><span class="en">Count</span><span class="zh">次數</span></th><th><span class="en">In plain words</span><span class="zh">白話解釋</span></th><th><span class="en">Example from the paper</span><span class="zh">論文的例子</span></th></tr></thead>
+<tbody>
+<tr><td><span class="en"><b>Assignment</b></span><span class="zh"><b>配分錯誤</b></span></td><td>31 (38%)</td><td><span class="en">Right criterion, wrong points</span><span class="zh">條件對，分數給錯</span></td><td><span class="en">ARISCAT: knew oxygen saturation counts, but gave inconsistent points</span><span class="zh">ARISCAT：知道要看血氧，但每次給的分數不一致</span></td></tr>
+<tr><td><span class="en"><b>Incorrect criteria</b></span><span class="zh"><b>條件錯誤</b></span></td><td>13 (16%)</td><td><span class="en">Criteria left out or invented</span><span class="zh">漏掉條件，或自己編條件</span></td><td><span class="en">Caprini: claimed BMI only counts in patients over 40</span><span class="zh">Caprini：聲稱 BMI 只有 40 歲以上才計分</span></td></tr>
+<tr><td><span class="en"><b>Calculation</b></span><span class="zh"><b>計算錯誤</b></span></td><td>13 (16%)</td><td><span class="en">The arithmetic is wrong</span><span class="zh">算術出錯</span></td><td><span class="en">HAS-BLED: failed to calculate 1 + 1</span><span class="zh">HAS-BLED：連 1 + 1 都沒算對</span></td></tr>
+<tr><td><span class="en"><b>Incorrect formula</b></span><span class="zh"><b>公式錯誤</b></span></td><td>12 (15%)</td><td><span class="en">Wrong formula, or wrong in the code</span><span class="zh">用錯公式，或程式寫錯</span></td><td><span class="en">MELD-Na: the dialysis rule in Fig. 4 (KP 6)</span><span class="zh">MELD-Na：Fig. 4 的洗腎規則（KP 6）</span></td></tr>
+<tr><td><span class="en"><b>Interpretation</b></span><span class="zh"><b>解讀錯誤</b></span></td><td>11 (14%)</td><td><span class="en">Patient data misread</span><span class="zh">看錯病人資料</span></td><td><span class="en">Placed a 64-year-old in the 65–74 group</span><span class="zh">把 64 歲歸為 65–74 歲</span></td></tr>
+</tbody></table></div>
 <div class="box warn"><b class="h"><span class="en">Inconsistency in the paper</span><span class="zh">論文內部不一致</span></b><span class="en">The text says "a total of 84 errors were identified across 72 questions", then uses 82 as the denominator for every percentage. Note also that 212 − 140 = 72 incorrect answers, which matches "72 questions". The five listed classes sum to 31 + 13 + 13 + 12 + 11 = 80, so 2–4 errors fall in classes not reported in the text. The discrepancy does not change the ranking.</span><span class="zh">內文寫「在 72 題中共找到 84 個錯誤」，但之後所有百分比都用 82 當分母。212 − 140 = 72 個錯誤答案，與「72 題」相符。列出的五類加總為 31 + 13 + 13 + 12 + 11 = 80，所以有 2–4 個錯誤屬於內文沒報告的類別。這個差異不影響排名。</span></div>
 
 <h3 id="kp10">KP 10 · Which calculators are hard<span class="hz">哪類計算器比較難</span></h3>
 <span class="src p">Paper: Results, Fig. 2a–b</span>
-<div class="cols">
-<div><div class="out">89% <small><span class="en">descriptive tasks correct</span><span class="zh">descriptive 任務正確</span></small></div><p class="en">e.g. anion gap, BMI, creatinine clearance: few inputs, well-known formula.</p><p class="zh">例如 anion gap、BMI、肌酸酐清除率：輸入少、公式廣為人知。</p></div>
-<div><div class="out" style="color:var(--red)">39% <small><span class="en">predictive tasks correct</span><span class="zh">predictive 任務正確</span></small></div><p class="en">e.g. SOFA, Caprini, ARISCAT: many criteria with weights derived from regression models.</p><p class="zh">例如 SOFA、Caprini、ARISCAT：條件多，權重來自迴歸模型。</p></div>
-</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Group</span><span class="zh">項目</span></th><th><span class="en">Correct</span><span class="zh">答對</span></th><th><span class="en">Note</span><span class="zh">說明</span></th></tr></thead>
+<tbody>
+<tr><td><span class="en"><b>All answers</b></span><span class="zh"><b>整體</b></span></td><td><b>66%</b> (140 / 212)</td><td><span class="en">About one in three is wrong</span><span class="zh">約每三題錯一題</span></td></tr>
+<tr><td><span class="en">Descriptive tasks</span><span class="zh">描述型（descriptive）</span></td><td><b>89%</b></td><td><span class="en">e.g. anion gap, BMI: few inputs, well-known formula</span><span class="zh">例如 anion gap、BMI：輸入少、公式廣為人知</span></td></tr>
+<tr><td><span class="en">Predictive tasks</span><span class="zh">預測型（predictive）</span></td><td><b style="color:var(--red)">39%</b></td><td><span class="en">e.g. SOFA, Caprini, ARISCAT: many criteria and weights</span><span class="zh">例如 SOFA、Caprini、ARISCAT：條件多、配分複雜</span></td></tr>
+<tr><td><span class="en">Tasks with every answer correct</span><span class="zh">全部答對的任務</span></td><td><span class="en">17 tasks</span><span class="zh">17 個</span></td><td><span class="en">e.g. QTc, MAP</span><span class="zh">例如 QTc、MAP</span></td></tr>
+<tr><td><span class="en">Tasks with no correct answer</span><span class="zh">全部答錯的任務</span></td><td><span class="en">6 tasks</span><span class="zh">6 個</span></td><td><span class="en">e.g. SOFA, ARISCAT</span><span class="zh">例如 SOFA、ARISCAT</span></td></tr>
+</tbody></table></div>
 <figure class="pf" style="max-width:620px"><button type="button" title="Enlarge / 放大"><img src="images/fig2a.webp" width="947" height="2032" alt="Correct answers and error types for each calculation task"></button><figcaption><span class="en"><b>Fig. 2a.</b> Each row is one calculator with five questions. Green = correct; other colours = error types.</span><span class="zh"><b>Fig. 2a.</b> 每一列是一個計算器，各 5 題。綠色 = 答對，其他顏色 = 各種錯誤。</span> <span class="en">Source: Goodell et al. 2025, CC BY-NC-ND 4.0.</span><span class="zh">來源：Goodell et al. 2025，CC BY-NC-ND 4.0。</span></figcaption></figure>
-<p class="en">Six tasks had zero correct answers and 17 had all five correct. Errors were not random noise but concentrated in calculators with many \((c_k,w_k)\) pairs. The authors then chose 10 of the lowest-performing calculators as the focused test set.</p>
-<p class="zh">有 6 個任務全錯，17 個任務 5 次全對。錯誤不是隨機雜訊，而是集中在有很多 \((c_k,w_k)\) 組合的計算器。作者再從表現最差的計算器中選出 10 個，作為聚焦測試集。</p>
+<p class="en">Errors were not random noise but concentrated in calculators with many \((c_k,w_k)\) pairs. The authors then chose 10 of the lowest-performing calculators as the focused test set.</p>
+<p class="zh">錯誤不是隨機雜訊，而是集中在有很多 \((c_k,w_k)\) 組合的計算器。作者再從表現最差的計算器中選出 10 個，作為聚焦測試集。</p>
 <div class="box fact ans"><b class="h"><span class="en">Answer to RQ1: how accurate is ChatGPT?</span><span class="zh">回答 RQ1：現成的 ChatGPT 算得多準？</span></b><span class="en">It answered 140 of 212 correctly (<b>66%</b>), so about one in three was wrong.</span><span class="zh">212 題答對 140 題（<b>66%</b>），約每三題錯一題。</span></div>
 <div class="box fact ans"><b class="h"><span class="en">Answer to RQ2, part 1: which step goes wrong?</span><span class="zh">回答 RQ2（第一部分）：錯在推理的哪一步？</span></b><span class="en">Most often the <b>assignment</b> step (38%): the criterion was right, but the points were wrong.</span><span class="zh">最常錯在<b>配分</b>（38%）：找對了評分條件，卻給錯分數。</span></div>
 </div>
@@ -351,6 +378,7 @@ $$\underbrace{50}_{\text{MDCalc top}}-\underbrace{2}_{\text{obsolete}}=48,\qquad
 <div class="wrap">
 <span class="kp">KP 11–14 · <span class="en">Part 2: focused analysis design</span><span class="zh">第二部分：聚焦分析設計</span></span>
 <h2>Ten agents, one thousand vignettes<span class="hz">聚焦分析的實驗設計</span></h2>
+<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">We now know where ChatGPT fails. The authors pick 10 difficult calculators and give the models different tools.</span><span class="zh">知道 ChatGPT 錯在哪裡之後，作者選出 10 個高難度計算器，讓模型使用不同的工具。</span></div>
 
 <h3 id="kp11">KP 11 · A 2 × 5 factorial design<span class="hz">2 × 5 因子設計</span></h3>
 <span class="src p">Paper: Fig. 1b, Methods</span>
@@ -407,6 +435,7 @@ $$\cos\theta=\frac{\mathbf q\cdot\mathbf d}{\lVert\mathbf q\rVert\,\lVert\mathbf
 <div class="wrap">
 <span class="kp">KP 15–18 · <span class="en">Reading Table 3</span><span class="zh">解讀 Table 3</span></span>
 <h2>How much does each tool help?<span class="hz">每種工具能改善多少？</span></h2>
+<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">The 10,000 trials are done. Time to see the results.</span><span class="zh">10,000 次試驗完成，現在揭曉結果。</span></div>
 <div class="chart" aria-label="Accuracy by tool configuration">
 <h3><span class="en">Accuracy on 10 difficult calculators (Table 3)</span><span class="zh">10 個高難度計算器的準確率（Table 3）</span></h3>
 <p class="sub"><span class="en">1,000 vignettes per bar. Red = task-specific tools (OpenMedCalc).</span><span class="zh">每條長條 1,000 題病例。紅色 = 專用工具（OpenMedCalc）。</span></p>
@@ -478,6 +507,7 @@ $$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OMC}}},\qquad 
 <div class="wrap">
 <span class="kp">KP 19 · <span class="en">Statistics</span><span class="zh">統計</span></span>
 <h2>Are the improvements statistically significant?<span class="hz">進步是否達到統計顯著？</span></h2>
+<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">The bars look very different, but could that be chance? Statistics gives the answer.</span><span class="zh">長條圖看起來差很多，但會不會只是巧合？這要靠統計來回答。</span></div>
 <span class="src p">Paper: Table 3; Methods, "Statistics"</span>
 <ul class="en">
 <li><b>Repeated measures:</b> every configuration answered the same 1,000 vignettes, so the authors used a logistic GEE model with the vignette as the clustering variable and robust standard errors.</li>
@@ -511,6 +541,7 @@ $$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OMC}}},\qquad 
 <div class="wrap">
 <span class="kp">KP 20–21 · <span class="en">Focused error analysis</span><span class="zh">聚焦錯誤分析</span></span>
 <h2>With OpenMedCalc, only interpretation errors were found<span class="hz">使用 OpenMedCalc 時，只發現解讀錯誤</span></h2>
+<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">Even the best setup still makes mistakes. What kind are they?</span><span class="zh">表現最好的組合仍然會錯。剩下的是哪一種錯？</span></div>
 
 <h3 id="kp20">KP 20 · Which errors remain<span class="hz">還剩下哪些錯誤</span></h3>
 <span class="src p">Paper: Results and Methods, "Error classification"; Fig. 2d</span>
