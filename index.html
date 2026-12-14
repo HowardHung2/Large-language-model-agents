@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM agents as clinical calculators</title>
-<meta name="claude:search" content="An interactive, bilingual (English with Chinese headings, switchable) study guide to the npj Digital Medicine paper on large language model agents that use tools to perform clinical calculations. It rebuilds every formula step by step with KaTeX: clinical scores like MELD-Na and CHA2DS2-VASc, cosine similarity for RAG, odds ratios, Wilson confidence intervals, GEE and Holm-Bonferroni. Light and dark themes, sticky pill navigation, calculators and statistic recomputers. Also a paper presentation, seminar report or journal club explainer.">
+<meta name="claude:search" content="An interactive, bilingual (English with Chinese headings, switchable) study guide to the npj Digital Medicine paper on large language model agents that use tools to perform clinical calculations. It explains clinical scores like MELD-Na and CHA2DS2-VASc, cosine similarity for RAG, accuracy, odds ratios and error classes. Light and dark themes, sticky pill navigation and interactive calculators. Also a paper presentation, seminar report or journal club explainer.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+TC:wght@400;500;600;700&display=swap">
@@ -76,8 +76,8 @@ nav.bar .tg{flex:none;min-width:64px}
 <h1>Large language model agents can use tools to perform clinical calculations<span class="hz">大型語言模型代理可使用工具進行臨床計算</span></h1>
 <div class="hgrid">
 <div>
-<p class="lede en">LLMs pass licensing exams yet get one in three clinical calculations wrong. Give them a task-specific calculator and errors fall up to 13-fold. This guide rebuilds every step of the study, from how a score is computed to how a p value is corrected, so each number in the paper traces back to a formula.</p>
-<p class="lede zh">LLM 能通過醫師執照考試，臨床計算卻每三題錯一題；給它專用的計算工具後，錯誤率最多下降 13 倍。本頁從「分數怎麼算」到「p 值怎麼校正」逐步重建整個研究，讓論文中的每個數字都能追溯回公式。</p>
+<p class="lede en">LLMs pass licensing exams yet get one in three clinical calculations wrong. Give them a task-specific calculator and errors fall up to 13-fold. This guide walks through the study step by step: how a clinical score is computed, where LLMs go wrong, and how much each tool helps.</p>
+<p class="lede zh">LLM 能通過醫師執照考試，臨床計算卻每三題錯一題；給它專用的計算工具後，錯誤率最多下降 13 倍。本頁逐步說明整個研究：臨床分數怎麼算、LLM 錯在哪裡，以及每種工具能改善多少。</p>
 <div class="figs">
 <div><b>34%</b><span class="en">wrong answers by consumer ChatGPT on 212 vignettes</span><span class="zh">消費版 ChatGPT 在 212 題病例中的錯誤率</span></div>
 <div><b>10,000</b><span class="en">agent trials in the focused analysis</span><span class="zh">聚焦分析中的 agent 試驗次數</span></div>
@@ -335,8 +335,8 @@ $$\underbrace{50}_{\text{MDCalc top}}-\underbrace{2}_{\text{obsolete}}=48,\qquad
 <span class="src p">Paper: Fig. 1b, Methods</span>
 <div class="eq" id="E11"><span class="tag">(E11)</span>
 $$N_{\text{trials}}=\underbrace{2}_{\text{LLMs}}\times\underbrace{5}_{\text{tool configs}}\times\underbrace{10}_{\text{calculators}}\times\underbrace{100}_{\text{vignettes each}}=10{,}000$$</div>
-<p class="en">Every arm sees the <i>same</i> 1,000 vignettes. Observations are therefore paired (repeated measures) rather than independent samples, which is why a plain chi-square test would be inappropriate and the authors used GEE clustered on vignette ID (KP 21).</p>
-<p class="zh">每一組都看到<i>同一批</i> 1,000 題病例，所以觀測值是配對的（重複測量），不是獨立樣本。這就是單純的卡方檢定不適用、作者改用以病例 ID 為叢集的 GEE 的原因（KP 21）。</p>
+<p class="en">Every arm sees the <i>same</i> 1,000 vignettes. Observations are therefore paired (repeated measures) rather than independent samples, which is why a plain chi-square test would be inappropriate and the authors used GEE clustered on vignette ID (KP 19).</p>
+<p class="zh">每一組都看到<i>同一批</i> 1,000 題病例，所以觀測值是配對的（重複測量），不是獨立樣本。這就是單純的卡方檢定不適用、作者改用以病例 ID 為叢集的 GEE 的原因（KP 19）。</p>
 <div class="scroll"><table class="stack">
 <thead><tr><th><span class="en">Config</span><span class="zh">配置</span></th><th>Code interpreter</th><th><span class="en">RAG document</span><span class="zh">RAG 文件</span></th><th>OpenMedCalc</th></tr></thead>
 <tbody><tr><td>Base</td><td>–</td><td>–</td><td>–</td></tr><tr><td>CI</td><td>✓</td><td>–</td><td>–</td></tr><tr><td>RAG</td><td>–</td><td>✓</td><td>–</td></tr><tr><td>RAG + CI</td><td>✓</td><td>✓</td><td>–</td></tr><tr><td>OMC</td><td>–</td><td>–</td><td><span class="en">✓ (all 10 tools)</span><span class="zh">✓（10 個工具全開）</span></td></tr></tbody></table></div>
@@ -386,9 +386,9 @@ $$\cos\theta=\frac{\mathbf q\cdot\mathbf d}{\lVert\mathbf q\rVert\,\lVert\mathbf
 <section class="band" id="results">
 <div class="wrap">
 <span class="kp">KP 15–18 · <span class="en">Reading Table 3</span><span class="zh">解讀 Table 3</span></span>
-<h2>Every number in Table 3, recomputed<span class="hz">逐一重算 Table 3 的每個數字</span></h2>
-<p class="en">Table 3 reports, per arm, the count correct, accuracy with 95% CI, two differences, an odds ratio and three p values. Below each quantity is defined, derived, and recomputed from the counts alone. All of them match the paper.</p>
-<p class="zh">Table 3 對每一組列出答對數、準確率與 95% CI、兩種差值、勝算比和三個 p 值。以下逐一定義、推導，並只用答對數重新計算。全部都和論文一致。</p>
+<h2>Table 3, recomputed from the counts<span class="hz">用答對數重算 Table 3</span></h2>
+<p class="en">Table 3 reports, per arm, the count correct, accuracy with 95% CI, two differences, an odds ratio and three p values. Below, every quantity except the p values (see KP 19) is defined and recomputed from the counts alone. All of them match the paper.</p>
+<p class="zh">Table 3 對每一組列出答對數、準確率與 95% CI、兩種差值、勝算比和三個 p 值。以下除了 p 值（見 KP 19）之外，逐一定義並只用答對數重新計算，全部都和論文一致。</p>
 <div class="scroll"><table id="t3" class="stack"></table></div>
 <p style="font-size:14px;color:var(--mute)"><span class="en">Correct counts are from the paper. 95% CI, Δabs, Δinc and OR columns are recomputed live by this page; the paper's values agree to the reported precision.</span><span class="zh">答對數取自論文。95% CI、Δabs、Δinc 與 OR 欄位由本頁即時重算；在論文報告的精度內與論文數值一致。</span></p>
 
@@ -419,7 +419,7 @@ $$\text{odds}_a=\frac{\hat p_a}{1-\hat p_a}=\frac{k_a}{n-k_a},\qquad \text{OR}_{
 <li>LLaMa RAG+CI: odds \(=535/465=1.1505\).</li>
 <li>\(\text{OR}=5.25/1.1505=4.56\to\) <span class="en">the paper's</span><span class="zh">論文的</span> <b>4.6</b>.</li>
 </ol>
-<div class="box fact"><b class="h"><span class="en">Why OR, not a ratio of accuracies?</span><span class="zh">為什麼用 OR，而不是準確率的比值？</span></b><span class="en">Accuracy ratios are squeezed near 100%: 95.2/82.3 = 1.16 looks small, yet the GPT OMC odds ratio is 4.3. Odds stretch the scale where errors become rare. Also, OR is exactly what a logistic model estimates (KP 21): \(\text{OR}=e^{\beta_a-\beta_b}\).</span><span class="zh">準確率的比值在接近 100% 時會被壓縮：95.2/82.3 = 1.16 看起來很小，但 GPT OMC 的勝算比是 4.3。勝算在錯誤變少的區域會把尺度拉開。而且 OR 正是 logistic 模型估計的量（KP 21）：\(\text{OR}=e^{\beta_a-\beta_b}\)。</span></div>
+<div class="box fact"><b class="h"><span class="en">Why OR, not a ratio of accuracies?</span><span class="zh">為什麼用 OR，而不是準確率的比值？</span></b><span class="en">Accuracy ratios are squeezed near 100%: 95.2/82.3 = 1.16 looks small, yet the GPT OMC odds ratio is 4.3. Odds stretch the scale where errors become rare. OR is also the effect size that a logistic model estimates, and the paper used a logistic model (KP 19).</span><span class="zh">準確率的比值在接近 100% 時會被壓縮：95.2/82.3 = 1.16 看起來很小，但 GPT OMC 的勝算比是 4.3。勝算在錯誤變少的區域會把尺度拉開。而且 OR 正是 logistic 模型估計的效果量，論文使用的就是 logistic 模型（KP 19）。</span></div>
 <div class="lab"><h4><span class="en">Compare any two arms</span><span class="zh">任選兩組比較</span></h4><p class="hint"><span class="en">Pick arm A and arm B; all metrics are computed from Table 3 counts.</span><span class="zh">選擇 A 組與 B 組；所有指標都由 Table 3 的答對數計算。</span></p>
 <div class="cols"><label><span class="en">Arm A</span><span class="zh">A 組</span><select id="cmpA"></select></label><label><span class="en">Arm B (reference)</span><span class="zh">B 組（參考組）</span><select id="cmpB"></select></label></div>
 <div id="cmpOut" style="margin-top:14px"></div></div>
@@ -444,90 +444,33 @@ $$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OMC}}},\qquad 
 
 <section class="band" id="stats">
 <div class="wrap">
-<span class="kp">KP 19–23 · <span class="en">Statistics</span><span class="zh">統計</span></span>
-<h2>From confidence intervals to corrected p values<span class="hz">從信賴區間到校正後的 p 值</span></h2>
-
-<h3 id="kp19">KP 19 · Binomial model and the Wald interval<span class="hz">二項模型與 Wald 區間</span></h3>
-<span class="src t">Agresti ch. 1; Casella &amp; Berger, Statistical Inference</span>
-<p class="en">Within one arm each trial is right or wrong, so \(k\sim\text{Binomial}(n,p)\), with \(E[\hat p]=p\) and \(\operatorname{Var}(\hat p)=p(1-p)/n\). By the central limit theorem</p>
-<p class="zh">在同一組內，每次試驗只有對或錯，所以 \(k\sim\text{Binomial}(n,p)\)，且 \(E[\hat p]=p\)、\(\operatorname{Var}(\hat p)=p(1-p)/n\)。由中央極限定理</p>
-<div class="eq" id="E17"><span class="tag">(E17)</span>
-$$\frac{\hat p-p}{\sqrt{p(1-p)/n}}\;\xrightarrow{d}\;\mathcal N(0,1)$$</div>
-<p class="en">The textbook Wald interval plugs \(\hat p\) into the variance: \(\hat p\pm z\sqrt{\hat p(1-\hat p)/n}\). It is symmetric and performs badly near 0 or 1 (it can even leave [0, 1], and its true coverage falls below 95%). Several arms here sit near the edges (11.4%, 95.2%), which motivates the paper's choice of Wilson.</p>
-<p class="zh">課本上的 Wald 區間把 \(\hat p\) 直接代入變異數：\(\hat p\pm z\sqrt{\hat p(1-\hat p)/n}\)。它是對稱的，在接近 0 或 1 時表現很差（甚至會超出 [0, 1]，真實涵蓋率低於 95%）。本研究有幾組接近邊界（11.4%、95.2%），這是論文選用 Wilson 的理由。</p>
-
-<h3 id="kp20">KP 20 · Deriving the Wilson score interval<span class="hz">推導 Wilson 分數區間</span></h3>
-<span class="src p">Paper: Methods, "Statistics"</span><span class="src t">Wilson 1927; Agresti &amp; Coull 1998; Brown, Cai &amp; DasGupta 2001</span>
-<p class="en">Instead of plugging \(\hat p\) into the variance, keep the true \(p\) and ask: for which \(p\) would \(\hat p\) be inside the central 95%?</p>
-<p class="zh">不把 \(\hat p\) 代入變異數，而是保留真實的 \(p\)，問：在哪些 \(p\) 之下，\(\hat p\) 會落在中央 95% 的範圍內？</p>
-<ol class="steps en">
-<li>Start from (E17) and require \(|\hat p-p|\le z\sqrt{p(1-p)/n}\), with \(z=1.96\).</li>
-<li>Square both sides: \((\hat p-p)^2\le \dfrac{z^2}{n}\,p(1-p)\).</li>
-<li>Expand: \(\hat p^2-2\hat p p+p^2\le \dfrac{z^2}{n}p-\dfrac{z^2}{n}p^2\).</li>
-<li>Collect powers of \(p\): \(\left(1+\dfrac{z^2}{n}\right)p^2-\left(2\hat p+\dfrac{z^2}{n}\right)p+\hat p^2\le 0\). A quadratic in \(p\) opening upward, so the set is between its two roots.</li>
-<li>Quadratic formula \(p=\dfrac{-B\pm\sqrt{B^2-4AC}}{2A}\) with \(A=1+z^2/n\), \(B=-(2\hat p+z^2/n)\), \(C=\hat p^2\). The discriminant simplifies: \(B^2-4AC=\dfrac{4z^2}{n}\left(\hat p(1-\hat p)+\dfrac{z^2}{4n}\right)\).</li>
-<li>Divide numerator and denominator by 2:</li>
-</ol>
-<ol class="steps zh">
-<li>從 (E17) 出發，要求 \(|\hat p-p|\le z\sqrt{p(1-p)/n}\)，其中 \(z=1.96\)。</li>
-<li>兩邊平方：\((\hat p-p)^2\le \dfrac{z^2}{n}\,p(1-p)\)。</li>
-<li>展開：\(\hat p^2-2\hat p p+p^2\le \dfrac{z^2}{n}p-\dfrac{z^2}{n}p^2\)。</li>
-<li>依 \(p\) 的次方整理：\(\left(1+\dfrac{z^2}{n}\right)p^2-\left(2\hat p+\dfrac{z^2}{n}\right)p+\hat p^2\le 0\)。這是開口向上的二次式，所以解集合落在兩根之間。</li>
-<li>代入公式解 \(p=\dfrac{-B\pm\sqrt{B^2-4AC}}{2A}\)，其中 \(A=1+z^2/n\)、\(B=-(2\hat p+z^2/n)\)、\(C=\hat p^2\)。判別式化簡為 \(B^2-4AC=\dfrac{4z^2}{n}\left(\hat p(1-\hat p)+\dfrac{z^2}{4n}\right)\)。</li>
-<li>分子分母同除以 2：</li>
-</ol>
-<div class="eq" id="E18"><span class="tag">(E18)</span>
-$$p_{\pm}=\frac{\hat p+\dfrac{z^2}{2n}\;\pm\; z\sqrt{\dfrac{\hat p(1-\hat p)}{n}+\dfrac{z^2}{4n^2}}}{1+\dfrac{z^2}{n}}$$
-<dl class="vars"><dt><span class="en">Centre</span><span class="zh">中心</span></dt><dd>\((\hat p+z^2/2n)/(1+z^2/n)\): <span class="en">pulled toward 0.5, like adding about 2 successes and 2 failures</span><span class="zh">被拉向 0.5，效果類似多加約 2 次成功與 2 次失敗</span></dd><dt>\(z\)</dt><dd><span class="en">1.96 for 95%</span><span class="zh">95% 時為 1.96</span></dd></dl></div>
-<p class="en"><b>Check with LLaMa base</b> (\(k=114,n=1000\)): \(z^2/n=0.003842\). Centre \(=(0.114+0.001921)/1.003842=0.11548\). Half-width \(=1.96\sqrt{0.000101+0.00000096}/1.003842=0.01972\). Interval \(=[0.0958,\,0.1352]\) = <b>9.6–13.5%</b>, exactly Table 3.</p>
-<p class="zh"><b>用 LLaMa base 驗算</b>（\(k=114,n=1000\)）：\(z^2/n=0.003842\)。中心 \(=(0.114+0.001921)/1.003842=0.11548\)。半寬 \(=1.96\sqrt{0.000101+0.00000096}/1.003842=0.01972\)。區間 \(=[0.0958,\,0.1352]\) = <b>9.6–13.5%</b>，與 Table 3 完全相同。</p>
-<div class="lab"><h4><span class="en">Wilson vs Wald</span><span class="zh">Wilson 與 Wald 比較</span></h4><p class="hint"><span class="en">Set k and n. Try k = 2, n = 20 to see Wald break.</span><span class="zh">設定 k 和 n。試試 k = 2、n = 20，看 Wald 如何失效。</span></p>
-<div class="cols"><label><span class="en">Correct k</span><span class="zh">答對數 k</span><input type="number" id="wK" value="952" min="0"></label><label><span class="en">Trials n</span><span class="zh">試驗數 n</span><input type="number" id="wN" value="1000" min="1"></label></div>
-<div id="wOut" style="margin-top:12px"></div></div>
-
-<h3 id="kp21">KP 21 · Logistic GEE with clustering on vignette<span class="hz">以病例為叢集的 logistic GEE</span></h3>
-<span class="src p">Paper: Methods, "Statistics"</span><span class="src t">Liang &amp; Zeger 1986; Agresti (marginal models / GEE); Hosmer et al.</span>
-<p class="en">Let \(Y_{ia}\in\{0,1\}\) be correctness of vignette \(i\) under arm \(a\). Within one LLM family, a marginal logistic model with one indicator per arm is</p>
-<p class="zh">令 \(Y_{ia}\in\{0,1\}\) 表示病例 \(i\) 在第 \(a\) 組是否答對。在同一個 LLM 家族內，每組一個指示變數的邊際 logistic 模型為</p>
-<div class="eq" id="E19"><span class="tag">(E19)</span>
-$$\operatorname{logit}\Pr(Y_{ia}=1)=\ln\frac{\mu_{ia}}{1-\mu_{ia}}=\beta_0+\sum_{a'\ne\text{base}}\beta_{a'}\,\mathbb 1[a=a']$$
-<dl class="vars"><dt>\(\mu_{ia}\)</dt><dd><span class="en">expected probability of a correct answer</span><span class="zh">答對的期望機率</span></dd><dt>\(\beta_a\)</dt><dd><span class="en">log-odds difference between arm \(a\) and base, so \(e^{\beta_a}\) is an OR</span><span class="zh">第 \(a\) 組與 base 的對數勝算差，所以 \(e^{\beta_a}\) 就是 OR</span></dd></dl></div>
-<p class="en">The five answers to one vignette are correlated (an ambiguous vignette is hard for every arm). GEE handles this by solving estimating equations rather than a full likelihood:</p>
-<p class="zh">同一題病例的五個答案彼此相關（模稜兩可的病例對每一組都難）。GEE 透過解估計方程式（estimating equations）而非完整的概似函數來處理這個問題：</p>
-<div class="eq" id="E20"><span class="tag">(E20)</span>
-$$U(\boldsymbol\beta)=\sum_{i=1}^{1000}D_i^{\top}V_i^{-1}\big(\mathbf Y_i-\boldsymbol\mu_i(\boldsymbol\beta)\big)=\mathbf 0,\qquad V_i=A_i^{1/2}R(\alpha)A_i^{1/2}$$
-<dl class="vars"><dt>\(\mathbf Y_i\)</dt><dd><span class="en">vector of the 5 outcomes for vignette \(i\) (the cluster)</span><span class="zh">病例 \(i\) 的 5 個結果組成的向量（叢集）</span></dd><dt>\(D_i=\partial\boldsymbol\mu_i/\partial\boldsymbol\beta\)</dt><dd><span class="en">derivative matrix</span><span class="zh">導數矩陣</span></dd><dt>\(A_i\)</dt><dd><span class="en">diagonal of binomial variances \(\mu(1-\mu)\)</span><span class="zh">二項變異數 \(\mu(1-\mu)\) 構成的對角矩陣</span></dd><dt>\(R(\alpha)\)</dt><dd><span class="en">working correlation; the paper uses <b>independence</b>, \(R=I\)</span><span class="zh">工作相關矩陣；論文使用<b>獨立</b>結構，\(R=I\)</span></dd></dl></div>
-<p class="en">With \(R=I\) the point estimates equal ordinary logistic regression, but the standard errors come from the robust "sandwich":</p>
-<p class="zh">當 \(R=I\) 時，點估計與一般 logistic 迴歸相同，但標準誤來自穩健的「三明治」估計量：</p>
-<div class="eq" id="E21"><span class="tag">(E21)</span>
-$$\widehat{\operatorname{Var}}(\hat{\boldsymbol\beta})=B^{-1}\Big(\sum_i D_i^{\top}V_i^{-1}\hat{\mathbf r}_i\hat{\mathbf r}_i^{\top}V_i^{-1}D_i\Big)B^{-1},\qquad B=\sum_i D_i^{\top}V_i^{-1}D_i,\quad \hat{\mathbf r}_i=\mathbf Y_i-\hat{\boldsymbol\mu}_i$$</div>
-<div class="box fact"><b class="h"><span class="en">Confirmed by recomputation</span><span class="zh">已由重算確認</span></b><span class="en">With only arm indicators and \(R=I\), \(\hat\beta_a=\operatorname{logit}\hat p_a-\operatorname{logit}\hat p_{\text{base}}\), so \(e^{\hat\beta_a-\hat\beta_b}\) is exactly the raw odds ratio of (E15). That is why every OR in Table 3 can be reproduced from counts alone. The clustering affects only the standard errors and p values, which need the per-vignette data (released by the authors) to reproduce.</span><span class="zh">只有組別指示變數且 \(R=I\) 時，\(\hat\beta_a=\operatorname{logit}\hat p_a-\operatorname{logit}\hat p_{\text{base}}\)，所以 \(e^{\hat\beta_a-\hat\beta_b}\) 恰好等於 (E15) 的原始勝算比。這就是為什麼 Table 3 的每個 OR 都能只靠答對數重現。叢集只影響標準誤與 p 值，要重現它們需要逐題資料（作者已公開）。</span></div>
-
-<h3 id="kp22">KP 22 · Pairwise z-test between adjacent arms<span class="hz">相鄰組別的 z 檢定</span></h3>
-<span class="src p">Paper: Methods</span><span class="src t">Casella &amp; Berger (Wald tests)</span>
-<div class="eq" id="E22"><span class="tag">(E22)</span>
-$$z=\frac{\hat\beta_a-\hat\beta_b}{\sqrt{\widehat{\operatorname{Var}}(\hat\beta_a)+\widehat{\operatorname{Var}}(\hat\beta_b)-2\,\widehat{\operatorname{Cov}}(\hat\beta_a,\hat\beta_b)}},\qquad p=2\big(1-\Phi(|z|)\big)$$
-<dl class="vars"><dt><span class="en">Cov term</span><span class="zh">共變異數項</span></dt><dd><span class="en">the general Wald contrast includes it, because both arms are scored on the same vignettes. The paper does not say whether it did (inference)</span><span class="zh">一般的 Wald 對比檢定會包含這一項，因為兩組是用同一批病例評分。論文沒有說明它有沒有這樣做（推論）</span></dd><dt>\(\Phi\)</dt><dd><span class="en">standard normal CDF; the test is two-sided</span><span class="zh">標準常態累積分佈函數；雙尾檢定</span></dd></dl></div>
-<p class="en">Inverting \(p\) gives the implied \(|z|\): GPT CI vs base, \(p=6.2\times10^{-3}\Rightarrow |z|=\Phi^{-1}(1-p/2)=2.74\); GPT RAG+CI vs RAG, \(p=0.043\Rightarrow|z|=2.02\), just above 1.96.</p>
-<p class="zh">由 \(p\) 反推隱含的 \(|z|\)：GPT CI 對 base，\(p=6.2\times10^{-3}\Rightarrow |z|=\Phi^{-1}(1-p/2)=2.74\)；GPT RAG+CI 對 RAG，\(p=0.043\Rightarrow|z|=2.02\)，剛好超過 1.96。</p>
-<div class="lab"><h4><span class="en">p ↔ z converter</span><span class="zh">p ↔ z 換算器</span></h4><div class="cols"><label><span class="en">p value</span><span class="zh">p 值</span><input type="number" id="pzP" value="0.043" step="any"></label><div id="pzOut" class="out"></div></div></div>
-
-<h3 id="kp23">KP 23 · Bonferroni and Holm-Bonferroni<span class="hz">Bonferroni 與 Holm 逐步校正</span></h3>
-<span class="src p">Paper: Table 3, P2 and P3 columns</span><span class="src t">Holm 1979; Dunn 1961</span><span class="src d">Derived: reproduced the paper's adjustments</span>
-<p class="en">Running \(m\) tests at level α inflates the chance of at least one false positive (family-wise error rate):</p>
-<p class="zh">以顯著水準 α 做 \(m\) 次檢定，會使「至少一次偽陽性」的機率膨脹（family-wise error rate）：</p>
-<div class="eq" id="E23"><span class="tag">(E23)</span>
-$$\text{FWER}=1-(1-\alpha)^m\;\le\; m\alpha\qquad(m=4,\ \alpha=0.05:\ 1-0.95^4=0.185)$$</div>
-<p class="en"><b>Bonferroni</b> multiplies every p by \(m\): \(\tilde p_i=\min(1,m\,p_i)\). <b>Holm</b> is uniformly more powerful and still controls FWER:</p>
-<p class="zh"><b>Bonferroni</b> 把每個 p 乘上 \(m\)：\(\tilde p_i=\min(1,m\,p_i)\)。<b>Holm</b> 的檢定力一致地更高，同時仍控制 FWER：</p>
-<div class="eq" id="E24"><span class="tag">(E24)</span>
-$$p_{(1)}\le\dots\le p_{(m)},\qquad \tilde p_{(j)}=\max_{\ell\le j}\Big\{\min\big(1,(m-\ell+1)\,p_{(\ell)}\big)\Big\}$$
-<dl class="vars"><dt>\(p_{(j)}\)</dt><dd><span class="en">the \(j\)-th smallest p value</span><span class="zh">第 \(j\) 小的 p 值</span></dd><dt>\(m-j+1\)</dt><dd><span class="en">multiplier shrinks as you go: \(m, m-1,\dots,1\)</span><span class="zh">乘數逐步變小：\(m, m-1,\dots,1\)</span></dd><dt>max</dt><dd><span class="en">enforces monotone adjusted p values</span><span class="zh">確保校正後的 p 值單調不減</span></dd></dl></div>
-<div class="box fact"><b class="h"><span class="en">Reverse-engineered: the paper used m = 4 per LLM</span><span class="zh">反推結果：論文每個 LLM 用 m = 4</span></b><span class="en">LLaMa CI: \(3.6\times10^{-4}\times4=1.4\times10^{-3}\) (P3 ✓). Holm sorted: \(&lt;10^{-12}\) (×4), \(1.0\times10^{-11}\) (×3 = 3.0e-11 ✓), \(3.6\times10^{-4}\) (×2 = 7.2e-4 ✓), \(7.2\times10^{-4}\) (×1 = 7.2e-4 ✓). The step-through below reproduces both families.</span><span class="zh">LLaMa CI：\(3.6\times10^{-4}\times4=1.4\times10^{-3}\)（P3 ✓）。Holm 排序後：\(&lt;10^{-12}\)（×4）、\(1.0\times10^{-11}\)（×3 = 3.0e-11 ✓）、\(3.6\times10^{-4}\)（×2 = 7.2e-4 ✓）、\(7.2\times10^{-4}\)（×1 = 7.2e-4 ✓）。下方的逐步演示重現了兩個家族。</span></div>
-<div class="lab"><h4><span class="en">Holm step-down, using the paper's raw p values</span><span class="zh">Holm 逐步校正（使用論文的原始 p 值）</span></h4>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="hL" class="on"><span class="en">LLaMa family</span><span class="zh">LLaMa 家族</span></button><button id="hG"><span class="en">GPT family</span><span class="zh">GPT 家族</span></button><button id="hStep"><span class="en">Next step</span><span class="zh">下一步</span></button></div>
-<div class="scroll" style="margin-top:12px"><table id="hT"></table></div><p id="hMsg" style="font-size:15px"></p></div>
-<div class="box warn"><b class="h"><span class="en">Two small observations</span><span class="zh">兩個小觀察</span></b><span class="en">(1) GPT OMC: \(6.4\times10^{-12}\times4=2.56\times10^{-11}\), printed as 2.5e-11 (truncated rather than rounded). (2) GPT RAG+CI is significant raw and under Holm (0.043) but not under Bonferroni (0.17). Since the authors pre-declared Holm as primary, they call all incremental steps significant "except" this one under the most conservative correction, which is accurate.</span><span class="zh">(1) GPT OMC：\(6.4\times10^{-12}\times4=2.56\times10^{-11}\)，論文印成 2.5e-11（截斷而非四捨五入）。(2) GPT RAG+CI 在原始 p 值和 Holm 下顯著（0.043），在 Bonferroni 下不顯著（0.17）。作者事先宣告以 Holm 為主，並說明在最保守的校正下「除了」這一項外每一步都顯著，這個說法是正確的。</span></div>
+<span class="kp">KP 19 · <span class="en">Statistics</span><span class="zh">統計</span></span>
+<h2>Are the improvements statistically significant?<span class="hz">進步是否達到統計顯著？</span></h2>
+<span class="src p">Paper: Table 3; Methods, "Statistics"</span>
+<ul class="en">
+<li><b>Repeated measures:</b> every configuration answered the same 1,000 vignettes, so the authors used a logistic GEE model with the vignette as the clustering variable and robust standard errors.</li>
+<li><b>Uncertainty:</b> the 95% confidence intervals use Wilson's score method, e.g. GPT + OpenMedCalc 95.2% (93.7–96.4).</li>
+<li><b>Multiple comparisons:</b> each configuration is compared with the previous one within the same LLM. Holm-Bonferroni is the primary correction; the stricter Bonferroni is reported alongside.</li>
+</ul>
+<ul class="zh">
+<li><b>重複測量：</b>每種配置都回答同一批 1,000 題病例，所以作者使用 logistic GEE 模型，以病例為叢集，並採用穩健標準誤。</li>
+<li><b>不確定性：</b>95% 信賴區間採用 Wilson 分數法，例如 GPT + OpenMedCalc 為 95.2%（93.7–96.4）。</li>
+<li><b>多重比較：</b>在同一個 LLM 內，每種配置都和前一種比較。以 Holm-Bonferroni 為主要校正方法，並列出較嚴格的 Bonferroni。</li>
+</ul>
+<div class="scroll"><table class="stack">
+<thead><tr><th>LLM</th><th><span class="en">Comparison</span><span class="zh">比較</span></th><th class="n"><span class="en">Raw p</span><span class="zh">原始 p</span></th><th class="n">Holm p</th><th class="n">Bonferroni p</th></tr></thead>
+<tbody>
+<tr><td>LLaMa</td><td>Base → CI</td><td class="n">3.6 × 10⁻⁴</td><td class="n">7.2 × 10⁻⁴</td><td class="n">1.4 × 10⁻³</td></tr>
+<tr><td>LLaMa</td><td>CI → RAG</td><td class="n">1.0 × 10⁻¹¹</td><td class="n">3.0 × 10⁻¹¹</td><td class="n">4.0 × 10⁻¹¹</td></tr>
+<tr><td>LLaMa</td><td>RAG → RAG + CI</td><td class="n">7.2 × 10⁻⁴</td><td class="n">7.2 × 10⁻⁴</td><td class="n">2.9 × 10⁻³</td></tr>
+<tr><td>LLaMa</td><td>RAG + CI → OMC</td><td class="n">&lt; 10⁻¹²</td><td class="n">&lt; 10⁻¹²</td><td class="n">&lt; 10⁻¹²</td></tr>
+<tr><td>GPT</td><td>Base → CI</td><td class="n">6.2 × 10⁻³</td><td class="n">0.012</td><td class="n">0.025</td></tr>
+<tr><td>GPT</td><td>CI → RAG</td><td class="n">&lt; 10⁻¹²</td><td class="n">&lt; 10⁻¹²</td><td class="n">&lt; 10⁻¹²</td></tr>
+<tr><td>GPT</td><td>RAG → RAG + CI</td><td class="n">0.043</td><td class="n">0.043</td><td class="n"><b style="color:var(--red)">0.17</b></td></tr>
+<tr><td>GPT</td><td>RAG + CI → OMC</td><td class="n">6.4 × 10⁻¹²</td><td class="n">1.9 × 10⁻¹¹</td><td class="n">2.5 × 10⁻¹¹</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mute)"><span class="en">All p values are from Table 3 of the paper. CI here means code interpreter.</span><span class="zh">所有 p 值皆取自論文 Table 3。此處 CI 指 code interpreter（程式直譯器）。</span></p>
+<div class="box fact"><b class="h"><span class="en">Result</span><span class="zh">結果</span></b><span class="en">After Holm correction, every step is significant at 0.05. Under the most conservative correction (Bonferroni), one step is not: adding a code interpreter to RAG in GPT (p = 0.17).</span><span class="zh">經 Holm 校正後，每一步提升都在 0.05 水準下顯著。在最保守的 Bonferroni 校正下，只有一步不顯著：GPT 的 RAG 再加上程式直譯器（p = 0.17）。</span></div>
 </div>
 </section>
 
@@ -613,7 +556,6 @@ const bars=(rows,max,col)=>rows.map(r=>`<div style="display:grid;grid-template-c
 /* ---------- Table 3 data ---------- */
 const CF=['Base','Code Interpreter','RAG','RAG + CI','OpenMedCalc'];
 const K={LLaMa:[114,183,403,535,840],GPT:[361,460,768,823,952]};
-const P={LLaMa:[null,3.6e-4,1.0e-11,7.2e-4,1e-12],GPT:[null,6.2e-3,1e-12,0.043,6.4e-12]};
 const arms=[];for(const m of ['LLaMa','GPT'])CF.forEach((c,i)=>arms.push({m,c,i,k:K[m][i]}));
 const N=1000,Z=1.959964;
 const wilson=(k,n)=>{const p=k/n,z2=Z*Z,d=1+z2/n,ce=(p+z2/(2*n))/d,h=Z/d*Math.sqrt(p*(1-p)/n+z2/(4*n*n));return[ce-h,ce+h]};
@@ -675,48 +617,21 @@ $('cmpOut').innerHTML=`<div class="cols"><div><div class="out">${f2(or)}</div><s
 <div><div class="out">${(100*(pa-pb)).toFixed(1)}</div><small>${tt('difference in percentage points','百分點差')}</small></div><div><div class="out">${f2((1-pb)/(1-pa))}×</div><small>${tt('error-rate ratio B ÷ A (fold reduction)','錯誤率比 B ÷ A（下降倍數）')}</small></div><div><div class="out">${f2(pa/pb)}</div><small>${tt('accuracy ratio A ÷ B (for contrast)','準確率比 A ÷ B（對照用）')}</small></div></div>`};
 ['cmpA','cmpB'].forEach(id=>$(id).addEventListener('change',drawCmp));
 
-/* Wilson */
-const drawW=()=>{const k=Math.max(0,+$('wK').value),n=Math.max(1,+$('wN').value);if(k>n){$('wOut').textContent=tt('k must not exceed n.','k 不能大於 n。');return}
-const p=k/n,w=wilson(k,n),h=Z*Math.sqrt(p*(1-p)/n),wl=[p-h,p+h],pct=x=>(Math.abs(x)<5e-4?0:100*x).toFixed(1)+'%';
-const strip=(lo,hi,c)=>`<div style="position:relative;height:16px;background:var(--sunken);border-radius:4px;margin:4px 0 12px"><span style="position:absolute;left:${Math.max(0,lo)*100}%;width:${(Math.min(1,hi)-Math.max(0,lo))*100}%;top:0;bottom:0;background:${c};border-radius:4px;opacity:.75"></span><span style="position:absolute;left:${p*100}%;top:-3px;bottom:-3px;width:2px;background:var(--ink)"></span></div>`;
-$('wOut').innerHTML=`<div>p̂ = ${pct(p)}</div><div><b>Wilson</b> ${pct(w[0])} – ${pct(w[1])}</div>${strip(w[0],w[1],'var(--cyan)')}<div><b>Wald</b> ${pct(wl[0])} – ${pct(wl[1])} ${wl[0]<0||wl[1]>1?`<b style="color:var(--red)">${tt('leaves [0, 1]','超出 [0, 1]')}</b>`:''}${k==0||k==n?` <b style="color:var(--red)">${tt('zero width','寬度為零')}</b>`:''}</div>${strip(wl[0],wl[1],'var(--red)')}`};
-['wK','wN'].forEach(id=>$(id).addEventListener('input',drawW));
-
-/* normal */
-const invPhi=p=>{const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742];const q0=0.02425;let q,r;
-if(p<q0){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
-if(p>1-q0){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
-q=p-0.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)};
-const drawPZ=()=>{const p=+$('pzP').value;$('pzOut').innerHTML=p>0&&p<1?`|z| = ${f2(-invPhi(p/2))} <small>${tt('two-sided','雙尾')}; ${Math.abs(invPhi(p/2))>1.959964?tt('beyond','超出'):tt('within','落在')} ±1.96${tt('',' 之內').replace(' 之內',Math.abs(invPhi(p/2))>1.959964?'':' 之內')}</small>`:`<small>${tt('enter 0 &lt; p &lt; 1','請輸入 0 &lt; p &lt; 1')}</small>`};
-$('pzP').addEventListener('input',drawPZ);
-
-/* Holm */
-let hm='LLaMa',hs=0;
-const sci=(x,lt)=>lt||x<=1e-12?'<1e-12':x>=0.01?x.toFixed(3):x.toExponential(1);
-const drawH=()=>{const L=CF.slice(1).map((c,i)=>({c,p:P[hm][i+1]})).sort((a,b)=>a.p-b.p),m=4;let run=0;
-L.forEach((r,j)=>{r.mult=m-j;r.raw=Math.min(1,r.mult*r.p);run=Math.max(run,r.raw);r.holm=run;r.bon=Math.min(1,m*r.p)});
-$('hT').innerHTML=`<thead><tr><th>${tt('Rank j','排序 j')}</th><th>${tt('Comparison','比較')}</th><th class="n">${tt('Raw p','原始 p')}</th><th class="n">× (m − j + 1)</th><th class="n">Holm p</th><th class="n">Bonferroni p</th></tr></thead><tbody>${L.map((r,j)=>`<tr style="${j<hs?'':'opacity:.35'}"><td>${j+1}</td><td>${r.c} ${tt('vs previous','對前一組')}</td><td class="n">${sci(r.p)}</td><td class="n">×${r.mult}</td><td class="n"><b>${j<hs?sci(r.holm,r.p<=1e-12):'?'}</b></td><td class="n">${j<hs?sci(r.bon,r.p<=1e-12):'?'}</td></tr>`).join('')}</tbody>`;
-const r=L[hs-1];$('hMsg').innerHTML=hs==0?tt('Sort the 4 raw p values ascending, then press Next step.','先把 4 個原始 p 值由小到大排序，再按「下一步」。'):`${tt('Step','步驟')} ${hs}: ${esc(r.c)}: ${sci(r.p)} × ${r.mult} = ${sci(r.raw)}${r.holm>r.raw?tt(`, raised to ${sci(r.holm)} to stay monotone`,`，提高到 ${sci(r.holm)} 以維持單調`):''}. ${r.holm<0.05?tt('Reject H₀ at α = 0.05.','在 α = 0.05 下拒絕 H₀。'):tt('Fail to reject.','無法拒絕。')}${hs==4?tt(' All steps done; compare with Table 3 columns P2 and P3.',' 全部完成；請與 Table 3 的 P2、P3 欄比較。'):''}`;
-$('hStep').disabled=hs>=4};
-$('hL').addEventListener('click',()=>{hm='LLaMa';hs=0;$('hL').classList.add('on');$('hG').classList.remove('on');drawH()});
-$('hG').addEventListener('click',()=>{hm='GPT';hs=0;$('hG').classList.add('on');$('hL').classList.remove('on');drawH()});
-$('hStep').addEventListener('click',()=>{hs=Math.min(4,hs+1);drawH()});
-
 /* focused error bars */
 const drawFoc=()=>{$('focBars').innerHTML=`<p style="font-size:15px;margin:14px 0 4px"><b>${tt('Estimated error classes, all arms (n = 4,561)','估計的錯誤類型，全部組別（n = 4,561）')}</b></p>`+bars([[tt('Interpretation','Interpretation 解讀'),1200,'var(--red)','1,200 (26%)'],[tt('Assignment','Assignment 配分'),1122,'','1,122 (25%)'],[tt('Incorrect formula','Incorrect formula 公式'),992,'','992 (22%)'],[tt('All other classes','其他所有類型'),1247,'var(--mute)','1,247 (27%)']],1247)+
 `<p style="font-size:15px;margin:14px 0 4px"><b>${tt('Share of assignment errors','Assignment error 所占比例')}</b></p>`+bars([[tt('Base & CI arms','Base 與 CI 組'),29.4,'','846 / 2,882 = 29%'],[tt('RAG & OMC arms','RAG 與 OMC 組'),16.4,'var(--cyan)','276 / 1,679 = 16%']],35)};
 
 
 /* reading map */
-const RD={rdT:[['Jurafsky, D. & Martin, J. H. Speech and Language Processing, 3rd ed. draft (Stanford, online)','Language models, Transformers, IR & RAG','語言模型、Transformer、資訊檢索與 RAG','KP 2, 13'],['Goodfellow, I., Bengio, Y. & Courville, A. Deep Learning (MIT Press, 2016)','Softmax output units','Softmax 輸出單元','KP 2'],['Manning, C. D., Raghavan, P. & Schütze, H. Introduction to Information Retrieval (Cambridge UP, 2008), ch. 6','Vector space model, cosine similarity','向量空間模型、餘弦相似度','KP 13'],['Agresti, A. Categorical Data Analysis, 3rd ed. (Wiley, 2013)','Binomial inference, odds ratios, logistic regression, marginal models & GEE','二項推論、勝算比、logistic 迴歸、邊際模型與 GEE','KP 17, 19, 21'],['Hosmer, D. W., Lemeshow, S. & Sturdivant, R. X. Applied Logistic Regression, 3rd ed. (Wiley, 2013)','Interpreting coefficients as odds ratios','把係數解讀為勝算比','KP 17, 21'],['Fitzmaurice, G. M., Laird, N. M. & Ware, J. H. Applied Longitudinal Analysis, 2nd ed. (Wiley, 2011)','GEE, working correlation, sandwich estimator','GEE、工作相關矩陣、三明治估計量','KP 21'],['Casella, G. & Berger, R. L. Statistical Inference, 2nd ed. (Duxbury, 2002)','CLT, Wald tests, p values','中央極限定理、Wald 檢定、p 值','KP 19, 22']],
-rdP:[['Wilson, E. B. Probable inference, the law of succession, and statistical inference. JASA 22, 209–212 (1927)','Score interval','分數區間','KP 20'],['Agresti, A. & Coull, B. A. Approximate is better than "exact" for interval estimation of binomial proportions. Am. Stat. 52, 119–126 (1998)','Why not Wald','為什麼不用 Wald','KP 19, 20'],['Brown, L. D., Cai, T. T. & DasGupta, A. Interval estimation for a binomial proportion. Stat. Sci. 16, 101–133 (2001)','Coverage of Wald vs Wilson','Wald 與 Wilson 的涵蓋率','KP 19, 20'],['Liang, K.-Y. & Zeger, S. L. Longitudinal data analysis using generalized linear models. Biometrika 73, 13–22 (1986)','Original GEE paper','GEE 原始論文','KP 21'],['Holm, S. A simple sequentially rejective multiple test procedure. Scand. J. Stat. 6, 65–70 (1979)','Holm step-down','Holm 逐步校正','KP 23'],['Dunn, O. J. Multiple comparisons among means. JASA 56, 52–64 (1961)','Bonferroni correction','Bonferroni 校正','KP 23'],['Lip, G. Y. H. et al. Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation. Chest 137, 263–272 (2010)','CHA₂DS₂-VASc','CHA₂DS₂-VASc','KP 5'],['Kamath, P. S. et al. A model to predict survival in patients with end-stage liver disease. Hepatology 33, 464–470 (2001)','MELD','MELD','KP 6'],['Kim, W. R. et al. Hyponatremia and mortality among patients on the liver-transplant waiting list. NEJM 359, 1018–1026 (2008)','MELD-Na sodium term','MELD-Na 的鈉修正項','KP 6'],['Vaswani, A. et al. Attention is all you need. NeurIPS (2017)','Transformer','Transformer','KP 2'],['Wei, J. et al. Chain-of-thought prompting elicits reasoning in large language models. NeurIPS (2022)','CoT','CoT','KP 3'],['Lewis, P. et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS (2020)','RAG','RAG','KP 3, 13']],
+const RD={rdT:[['Jurafsky, D. & Martin, J. H. Speech and Language Processing, 3rd ed. draft (Stanford, online)','Language models, Transformers, IR & RAG','語言模型、Transformer、資訊檢索與 RAG','KP 2, 13'],['Goodfellow, I., Bengio, Y. & Courville, A. Deep Learning (MIT Press, 2016)','Softmax output units','Softmax 輸出單元','KP 2'],['Manning, C. D., Raghavan, P. & Schütze, H. Introduction to Information Retrieval (Cambridge UP, 2008), ch. 6','Vector space model, cosine similarity','向量空間模型、餘弦相似度','KP 13'],['Agresti, A. Categorical Data Analysis, 3rd ed. (Wiley, 2013)','Binomial inference, odds ratios, logistic regression, marginal models & GEE','二項推論、勝算比、logistic 迴歸、邊際模型與 GEE','KP 17, 19'],['Hosmer, D. W., Lemeshow, S. & Sturdivant, R. X. Applied Logistic Regression, 3rd ed. (Wiley, 2013)','Interpreting coefficients as odds ratios','把係數解讀為勝算比','KP 17']],
+rdP:[['Lip, G. Y. H. et al. Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation. Chest 137, 263–272 (2010)','CHA₂DS₂-VASc','CHA₂DS₂-VASc','KP 5'],['Kamath, P. S. et al. A model to predict survival in patients with end-stage liver disease. Hepatology 33, 464–470 (2001)','MELD','MELD','KP 6'],['Kim, W. R. et al. Hyponatremia and mortality among patients on the liver-transplant waiting list. NEJM 359, 1018–1026 (2008)','MELD-Na sodium term','MELD-Na 的鈉修正項','KP 6'],['Vaswani, A. et al. Attention is all you need. NeurIPS (2017)','Transformer','Transformer','KP 2'],['Wei, J. et al. Chain-of-thought prompting elicits reasoning in large language models. NeurIPS (2022)','CoT','CoT','KP 3'],['Lewis, P. et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS (2020)','RAG','RAG','KP 3, 13']],
 rdC:[['[8] Yao, S. et al. ReAct: synergizing reasoning and acting in language models. ICLR (2023)','Agent loop','Agent 迴圈','KP 3, 12'],['[24] Schick, T. et al. Toolformer. NeurIPS 36 (2023)','Tool-using LMs','會使用工具的語言模型','KP 3'],['[6] Patel, D. et al. Evaluating prompt engineering on GPT-3.5 in USMLE-style medical calculations. Sci. Rep. 14, 17341 (2024)','CoT gives no gain on calculations','CoT 對計算沒有幫助','KP 3'],['[25] Goodell, A. J. et al. medRxiv preprint (2023)','Earlier version of this study','本研究的早期版本','KP 1']]};
 let read={};try{read=JSON.parse(localStorage.getItem('omc-read')||'{}')}catch(e){}
-const drawRd=()=>{let n=0,d=0;for(const g in RD){$(g).innerHTML=RD[g].map((r,i)=>{const id=g+i;n++;if(read[id])d++;return`<label class="rd"><input type="checkbox" data-id="${id}" ${read[id]?'checked':''}><span>${esc(r[0])}<br><span class="k">${esc(tt(r[1],r[2]))} · ${tt('supports','對應')} ${esc(r[3])}</span></span></label>`}).join('')}
+const drawRd=()=>{let n=0,d=0;for(const g in RD){$(g).innerHTML=RD[g].map((r,i)=>{const id=g+(g==='rdP'?i+6:i);/* +6: keeps saved ticks aligned after 6 entries were removed */n++;if(read[id])d++;return`<label class="rd"><input type="checkbox" data-id="${id}" ${read[id]?'checked':''}><span>${esc(r[0])}<br><span class="k">${esc(tt(r[1],r[2]))} · ${tt('supports','對應')} ${esc(r[3])}</span></span></label>`}).join('')}
 $('rdCount').innerHTML=`${n} <small>${tt(`sources: ${RD.rdT.length} textbooks, ${RD.rdP.length+RD.rdC.length} papers`,`筆資料：${RD.rdT.length} 本課本、${RD.rdP.length+RD.rdC.length} 篇論文`)}</small>`;$('rdDone').innerHTML=`${d} <small>${tt('ticked as read','已勾選為讀過')}</small>`};
 document.getElementById('reading').addEventListener('change',e=>{const id=e.target.dataset?.id;if(!id)return;read[id]=e.target.checked;try{localStorage.setItem('omc-read',JSON.stringify(read))}catch(x){}drawRd()});
 
-const redraw=()=>{meld();drawErr();drawExp();drawAg();drawRag();drawT3();drawCmp();drawW();drawPZ();drawH();drawFoc();drawRd()};
+const redraw=()=>{meld();drawErr();drawExp();drawAg();drawRag();drawT3();drawCmp();drawFoc();drawRd()};
 redraw();
 
 /* theme */
