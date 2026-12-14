@@ -149,7 +149,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <tr><td>RAG</td><td><span class="en">Retrieval-augmented generation: the MDCalc instruction page most similar to the prompt is pasted into the prompt</span><span class="zh">檢索增強生成：把與提示最相似的 MDCalc 說明頁貼進提示中</span></td><td>KP 13</td></tr>
 <tr><td>OpenMedCalc (OMC)</td><td><span class="en">The authors' API of 10 hand-built, physician-validated calculator functions</span><span class="zh">作者建立的 API，包含 10 個手寫且經醫師驗證的計算器函式</span></td><td>KP 14</td></tr>
 <tr><td>Arm</td><td><span class="en">One LLM + one tool configuration (10 arms in total)</span><span class="zh">一個 LLM + 一種工具配置（共 10 組）</span></td><td>KP 11</td></tr>
-<tr><td>ABACUS-212 / -409</td><td><span class="en">The released annotated datasets (exploratory and focused error analysis)</span><span class="zh">作者公開的標註資料集（探索性與聚焦錯誤分析）</span></td><td>KP 9, KP 24</td></tr>
+<tr><td>ABACUS-212 / -409</td><td><span class="en">The released annotated datasets (exploratory and focused error analysis)</span><span class="zh">作者公開的標註資料集（探索性與聚焦錯誤分析）</span></td><td>KP 9, KP 20</td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -274,8 +274,8 @@ $$\begin{gathered}\text{MELD-Na}=\begin{cases}\text{MELD}_{(i)}+1.32\,(137-\text
 <div class="eq" id="E9"><span class="tag">(E9)</span>
 $$\hat y=\underbrace{R}_{\text{report}}\circ\underbrace{C}_{\text{calculate}}\circ\underbrace{F}_{\text{formula}}\circ\underbrace{A}_{\text{assign}}\circ\underbrace{K}_{\text{criteria}}\circ\underbrace{I}_{\text{interpret}}\,(\text{vignette})$$
 <dl class="vars"><dt>\(I\)</dt><dd><span class="en">text → patient data \(\mathbf x\)</span><span class="zh">文字 → 病人資料 \(\mathbf x\)</span></dd><dt>\(K\)</dt><dd><span class="en">choose the criteria set \(\{c_k\}\)</span><span class="zh">選擇評分條件集合 \(\{c_k\}\)</span></dd><dt>\(A\)</dt><dd><span class="en">attach weights \(w_k\)</span><span class="zh">給每個條件配分 \(w_k\)</span></dd><dt>\(F\)</dt><dd><span class="en">choose the combining rule (sum, log-linear…)</span><span class="zh">選擇組合規則（加總、對數線性…）</span></dd><dt>\(C\)</dt><dd><span class="en">carry out the arithmetic</span><span class="zh">執行算術</span></dd><dt>\(R\)</dt><dd><span class="en">translate the number into a clinical statement</span><span class="zh">把數字轉成臨床解讀</span></dd></dl></div>
-<p class="en">With a task-specific tool, \(K,A,F,C\) are executed by deterministic code, so \(\hat y=R\circ\text{Tool}\circ I\). Only interpretation (and in principle reporting) can still go wrong; KP 24 shows this is exactly what the authors observed.</p>
-<p class="zh">使用專用工具時，\(K,A,F,C\) 都由確定性的程式執行，所以 \(\hat y=R\circ\text{Tool}\circ I\)。只剩解讀（理論上還有回報）可能出錯；KP 24 會顯示這正是作者觀察到的結果。</p>
+<p class="en">With a task-specific tool, \(K,A,F,C\) are executed by deterministic code, so \(\hat y=R\circ\text{Tool}\circ I\). Only interpretation (and in principle reporting) can still go wrong; KP 20 shows that the authors found only interpretation errors in these arms.</p>
+<p class="zh">使用專用工具時，\(K,A,F,C\) 都由確定性的程式執行，所以 \(\hat y=R\circ\text{Tool}\circ I\)。只剩解讀（理論上還有回報）可能出錯；KP 20 會說明，作者在這些組別中只發現解讀錯誤。</p>
 <div class="lab"><h4><span class="en">Error-injection lab: break one link of Mr Jones's CHA₂DS₂-VASc</span><span class="zh">錯誤注入實驗：弄斷 Jones 先生 CHA₂DS₂-VASc 推理鏈的一環</span></h4><p class="hint"><span class="en">Each button reproduces the example error the paper gives for that class in Fig. 3.</span><span class="zh">每個按鈕重現論文 Fig. 3 中該錯誤類型的範例。</span></p>
 <div id="errBtns" style="display:flex;flex-wrap:wrap;gap:8px"></div>
 <style>.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:14px 0}.chain div{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14.5px}.chain div b{display:block;font-size:13px;color:var(--mute)}.chain div.bad{border-color:var(--red);background:var(--red-s)}</style>
@@ -476,49 +476,23 @@ $$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OMC}}},\qquad 
 
 <section class="band" id="errors">
 <div class="wrap">
-<span class="kp">KP 24–25 · <span class="en">Focused error analysis</span><span class="zh">聚焦錯誤分析</span></span>
-<h2>Tools remove every error class except misreading the patient<span class="hz">工具消除了除「誤讀病例」以外的所有錯誤</span></h2>
+<span class="kp">KP 20–21 · <span class="en">Focused error analysis</span><span class="zh">聚焦錯誤分析</span></span>
+<h2>With OpenMedCalc, only interpretation errors were found<span class="hz">使用 OpenMedCalc 時，只發現解讀錯誤</span></h2>
 
-<h3 id="kp24">KP 24 · Extrapolating 409 annotations to 4,561 errors<span class="hz">由 409 筆標註外推到 4,561 個錯誤</span></h3>
-<span class="src p">Paper: Results and Methods, "Error classification"</span><span class="src d">Derived: totals reconstructed from Table 3</span>
-<p class="en">Physicians could not read every wrong answer. They sampled up to 5 incorrect responses from each of the 100 bins (2 LLMs × 5 configs × 10 calculators), 409 in total, and assumed each bin's class mix applied to all its errors. This is stratified ratio estimation:</p>
-<p class="zh">醫師無法逐一閱讀每個錯誤答案。他們從 100 個分層（2 個 LLM × 5 種配置 × 10 個計算器）中，每層最多抽 5 個錯誤回答，共 409 個，並假設每層的錯誤類型比例適用於該層全部錯誤。這是分層比例估計：</p>
-<div class="eq" id="E25"><span class="tag">(E25)</span>
-$$\hat N_c=\sum_{b=1}^{100}N_b\cdot\frac{a_{b,c}}{A_b}$$
-<dl class="vars"><dt>\(b\)</dt><dd><span class="en">bin = (LLM, config, calculator)</span><span class="zh">分層 = (LLM, 配置, 計算器)</span></dd><dt>\(N_b\)</dt><dd><span class="en">number of incorrect answers in bin \(b\)</span><span class="zh">分層 \(b\) 中的錯誤答案數</span></dd><dt>\(A_b\)</dt><dd><span class="en">number annotated in bin \(b\) (≤ 5)</span><span class="zh">分層 \(b\) 中被標註的數量（≤ 5）</span></dd><dt>\(a_{b,c}\)</dt><dd><span class="en">annotated answers in bin \(b\) showing class \(c\)</span><span class="zh">分層 \(b\) 被標註答案中屬於類型 \(c\) 的數量</span></dd></dl></div>
-<p class="en">The paper's example: if 3 of 5 annotated LLaMa-base-SOFA errors were interpretation errors, 60% of that bin's errors are assumed to be interpretation errors.</p>
-<p class="zh">論文的例子：若 LLaMa-base-SOFA 被標註的 5 個錯誤中有 3 個是 interpretation error，就假設該層 60% 的錯誤都是 interpretation error。</p>
-<ol class="steps en">
-<li>Total incorrect, from Table 3: \(10{,}000-(114+183+403+535+840+361+460+768+823+952)=10{,}000-5{,}439=\mathbf{4{,}561}\). This is the paper's denominator.</li>
-<li>Base + CI arms: \((886+817)+(639+540)=\mathbf{2{,}882}\) errors; RAG/OMC arms: \(4{,}561-2{,}882=\mathbf{1{,}679}\). Both match the text.</li>
-<li>Assignment-error share: \(846/2{,}882=29.4\%\) without retrieval/tools vs \(276/1{,}679=16.4\%\) with them.</li>
-</ol>
-<ol class="steps zh">
-<li>由 Table 3 算出錯誤總數：\(10{,}000-(114+183+403+535+840+361+460+768+823+952)=10{,}000-5{,}439=\mathbf{4{,}561}\)。這就是論文的分母。</li>
-<li>Base + CI 組：\((886+817)+(639+540)=\mathbf{2{,}882}\) 個錯誤；RAG／OMC 組：\(4{,}561-2{,}882=\mathbf{1{,}679}\)。兩者都和內文一致。</li>
-<li>Assignment error 比例：沒有檢索／工具時 \(846/2{,}882=29.4\%\)，有時 \(276/1{,}679=16.4\%\)。</li>
-</ol>
+<h3 id="kp20">KP 20 · Which errors remain<span class="hz">還剩下哪些錯誤</span></h3>
+<span class="src p">Paper: Results and Methods, "Error classification"; Fig. 2d</span>
+<p class="en">Physicians annotated a sample of 409 incorrect responses, up to 5 for each combination of LLM, configuration and calculator. The class proportions in each group were then extrapolated to all 4,561 incorrect answers, so the counts below are estimates.</p>
+<p class="zh">醫師抽樣標註 409 個錯誤回答，每種 LLM、配置與計算器的組合最多抽 5 個，再把各組的錯誤類型比例外推到全部 4,561 個錯誤答案。所以以下數量都是估計值。</p>
 <div id="focBars"></div>
-<div class="box warn"><b class="h"><span class="en">Inconsistencies in the paper</span><span class="zh">論文內部不一致</span></b><span class="en">"492 identified errors (222 in GPT and 273 in LLaMa)": 222 + 273 = 495, not 492. The Introduction says the physicians annotated 612 responses, while Data availability says 621 vignettes underwent error analysis. Since 212 + 409 = 621, the "612" is most likely a transposition typo. Neither affects the conclusions.</span><span class="zh">「共找到 492 個錯誤（GPT 222 個、LLaMa 273 個）」：222 + 273 = 495，不是 492。Introduction 說醫師標註了 612 個回答，Data availability 則說 621 個病例做了錯誤分析。因為 212 + 409 = 621，「612」很可能是數字順序打錯。兩者都不影響結論。</span></div>
-<div class="box inf"><b class="h"><span class="en">Reasonable inference: a limitation of (E25)</span><span class="zh">合理推論：(E25) 的限制</span></b><span class="en">Bins of strong arms (e.g. GPT + OMC on six calculators at 100%) contain 0 errors, while weak arms have dozens. The paper notes "sparse bins led to models with inferior performance being overrepresented" in the annotated sample. The class shares are estimates with no reported uncertainty.</span><span class="zh">強的組別（例如 GPT + OMC 在六個計算器上 100% 正確）在這些分層中沒有錯誤，弱的組別則有幾十個。論文也指出，稀疏的分層使表現較差的模型在標註樣本中比例過高。各類型比例是估計值，且沒有報告不確定性。</span></div>
-<p class="en">The key observation: in the OpenMedCalc arms, only <b>interpretation errors</b> were found. This is what the chain in (E9) predicts: once the steps after interpretation are done by a deterministic tool, every remaining error must come from the interpretation step itself. The residual ARISCAT failures (GPT + OMC only 70%) were exactly that: deciding whether an incision is peripheral, upper abdominal or intrathoracic.</p>
-<p class="zh">關鍵觀察：在 OpenMedCalc 組中只發現 <b>interpretation error</b>。這正是 (E9) 的推理鏈所預測的：一旦解讀之後的步驟都由確定性的工具完成，剩下的錯誤一定來自解讀這一步本身。ARISCAT 殘留的錯誤（GPT + OMC 只有 70%）正是如此：判斷切口屬於周邊、上腹部或胸腔內。</p>
+<div class="box fact"><b class="h"><span class="en">Key finding</span><span class="zh">關鍵發現</span></b><span class="en">In the OpenMedCalc arms, only <b>interpretation errors</b> were identified. This fits the reasoning chain in KP 7: the tool takes over the criteria, points, formula and arithmetic, but the LLM still has to read the patient's story correctly.</span><span class="zh">在 OpenMedCalc 組中，只發現 <b>interpretation error（解讀錯誤）</b>。這符合 KP 7 的推理鏈：條件、配分、公式和算術都交給工具，但 LLM 仍須自己正確讀懂病例。</span></div>
+<p class="en"><b>Example:</b> GPT + OpenMedCalc scored only 70% on ARISCAT. The paper attributes this in part to GPT-based models struggling to group surgical incisions as peripheral, upper abdominal or intrathoracic.</p>
+<p class="zh"><b>例子：</b>GPT + OpenMedCalc 在 ARISCAT 只有 70% 正確。論文認為部分原因是 GPT 模型難以把手術切口歸類為周邊、上腹部或胸腔內。</p>
 
-<h3 id="kp25">KP 25 · How wrong is wrong? Normalised error<span class="hz">錯多少：正規化誤差</span></h3>
-<span class="src p">Paper: Fig. 2e</span><span class="src d">Derived: definition written out</span>
-<div class="eq" id="E26"><span class="tag">(E26)</span>
-$$\varepsilon=\frac{|\hat y-y^{\text{true}}|}{R_{\max}-R_{\min}}\ge 0$$
-<dl class="vars"><dt>\(R_{\max}-R_{\min}\)</dt><dd><span class="en">valid range of the calculator, so errors on 0–9 and 6–40 scales become comparable. \(\varepsilon\) exceeds 1 (100%) when the answer is so far off that it misses by more than the whole range; Fig. 2e shows errors above 100%, and a few above 1000%</span><span class="zh">計算器的有效範圍，讓 0–9 與 6–40 等不同尺度的誤差可以比較。若答案離譜到誤差大於整個範圍，\(\varepsilon\) 會超過 1（100%）；Fig. 2e 中就有超過 100%、少數甚至超過 1000% 的誤差</span></dd></dl></div>
-<ol class="steps en">
-<li>HAS-BLED (0–9), answer 5 vs truth 4: \(\varepsilon=1/9=0.11\). Clinically both mean "high bleeding risk".</li>
-<li>MELD-Na (6–40), the Fig. 4 bug, 26 vs 30: \(\varepsilon=4/34=0.12\). A similar \(\varepsilon\), but four MELD points could change transplant priority.</li>
-</ol>
-<ol class="steps zh">
-<li>HAS-BLED（0–9），回答 5、正解 4：\(\varepsilon=1/9=0.11\)。臨床上兩者都代表「高出血風險」。</li>
-<li>MELD-Na（6–40），Fig. 4 的錯誤，26 對 30：\(\varepsilon=4/34=0.12\)。\(\varepsilon\) 相近，但相差 4 分就可能改變移植優先順序。</li>
-</ol>
-<p class="en">The paper reports that higher-accuracy arms tended to make smaller errors, with OpenMedCalc as the exception: its errors fall in a narrower range. Fig. 2e adds detail (values read off the plot by eye). The narrow range holds for GPT + OMC only, and its errors are <b>concentrated, not small</b>: the median is about 80% of the range, against about 7% for GPT + RAG + CI. LLaMa + OMC is widely spread, with a median near 33%. So OpenMedCalc makes errors rarer, but not necessarily milder when they occur.</p>
-<p class="zh">論文指出，準確率較高的組別錯誤通常也較小，但 OpenMedCalc 是例外：它的誤差範圍較窄。Fig. 2e 可看出更多細節（數值為目測）：範圍窄只適用於 GPT + OMC，而且它的誤差是<b>集中，不是小</b>：中位數約為範圍的 80%，GPT + RAG + CI 則約 7%。LLaMa + OMC 的分佈很廣，中位數約 33%。所以 OpenMedCalc 讓錯誤變少，但一旦出錯，不一定比較輕微。</p>
+<h3 id="kp21">KP 21 · How large the errors are<span class="hz">錯誤有多大</span></h3>
+<span class="src p">Paper: Results; Fig. 2e</span>
+<p class="en">For each wrong answer, the authors divided the absolute error by the calculator's valid range. Higher-performing models tended to make smaller errors. The exception was OpenMedCalc, whose errors fell in a narrower range.</p>
+<p class="zh">對每個錯誤答案，作者把絕對誤差除以計算器的有效範圍。表現較好的模型，誤差通常也較小；例外是 OpenMedCalc，它的誤差範圍較窄。</p>
+<div class="box inf"><b class="h"><span class="en">My reading of Fig. 2e, not a claim of the paper</span><span class="zh">我對 Fig. 2e 的解讀，非論文主張</span></b><span class="en">The figure caption says tools reduce error severity. Read by eye, however, the median error of GPT + OpenMedCalc is about 80% of the range, against about 7% for GPT + RAG + CI. Errors became much rarer, but the few that remain are not necessarily small.</span><span class="zh">圖說寫工具能降低錯誤的嚴重程度。但目測圖上的數值，GPT + OpenMedCalc 的誤差中位數約為範圍的 80%，GPT + RAG + CI 則約 7%。錯誤變少很多，但剩下的少數錯誤不一定小。</span></div>
 </div>
 </section>
 
@@ -618,7 +592,7 @@ $('cmpOut').innerHTML=`<div class="cols"><div><div class="out">${f2(or)}</div><s
 ['cmpA','cmpB'].forEach(id=>$(id).addEventListener('change',drawCmp));
 
 /* focused error bars */
-const drawFoc=()=>{$('focBars').innerHTML=`<p style="font-size:15px;margin:14px 0 4px"><b>${tt('Estimated error classes, all arms (n = 4,561)','估計的錯誤類型，全部組別（n = 4,561）')}</b></p>`+bars([[tt('Interpretation','Interpretation 解讀'),1200,'var(--red)','1,200 (26%)'],[tt('Assignment','Assignment 配分'),1122,'','1,122 (25%)'],[tt('Incorrect formula','Incorrect formula 公式'),992,'','992 (22%)'],[tt('All other classes','其他所有類型'),1247,'var(--mute)','1,247 (27%)']],1247)+
+const drawFoc=()=>{$('focBars').innerHTML=`<p style="font-size:15px;margin:14px 0 4px"><b>${tt('Estimated error classes, all arms (n = 4,561)','估計的錯誤類型，全部組別（n = 4,561）')}</b></p>`+bars([[tt('Interpretation','Interpretation 解讀'),1200,'var(--red)','1,200 (26%)'],[tt('Assignment','Assignment 配分'),1122,'','1,122 (24%)'],[tt('Incorrect formula','Incorrect formula 公式'),992,'','992 (21%)']],1200)+`<p style="font-size:14px;color:var(--mute)">${tt('Three most common classes; percentages as printed in the paper. Recomputed, the last two are 24.6% and 21.7%.','最常見的三類；百分比依論文所列。重新計算時，後兩者為 24.6% 與 21.7%。')}</p>`+
 `<p style="font-size:15px;margin:14px 0 4px"><b>${tt('Share of assignment errors','Assignment error 所占比例')}</b></p>`+bars([[tt('Base & CI arms','Base 與 CI 組'),29.4,'','846 / 2,882 = 29%'],[tt('RAG & OMC arms','RAG 與 OMC 組'),16.4,'var(--cyan)','276 / 1,679 = 16%']],35)};
 
 
