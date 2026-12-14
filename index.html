@@ -564,8 +564,8 @@ $$\hat N_c=\sum_{b=1}^{100}N_b\cdot\frac{a_{b,c}}{A_b}$$
 <h3 id="kp25">KP 25 · How wrong is wrong? Normalised error<span class="hz">錯多少：正規化誤差</span></h3>
 <span class="src p">Paper: Fig. 2e</span><span class="src d">Derived: definition written out</span>
 <div class="eq" id="E26"><span class="tag">(E26)</span>
-$$\varepsilon=\frac{|\hat y-y^{\text{true}}|}{R_{\max}-R_{\min}}\in[0,1]$$
-<dl class="vars"><dt>\(R_{\max}-R_{\min}\)</dt><dd><span class="en">valid range of the calculator, so errors on 0–9 and 6–40 scales become comparable</span><span class="zh">計算器的有效範圍，讓 0–9 與 6–40 等不同尺度的誤差可以比較</span></dd></dl></div>
+$$\varepsilon=\frac{|\hat y-y^{\text{true}}|}{R_{\max}-R_{\min}}\ge 0$$
+<dl class="vars"><dt>\(R_{\max}-R_{\min}\)</dt><dd><span class="en">valid range of the calculator, so errors on 0–9 and 6–40 scales become comparable. \(\varepsilon\) exceeds 1 (100%) when the answer is so far off that it misses by more than the whole range; Fig. 2e shows errors above 100%, and a few above 1000%</span><span class="zh">計算器的有效範圍，讓 0–9 與 6–40 等不同尺度的誤差可以比較。若答案離譜到誤差大於整個範圍，\(\varepsilon\) 會超過 1（100%）；Fig. 2e 中就有超過 100%、少數甚至超過 1000% 的誤差</span></dd></dl></div>
 <ol class="steps en">
 <li>HAS-BLED (0–9), answer 5 vs truth 4: \(\varepsilon=1/9=0.11\). Clinically both mean "high bleeding risk".</li>
 <li>MELD-Na (6–40), the Fig. 4 bug, 26 vs 30: \(\varepsilon=4/34=0.12\). A similar \(\varepsilon\), but four MELD points could change transplant priority.</li>
@@ -574,8 +574,8 @@ $$\varepsilon=\frac{|\hat y-y^{\text{true}}|}{R_{\max}-R_{\min}}\in[0,1]$$
 <li>HAS-BLED（0–9），回答 5、正解 4：\(\varepsilon=1/9=0.11\)。臨床上兩者都代表「高出血風險」。</li>
 <li>MELD-Na（6–40），Fig. 4 的錯誤，26 對 30：\(\varepsilon=4/34=0.12\)。\(\varepsilon\) 相近，但相差 4 分就可能改變移植優先順序。</li>
 </ol>
-<p class="en">Higher-accuracy arms also made smaller errors, with OpenMedCalc having the narrowest spread: when the tool is given a wrong input, the output moves by only that input's weight.</p>
-<p class="zh">準確率較高的組別，錯誤也較小，OpenMedCalc 的誤差分佈最窄：工具收到錯誤輸入時，輸出只會偏移該輸入的權重。</p>
+<p class="en">The paper reports that higher-accuracy arms tended to make smaller errors, with OpenMedCalc as the exception: its errors fall in a narrower range. Fig. 2e adds detail (values read off the plot by eye). The narrow range holds for GPT + OMC only, and its errors are <b>concentrated, not small</b>: the median is about 80% of the range, against about 7% for GPT + RAG + CI. LLaMa + OMC is widely spread, with a median near 33%. So OpenMedCalc makes errors rarer, but not necessarily milder when they occur.</p>
+<p class="zh">論文指出，準確率較高的組別錯誤通常也較小，但 OpenMedCalc 是例外：它的誤差範圍較窄。Fig. 2e 可看出更多細節（數值為目測）：範圍窄只適用於 GPT + OMC，而且它的誤差是<b>集中，不是小</b>：中位數約為範圍的 80%，GPT + RAG + CI 則約 7%。LLaMa + OMC 的分佈很廣，中位數約 33%。所以 OpenMedCalc 讓錯誤變少，但一旦出錯，不一定比較輕微。</p>
 </div>
 </section>
 
