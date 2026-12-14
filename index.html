@@ -348,8 +348,8 @@ $$N_{\text{trials}}=\underbrace{2}_{\text{LLMs}}\times\underbrace{5}_{\text{tool
 <div class="lab"><h4><span class="en">Agent loop, step by step</span><span class="zh">Agent 迴圈逐步播放</span></h4><p class="hint"><span class="en">A schematic trial reconstructed from the Methods; messages are illustrative.</span><span class="zh">依 Methods 重建的示意試驗；訊息內容為示意。</span></p>
 <div id="agLog" style="display:grid;gap:8px"></div>
 <div style="display:flex;gap:8px;margin-top:12px"><button id="agNext"><span class="en">Next step</span><span class="zh">下一步</span></button><button id="agReset"><span class="en">Reset</span><span class="zh">重來</span></button></div></div>
-<p class="en">If each attempt independently fails with probability \(q\), the chance that all five fail is \(q^5\). Even a poor \(q=0.3\) gives \(0.3^5=0.0024\). <span style="color:var(--gold)">(Inference; attempts are not truly independent, because the authors set temperature to 0.1 and fixed a seed, so retries tend to repeat the same output.)</span> This explains why the paper's "no valid response" rate is small for GPT (&lt; 0.2%) but visible for LLaMa (5%), whose failures were often systematic, e.g. repeating broken Python without self-correcting.</p>
-<p class="zh">若每次嘗試獨立地以機率 \(q\) 失敗，五次全失敗的機率是 \(q^5\)。即使 \(q=0.3\) 這麼差，也只有 \(0.3^5=0.0024\)。<span style="color:var(--gold)">（推論；各次嘗試並非真正獨立：作者把溫度設為 0.1 並固定 seed，所以重試容易得到相同輸出。）</span>這解釋了為何 GPT 的「no valid response」比例很小（&lt; 0.2%），LLaMa 卻有 5%：LLaMa 的失敗常是系統性的，例如一直重複錯誤的 Python 而不修正。</p>
+<p class="en">The paper reports that many LLaMa responses ended mid-sentence or mid-calculation, leading to an invalid response (5% of cases for LLaMa, under 0.2% for GPT).</p>
+<p class="zh">論文指出，LLaMa 的許多回答寫到一半就中斷，造成無效回答（LLaMa 5%，GPT 不到 0.2%）。</p>
 
 <h3 id="kp13">KP 13 · RAG retrieval by cosine similarity<span class="hz">RAG：以餘弦相似度檢索</span></h3>
 <span class="src p">Paper: Methods, "Retrieval augmented generation"</span><span class="src t">Manning, Raghavan &amp; Schütze, IR book ch. 6; Lewis et al. 2020</span>
