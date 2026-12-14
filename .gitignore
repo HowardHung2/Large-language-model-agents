@@ -1,0 +1,19 @@
+# MDCalc 的著作，保留所有權利，不在原作者的 MIT 授權範圍內，因此不公開轉載
+# 原始位置：https://github.com/stanfordaimlab/llm-as-clinical-calculator
+/llm-as-clinical-calculator-main/external_data/
+
+# Git LFS 指標檔：下載版沒有實際內容，需要時請到原始 repo 取得
+/llm-as-clinical-calculator-main/llm_calc/data/.gitattributes
+/llm-as-clinical-calculator-main/llm_calc/data/build_database/.gitattributes
+/llm-as-clinical-calculator-main/llm_calc/data/build_database/arm.csv
+/llm-as-clinical-calculator-main/llm_calc/data/build_database/calculator.csv
+/llm-as-clinical-calculator-main/llm_calc/data/build_database/cases/cases.json
+/llm-as-clinical-calculator-main/llm_calc/data/build_database/criterion_option.csv
+/llm-as-clinical-calculator-main/llm_calc/data/build_database/data.xlsx
+/llm-as-clinical-calculator-main/llm_calc/data/build_database/excel_as_csvs/arm.csv
+/llm-as-clinical-calculator-main/llm_calc/data/build_database/excel_as_csvs/calculator.csv
+/llm-as-clinical-calculator-main/llm_calc/data/build_database/excel_as_csvs/criterion_option.csv
+/llm-as-clinical-calculator-main/llm_calc/data/build_database/excel_as_csvs/slugs.csv
+/llm-as-clinical-calculator-main/llm_calc/data/database/experiments_database.db
+/llm-as-clinical-calculator-main/llm_calc/data/database/inputs_database.db
+/llm-as-clinical-calculator-main/llm_calc/data/omc_api_definition/openapi.json
