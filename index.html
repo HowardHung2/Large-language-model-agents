@@ -63,7 +63,7 @@ nav.bar .tg{flex:none;min-width:64px}
 <nav class="bar" aria-label="Sections"><div class="in">
 <span class="brand">OpenMedCalc</span>
 <div class="links">
-<a href="#overview" data-zh="總覽">Overview</a><a href="#why" data-zh="為何算錯">Why LLMs miscount</a><a href="#calc" data-zh="計算器數學">Calculator math</a><a href="#explore" data-zh="探索性分析">Exploratory</a><a href="#focus" data-zh="聚焦設計">Focused design</a><a href="#results" data-zh="結果指標">Result metrics</a><a href="#stats" data-zh="統計">Statistics</a><a href="#errors" data-zh="錯誤分析">Error analysis</a><a href="#reading" data-zh="參考資料">Reading map</a>
+<a href="#overview" data-zh="總覽">Overview</a><a href="#why" data-zh="為何算錯">Why LLMs miscount</a><a href="#calc" data-zh="計算器數學">Calculator math</a><a href="#explore" data-zh="探索性分析">Exploratory</a><a href="#focus" data-zh="聚焦設計">Focused design</a><a href="#results" data-zh="結果指標">Result metrics</a><a href="#stats" data-zh="統計">Statistics</a><a href="#errors" data-zh="錯誤分析">Error analysis</a><a href="#data" data-zh="資料集">Datasets</a><a href="#reading" data-zh="參考資料">Reading map</a>
 </div>
 <button id="lang" class="tg" type="button" title="EN / 中文">中文</button>
 <button id="theme" class="tg" type="button" title="Light / Dark">Dark</button>
@@ -165,7 +165,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <tr><td>RAG</td><td><span class="en">Retrieval-augmented generation: the MDCalc instruction page most similar to the prompt is pasted into the prompt</span><span class="zh">檢索增強生成：把與提示最相似的 MDCalc 說明頁貼進提示中</span></td><td>KP 13</td></tr>
 <tr><td>OpenMedCalc (OMC)</td><td><span class="en">The authors' API of 10 hand-built, physician-validated calculator functions</span><span class="zh">作者建立的 API，包含 10 個手寫且經醫師驗證的計算器函式</span></td><td>KP 14</td></tr>
 <tr><td>Arm</td><td><span class="en">One LLM + one tool configuration (10 arms in total)</span><span class="zh">一個 LLM + 一種工具配置（共 10 組）</span></td><td>KP 11</td></tr>
-<tr><td>ABACUS-212 / -409</td><td><span class="en">The released annotated datasets (exploratory and focused error analysis)</span><span class="zh">作者公開的標註資料集（探索性與聚焦錯誤分析）</span></td><td>KP 9, KP 20</td></tr>
+<tr><td>ABACUS-212 / -409</td><td><span class="en">The released annotated datasets (exploratory and focused error analysis)</span><span class="zh">作者公開的標註資料集（探索性與聚焦錯誤分析）</span></td><td>KP 22</td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -587,6 +587,67 @@ $$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OMC}}},\qquad 
 <div class="box fact ans"><b class="h"><span class="en">Answer to RQ2, part 2: errors across all arms of the focused analysis</span><span class="zh">回答 RQ2（第二部分）：聚焦分析各組合計的錯誤</span></b><span class="en"><b>Interpretation</b> errors were the most common (26%), closely followed by assignment errors (24%).</span><span class="zh">最常見的是<b>解讀</b>錯誤（26%），其次是配分錯誤（24%）。</span></div>
 <div class="box fact ans"><b class="h"><span class="en">Answer to RQ3, part 2: which errors remain?</span><span class="zh">回答 RQ3（第二部分）：還剩什麼錯？</span></b><span class="en">With OpenMedCalc, only interpretation errors were found in the annotated sample: the tool calculates, but the LLM can still misread the patient.</span><span class="zh">使用 OpenMedCalc 後，標註樣本中只發現解讀錯誤：計算交給了工具，但 LLM 仍可能讀錯病例。</span></div>
 <div class="box ans" style="border-color:var(--ink)"><b class="h"><span class="en">Back to the main question</span><span class="zh">回到主問題</span></b><span class="en">LLMs on their own are not reliable enough for clinical calculation. Task-specific tools improve accuracy greatly, but even the best setup was still wrong in 4.8% of trials.</span><span class="zh">LLM 單獨做臨床計算並不可靠。專用工具能大幅提高準確率，但表現最好的組合仍有 4.8% 答錯。</span></div>
+</div>
+</section>
+
+<section class="band" id="data">
+<div class="wrap">
+<span class="kp">KP 22 · <span class="en">Datasets</span><span class="zh">資料集</span></span>
+<h2>What do the original data look like?<span class="hz">原始資料長什麼樣子？</span></h2>
+<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">The exploratory results and both error analyses come from two datasets that the authors made public. This is how they were made and what each field means.</span><span class="zh">探索性分析的結果，以及前後兩次錯誤分析，都來自作者公開的兩份資料集。最後來看它們怎麼產生，以及每個欄位的意思。</span></div>
+<span class="src p">Paper: Methods, Data availability</span><span class="src t"><span class="en">Public dataset</span><span class="zh">公開資料集</span></span>
+<h3>Specifications<span class="hz">資料集規格</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>ABACUS-212</th><th>ABACUS-409</th></tr></thead>
+<tbody>
+<tr><td><span class="en"><b>From</b></span><span class="zh"><b>來源</b></span></td><td><span class="en">Part 1, exploratory analysis</span><span class="zh">第一部分：探索性分析</span></td><td><span class="en">Part 2, focused analysis</span><span class="zh">第二部分：聚焦分析</span></td></tr>
+<tr><td><span class="en"><b>File</b></span><span class="zh"><b>檔案</b></span></td><td><a href="https://github.com/stanfordaimlab/llm-as-clinical-calculator/blob/main/datasets/abacus229.csv">abacus229.csv</a></td><td><a href="https://github.com/stanfordaimlab/llm-as-clinical-calculator/blob/main/datasets/abacus409.csv">abacus409.csv</a></td></tr>
+<tr><td><span class="en"><b>Records</b></span><span class="zh"><b>筆數</b></span></td><td><span class="en"><b>229</b>: 140 correct, 72 incorrect, 17 unable to answer. The 212 in the name are the scorable ones (140 + 72)</span><span class="zh"><b>229 筆</b>：答對 140、答錯 72、無法回答 17。名稱中的 212 是可評分的筆數（140 + 72）</span></td><td><span class="en"><b>409</b>: incorrect answers only (185 GPT, 224 LLaMa), sampled from 4,561</span><span class="zh"><b>409 筆</b>：只收錄答錯的回答（GPT 185、LLaMa 224），從 4,561 個錯誤答案中抽出</span></td></tr>
+<tr><td><span class="en"><b>Calculators</b></span><span class="zh"><b>計算器</b></span></td><td><span class="en">48</span><span class="zh">48 種</span></td><td><span class="en">10</span><span class="zh">10 種</span></td></tr>
+<tr><td><span class="en"><b>Error labels</b></span><span class="zh"><b>錯誤標籤</b></span></td><td><span class="en">82</span><span class="zh">82 個</span></td><td><span class="en">495</span><span class="zh">495 個</span></td></tr>
+<tr><td><span class="en"><b>Fields</b></span><span class="zh"><b>欄位數</b></span></td><td>7</td><td>9</td></tr>
+<tr><td><span class="en"><b>Patients</b></span><span class="zh"><b>病人</b></span></td><td><span class="en">Fictional</span><span class="zh">虛構</span></td><td><span class="en">Fictional</span><span class="zh">虛構</span></td></tr>
+</tbody></table></div>
+<h3>How the data were made<span class="hz">資料怎麼產生</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Step</span><span class="zh">步驟</span></th><th><span class="en">ABACUS-212</span><span class="zh">ABACUS-212</span></th><th><span class="en">ABACUS-409</span><span class="zh">ABACUS-409</span></th></tr></thead>
+<tbody>
+<tr><td><span class="en"><b>1. Write the questions</b></span><span class="zh"><b>1. 出題</b></span></td><td><span class="en">A physician wrote five fictional vignettes for each calculator</span><span class="zh">由醫師為每種計算器手寫 5 題虛構病例</span></td><td><span class="en">A physician wrote three templates per calculator; a program varied the details to make 100 vignettes each</span><span class="zh">由醫師為每種計算器寫 3 個範本，再用程式替換內容，各產生 100 題</span></td></tr>
+<tr><td><span class="en"><b>2. Get the answers</b></span><span class="zh"><b>2. 取得回答</b></span></td><td><span class="en">Typed into the ChatGPT website, one new conversation per question</span><span class="zh">輸入 ChatGPT 網頁版，每題開一個新對話</span></td><td><span class="en">1,000 vignettes × 10 agents, run through an automated framework</span><span class="zh">1,000 題 × 10 組 agent，由程式自動執行</span></td></tr>
+<tr><td><span class="en"><b>3. Judge right or wrong</b></span><span class="zh"><b>3. 判定對錯</b></span></td><td><span class="en"><b>Physicians</b> compared each answer with MDCalc</span><span class="zh">由<b>醫師</b>和 MDCalc 的答案比對</span></td><td><span class="en">A <b>program</b> calculated the correct answer; only exact matches counted</span><span class="zh">由<b>程式</b>算出正解，必須完全相符才算對</span></td></tr>
+<tr><td><span class="en"><b>4. Sample</b></span><span class="zh"><b>4. 抽樣</b></span></td><td><span class="en">None; every record is kept</span><span class="zh">不抽樣，全部收錄</span></td><td><span class="en">Up to five wrong answers per calculator and agent, at random</span><span class="zh">每種計算器與 agent 的組合，隨機抽最多 5 個錯誤答案</span></td></tr>
+<tr><td><span class="en"><b>5. Classify the errors</b></span><span class="zh"><b>5. 判定錯誤類型</b></span></td><td><span class="en"><b>Physicians</b>: 14 Nov to 10 Dec 2023, about 30 hours</span><span class="zh">由<b>醫師</b>判讀：2023 年 11 月 14 日至 12 月 10 日，約 30 小時</span></td><td><span class="en"><b>Physicians</b>: 1 to 22 Nov, about 65 hours</span><span class="zh">由<b>醫師</b>判讀：11 月 1 日至 22 日，約 65 小時</span></td></tr>
+</tbody></table></div>
+<div class="box warn"><b class="h"><span class="en">What exactly did the physicians decide?</span><span class="zh">醫師到底判定了什麼？</span></b><span class="en">In Part 1 they judged both right or wrong and the type of error. In Part 2 a program judged right or wrong, and physicians judged only the type of error. Each response was reviewed by one of the three physician authors; the paper does not report agreement between reviewers.</span><span class="zh">第一部分由醫師判定對錯和錯誤類型。第二部分的對錯由程式判定，醫師只判定錯誤類型。每筆由三位醫師作者中的一位判讀，論文沒有報告不同醫師之間的判讀一致性。</span></div>
+<h3>Fields of ABACUS-212<span class="hz">ABACUS-212 的欄位</span></h3>
+<figure class="pf"><button type="button" title="Enlarge / 放大"><img src="images/dataset-229.webp" width="1724" height="256" alt="First lines of abacus229.csv"></button><figcaption><span class="en"><b>abacus229.csv</b></span><span class="zh"><b>abacus229.csv</b></span> <span class="en">Screenshot of the public CSV file (MIT License), first lines only.</span><span class="zh">公開 CSV 檔的截圖（MIT 授權），僅顯示前幾行。</span></figcaption></figure>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Field</span><span class="zh">欄位</span></th><th><span class="en">Meaning</span><span class="zh">說明</span></th><th><span class="en">Example</span><span class="zh">例子</span></th></tr></thead>
+<tbody>
+<tr><td><code>experiment_id</code></td><td><span class="en">Record number: calculator plus question number</span><span class="zh">紀錄編號：計算器加題號</span></td><td><code>caprini4</code></td></tr>
+<tr><td><code>Calculator</code></td><td><span class="en">Name of the calculator</span><span class="zh">計算器名稱</span></td><td>Caprini Score for Venous Thromboembolism</td></tr>
+<tr><td><code>response_correct</code></td><td><span class="en">Right, wrong, or unable to answer</span><span class="zh">答對、答錯或無法回答</span></td><td><code>Incorrect</code></td></tr>
+<tr><td><code>open_ai_url</code></td><td><span class="en">Link to the original ChatGPT conversation (some have none)</span><span class="zh">原始 ChatGPT 對話連結（部分沒有）</span></td><td><code>https://chat.openai.com/share/…</code></td></tr>
+<tr><td><code>errors_by_class</code></td><td><span class="en">Type of error judged by the physician; may hold more than one, empty if correct</span><span class="zh">醫師判定的錯誤類型；可有多個，答對則空白</span></td><td><code>assignment-error, incorrect-criteria</code></td></tr>
+<tr><td><code>query</code></td><td><span class="en">The question given to ChatGPT (17 are blank)</span><span class="zh">輸入 ChatGPT 的題目（17 筆空白）</span></td><td>“I have a 18-year-old female patient…”</td></tr>
+<tr><td><code>model_response</code></td><td><span class="en">ChatGPT's full answer (15 are blank)</span><span class="zh">ChatGPT 的完整回答（15 筆空白）</span></td><td>“…the patient's Caprini score would be 8 points…”</td></tr>
+</tbody></table></div>
+<h3>Fields of ABACUS-409<span class="hz">ABACUS-409 的欄位</span></h3>
+<figure class="pf"><button type="button" title="Enlarge / 放大"><img src="images/dataset-409.webp" width="1724" height="308" alt="First lines of abacus409.csv"></button><figcaption><span class="en"><b>abacus409.csv</b></span><span class="zh"><b>abacus409.csv</b></span> <span class="en">Screenshot of the public CSV file (MIT License), first lines only.</span><span class="zh">公開 CSV 檔的截圖（MIT 授權），僅顯示前幾行。</span></figcaption></figure>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Field</span><span class="zh">欄位</span></th><th><span class="en">Meaning</span><span class="zh">說明</span></th><th><span class="en">Example</span><span class="zh">例子</span></th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td><span class="en">Unique record number</span><span class="zh">唯一的紀錄編號</span></td><td><code>3cd8acc6-…</code></td></tr>
+<tr><td><code>vignette</code></td><td><span class="en">Patient description and question</span><span class="zh">病例描述與題目</span></td><td>“A 62-year-old patient is scheduled for…”</td></tr>
+<tr><td><code>llm_answer</code></td><td><span class="en">Answer given by the model</span><span class="zh">模型的答案</span></td><td><code>45.0</code></td></tr>
+<tr><td><code>explanation</code></td><td><span class="en">The model's explanation</span><span class="zh">模型的解釋</span></td><td>“…undergoing a peripheral surgical incision…”</td></tr>
+<tr><td><code>ground_truth</code></td><td><span class="en">Correct answer, calculated by a program</span><span class="zh">正解，由程式算出</span></td><td><code>60</code></td></tr>
+<tr><td><code>annotation</code></td><td><span class="en">Reviewer's note (optional; 170 have one)</span><span class="zh">判讀者的註記（選填，170 筆有內容）</span></td><td>“…should be 1 point”</td></tr>
+<tr><td><code>arm</code></td><td><span class="en">Model and tools: <code>gpt4</code> or <code>llama</code>, plus <code>base</code>, <code>ci</code>, <code>rag</code>, <code>rag_ci</code> or <code>omc</code></span><span class="zh">模型與工具：<code>gpt4</code> 或 <code>llama</code>，加上 <code>base</code>、<code>ci</code>、<code>rag</code>、<code>rag_ci</code> 或 <code>omc</code></span></td><td><code>gpt4_omc</code></td></tr>
+<tr><td><code>error_class_one</code></td><td><span class="en">First type of error, judged by the physician</span><span class="zh">醫師判定的第一種錯誤</span></td><td><code>Interpretation Error</code></td></tr>
+<tr><td><code>error_class_two</code></td><td><span class="en">Second type of error, if any</span><span class="zh">第二種錯誤（沒有則空白）</span></td><td><span class="en">(blank)</span><span class="zh">（空白）</span></td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mute)"><span class="en">In ABACUS-409, 12 records have a blank vignette, answer and explanation; they are labelled “Software Error/Other” and are included in the 495 labels. Counts on this page come from our own tally of the two files.</span><span class="zh">ABACUS-409 有 12 筆的病例、答案與解釋是空白，標註為「Software Error/Other」（軟體錯誤／其他），也算在 495 個標籤內。本節筆數由我們直接統計兩份檔案而得。</span></p>
 </div>
 </section>
 
