@@ -65,7 +65,7 @@ nav.bar .tg{flex:none;min-width:64px}
 <nav class="bar" aria-label="Sections"><div class="in">
 <span class="brand">OpenMedCalc</span>
 <div class="links">
-<a href="#overview" data-zh="總覽">Overview</a><a href="#why" data-zh="為何算錯">Why LLMs miscount</a><a href="#calc" data-zh="計算器數學">Calculator math</a><a href="#explore" data-zh="探索性分析">Exploratory</a><a href="#focus" data-zh="聚焦設計">Focused design</a><a href="#results" data-zh="結果指標">Result metrics</a><a href="#stats" data-zh="統計">Statistics</a><a href="#errors" data-zh="錯誤分析">Error analysis</a><a href="#context" data-zh="相關研究">Related work</a><a href="#reading" data-zh="參考資料">Reading map</a>
+<a href="#overview" data-zh="總覽">Overview</a><a href="#why" data-zh="為何算錯">Why LLMs miscount</a><a href="#calc" data-zh="計算器數學">Calculator math</a><a href="#explore" data-zh="探索性分析">Exploratory</a><a href="#focus" data-zh="聚焦設計">Focused design</a><a href="#results" data-zh="結果指標">Result metrics</a><a href="#stats" data-zh="統計">Statistics</a><a href="#errors" data-zh="錯誤分析">Error analysis</a><a href="#reading" data-zh="參考資料">Reading map</a>
 </div>
 <button id="lang" class="tg" type="button" title="EN / 中文">中文</button>
 <button id="theme" class="tg" type="button" title="Light / Dark">Dark</button>
@@ -576,46 +576,6 @@ $$\varepsilon=\frac{|\hat y-y^{\text{true}}|}{R_{\max}-R_{\min}}\ge 0$$
 </ol>
 <p class="en">The paper reports that higher-accuracy arms tended to make smaller errors, with OpenMedCalc as the exception: its errors fall in a narrower range. Fig. 2e adds detail (values read off the plot by eye). The narrow range holds for GPT + OMC only, and its errors are <b>concentrated, not small</b>: the median is about 80% of the range, against about 7% for GPT + RAG + CI. LLaMa + OMC is widely spread, with a median near 33%. So OpenMedCalc makes errors rarer, but not necessarily milder when they occur.</p>
 <p class="zh">論文指出，準確率較高的組別錯誤通常也較小，但 OpenMedCalc 是例外：它的誤差範圍較窄。Fig. 2e 可看出更多細節（數值為目測）：範圍窄只適用於 GPT + OMC，而且它的誤差是<b>集中，不是小</b>：中位數約為範圍的 80%，GPT + RAG + CI 則約 7%。LLaMa + OMC 的分佈很廣，中位數約 33%。所以 OpenMedCalc 讓錯誤變少，但一旦出錯，不一定比較輕微。</p>
-</div>
-</section>
-
-<section class="band" id="context">
-<div class="wrap">
-<span class="kp">KP 26 · <span class="en">Context and critique</span><span class="zh">背景與批判</span></span>
-<h2>What this paper cannot claim<span class="hz">限制與批判</span></h2>
-<h3>Limitations the authors state<span class="hz">作者自述的限制</span></h3>
-<div class="cols">
-<div class="box"><b class="h"><span class="en">Prompt variability</span><span class="zh">提示不一致</span></b><span class="en">Hand-written exploratory prompts varied; focused prompts were templated.</span><span class="zh">探索性分析的手寫提示彼此不同；聚焦分析的提示則為範本化。</span></div>
-<div class="box"><b class="h"><span class="en">Very ill fictional patients</span><span class="zh">虛構病人病情過重</span></b><span class="en">Sampling across input ranges over-represents extreme cases.</span><span class="zh">在整個輸入範圍內抽樣，會使極端病例比例過高。</span></div>
-<div class="box"><b class="h"><span class="en">Irreproducible phase 1</span><span class="zh">第一階段無法重現</span></b><span class="en">The web ChatGPT configuration is not public; phase 2 used the API with a fixed seed.</span><span class="zh">網頁版 ChatGPT 的設定不公開；第二階段使用 API 並固定隨機種子。</span></div>
-<div class="box"><b class="h"><span class="en">No calculator selection</span><span class="zh">未測試計算器選擇</span></b><span class="en">The prompt named the calculator; real use needs choosing one.</span><span class="zh">提示直接指定計算器；實際使用時需要自己選擇。</span></div>
-<div class="box"><b class="h"><span class="en">No missing data</span><span class="zh">沒有缺漏資料</span></b><span class="en">No vignettes with missing or malformed values; refusals were not studied.</span><span class="zh">沒有含缺漏或錯誤格式數值的病例；也沒有研究拒答行為。</span></div>
-<div class="box"><b class="h"><span class="en">No clinical-impact grading</span><span class="zh">未評估臨床影響</span></b><span class="en">Errors were sized (Fig. 2e) but not judged for change in management.</span><span class="zh">錯誤有量化大小（Fig. 2e），但沒有判斷是否會改變處置。</span></div>
-</div>
-<h3>My additional critique<span class="hz">我的補充評論</span></h3>
-<div class="box inf"><b class="h"><span class="en">Reasonable inferences, not claims of the paper</span><span class="zh">合理推論，非論文主張</span></b>
-<ul class="en" style="margin:6px 0 0;padding-left:20px">
-<li>The OMC arm is compared with RAG+CI, but it is a different intervention, not an addition. A "RAG + OMC" arm would isolate whether instructions help even with tools, which the ARISCAT result (RAG 72% vs OMC 70%) hints at.</li>
-<li>The task set was chosen because ChatGPT failed it (16% correct in phase 1). Gains on these 10 are likely larger than on an unselected set (regression to the mean and selection on difficulty).</li>
-<li>GPT-4o and the evaluation templates were both available to the authors; no external vignette set (such as MedCalc-Bench) was used to test generalisation.</li>
-<li>Even 95.2% means about 1 in 20 scores is wrong, and in the OMC arm every remaining error is a misreading that looks fully confident.</li>
-</ul>
-<ul class="zh" style="margin:6px 0 0;padding-left:20px">
-<li>OMC 組和 RAG+CI 比較，但它是不同的介入方式，不是疊加。若有「RAG + OMC」組，就能分離出「有了工具後說明文件是否仍有幫助」；ARISCAT 的結果（RAG 72% 對 OMC 70%）暗示可能有。</li>
-<li>這組任務是因為 ChatGPT 做不好才被選出（第一階段只有 16% 正確）。在這 10 個上的提升，可能大於未經挑選的任務集（均值回歸與依難度挑選）。</li>
-<li>作者同時掌握 GPT-4o 的使用與評估範本；沒有用外部病例集（如 MedCalc-Bench）測試泛化能力。</li>
-<li>即使 95.2%，仍代表約每 20 個分數錯 1 個；而 OMC 組剩下的錯誤都是看起來非常有自信的誤讀。</li>
-</ul></div>
-<h3>Summary of numbers I could and could not verify<span class="hz">可驗證與無法驗證的數字</span></h3>
-<div class="scroll"><table class="stack"><thead><tr><th><span class="en">Item</span><span class="zh">項目</span></th><th><span class="en">Status</span><span class="zh">狀態</span></th><th><span class="en">Note</span><span class="zh">說明</span></th></tr></thead><tbody>
-<tr><td><span class="en">212 scorable answers, 66%</span><span class="zh">212 個可評分答案、66%</span></td><td style="color:var(--cyan)"><span class="en">Verified</span><span class="zh">已驗證</span></td><td>42×5 + 2 = 212; 140/212</td></tr>
-<tr><td><span class="en">All 10 Wilson CIs</span><span class="zh">全部 10 個 Wilson CI</span></td><td style="color:var(--cyan)"><span class="en">Verified</span><span class="zh">已驗證</span></td><td><span class="en">KP 20 calculator reproduces each</span><span class="zh">KP 20 的計算器可逐一重現</span></td></tr>
-<tr><td><span class="en">All 8 odds ratios, Δabs, Δinc</span><span class="zh">全部 8 個勝算比、Δabs、Δinc</span></td><td style="color:var(--cyan)"><span class="en">Verified</span><span class="zh">已驗證</span></td><td><span class="en">From counts, KP 17</span><span class="zh">由答對數計算，KP 17</span></td></tr>
-<tr><td><span class="en">Holm and Bonferroni columns</span><span class="zh">Holm 與 Bonferroni 欄位</span></td><td style="color:var(--cyan)"><span class="en">Verified</span><span class="zh">已驗證</span></td><td><span class="en">m = 4 per family; one truncation</span><span class="zh">每個家族 m = 4；一處截斷</span></td></tr>
-<tr><td><span class="en">4,561 / 2,882 / 1,679 error totals</span><span class="zh">錯誤總數 4,561 / 2,882 / 1,679</span></td><td style="color:var(--cyan)"><span class="en">Verified</span><span class="zh">已驗證</span></td><td>KP 24</td></tr>
-<tr><td><span class="en">Raw p values (P1)</span><span class="zh">原始 p 值（P1）</span></td><td style="color:var(--gold)"><span class="en">Not checkable here</span><span class="zh">此處無法驗證</span></td><td><span class="en">Needs per-vignette data for GEE sandwich SEs</span><span class="zh">需要逐題資料計算 GEE 三明治標準誤</span></td></tr>
-<tr><td><span class="en">84 vs 82 errors; 492 vs 495; 612 vs 621</span><span class="zh">84 vs 82 個錯誤；492 vs 495；612 vs 621</span></td><td style="color:var(--red)"><span class="en">Inconsistent</span><span class="zh">不一致</span></td><td><span class="en">Likely typos; conclusions unaffected</span><span class="zh">可能是筆誤；不影響結論</span></td></tr>
-</tbody></table></div>
 </div>
 </section>
 
