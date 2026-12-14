@@ -94,6 +94,7 @@ ol.steps{counter-reset:s;list-style:none;padding:0}ol.steps>li{counter-increment
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:600;display:grid;place-items:center;font-size:14px}
 .box{border-left:3px solid var(--line);padding:10px 16px;margin:16px 0;background:var(--surface);border-radius:0 6px 6px 0}
 .box.fact{border-color:var(--cyan);background:var(--cyan-s)}.box.inf{border-color:var(--gold);background:var(--gold-s)}.box.warn{border-color:var(--red);background:var(--red-s)}
+.box.ans{border-left-width:6px;margin-top:28px;font-size:18px}.box.ans b.h{font-size:16px}
 .box b.h{display:block;font-size:14px;margin-bottom:2px}
 .lab{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin:20px 0}
 .lab>h4{margin:0 0 4px;font-size:17px}.lab .hint{font-size:14px;color:var(--mute);margin:0 0 12px}
@@ -322,6 +323,8 @@ $$\underbrace{50}_{\text{MDCalc top}}-\underbrace{2}_{\text{obsolete}}=48,\qquad
 </div>
 <p class="en">Six tasks had zero correct answers and 17 had all five correct. Errors were not random noise but concentrated in calculators with many \((c_k,w_k)\) pairs. The authors then chose 10 of the lowest-performing calculators as the focused test set.</p>
 <p class="zh">有 6 個任務全錯，17 個任務 5 次全對。錯誤不是隨機雜訊，而是集中在有很多 \((c_k,w_k)\) 組合的計算器。作者再從表現最差的計算器中選出 10 個，作為聚焦測試集。</p>
+<div class="box fact ans"><b class="h"><span class="en">Answer to RQ1: how accurate is ChatGPT?</span><span class="zh">回答 RQ1：現成的 ChatGPT 算得多準？</span></b><span class="en">It answered 140 of 212 correctly (<b>66%</b>), so about one in three was wrong.</span><span class="zh">212 題答對 140 題（<b>66%</b>），約每三題錯一題。</span></div>
+<div class="box fact ans"><b class="h"><span class="en">Answer to RQ2, part 1: which step goes wrong?</span><span class="zh">回答 RQ2（第一部分）：錯在推理的哪一步？</span></b><span class="en">Most often the <b>assignment</b> step (38%): the criterion was right, but the points were wrong.</span><span class="zh">最常錯在<b>配分</b>（38%）：找對了評分條件，卻給錯分數。</span></div>
 </div>
 </section>
 
@@ -480,6 +483,7 @@ $$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OMC}}},\qquad 
 </tbody></table></div>
 <p style="font-size:14px;color:var(--mute)"><span class="en">All p values are from Table 3 of the paper. CI here means code interpreter.</span><span class="zh">所有 p 值皆取自論文 Table 3。此處 CI 指 code interpreter（程式直譯器）。</span></p>
 <div class="box fact"><b class="h"><span class="en">Result</span><span class="zh">結果</span></b><span class="en">After Holm correction, every step is significant at 0.05. Under the most conservative correction (Bonferroni), one step is not: adding a code interpreter to RAG in GPT (p = 0.17).</span><span class="zh">經 Holm 校正後，每一步提升都在 0.05 水準下顯著。在最保守的 Bonferroni 校正下，只有一步不顯著：GPT 的 RAG 再加上程式直譯器（p = 0.17）。</span></div>
+<div class="box fact ans"><b class="h"><span class="en">Answer to RQ3, part 1: which tool helps most?</span><span class="zh">回答 RQ3（第一部分）：哪種工具改善最多？</span></b><span class="en">The <b>task-specific tools (OpenMedCalc)</b>. GPT rose from 36.1% to 95.2% and LLaMa from 11.4% to 84.0%. In both LLMs, OpenMedCalc was also significantly better than RAG + code interpreter.</span><span class="zh"><b>專用工具（OpenMedCalc）</b>。GPT 由 36.1% 升至 95.2%，LLaMa 由 11.4% 升至 84.0%。在兩個 LLM 上，OpenMedCalc 也都顯著優於 RAG + 程式直譯器。</span></div>
 </div>
 </section>
 
@@ -502,6 +506,9 @@ $$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OMC}}},\qquad 
 <p class="en">For each wrong answer, the authors divided the absolute error by the calculator's valid range. Higher-performing models tended to make smaller errors. The exception was OpenMedCalc, whose errors fell in a narrower range.</p>
 <p class="zh">對每個錯誤答案，作者把絕對誤差除以計算器的有效範圍。表現較好的模型，誤差通常也較小；例外是 OpenMedCalc，它的誤差範圍較窄。</p>
 <div class="box inf"><b class="h"><span class="en">My reading of Fig. 2e, not a claim of the paper</span><span class="zh">我對 Fig. 2e 的解讀，非論文主張</span></b><span class="en">The figure caption says tools reduce error severity. Read by eye, however, the median error of GPT + OpenMedCalc is about 80% of the range, against about 7% for GPT + RAG + CI. Errors became much rarer, but the few that remain are not necessarily small.</span><span class="zh">圖說寫工具能降低錯誤的嚴重程度。但目測圖上的數值，GPT + OpenMedCalc 的誤差中位數約為範圍的 80%，GPT + RAG + CI 則約 7%。錯誤變少很多，但剩下的少數錯誤不一定小。</span></div>
+<div class="box fact ans"><b class="h"><span class="en">Answer to RQ2, part 2: errors across all arms of the focused analysis</span><span class="zh">回答 RQ2（第二部分）：聚焦分析各組合計的錯誤</span></b><span class="en"><b>Interpretation</b> errors were the most common (26%), closely followed by assignment errors (24%).</span><span class="zh">最常見的是<b>解讀</b>錯誤（26%），其次是配分錯誤（24%）。</span></div>
+<div class="box fact ans"><b class="h"><span class="en">Answer to RQ3, part 2: which errors remain?</span><span class="zh">回答 RQ3（第二部分）：還剩什麼錯？</span></b><span class="en">With OpenMedCalc, only interpretation errors were found in the annotated sample: the tool calculates, but the LLM can still misread the patient.</span><span class="zh">使用 OpenMedCalc 後，標註樣本中只發現解讀錯誤：計算交給了工具，但 LLM 仍可能讀錯病例。</span></div>
+<div class="box ans" style="border-color:var(--ink)"><b class="h"><span class="en">Back to the main question</span><span class="zh">回到主問題</span></b><span class="en">LLMs on their own are not reliable enough for clinical calculation. Task-specific tools improve accuracy greatly, but even the best setup was still wrong in 4.8% of trials.</span><span class="zh">LLM 單獨做臨床計算並不可靠。專用工具能大幅提高準確率，但表現最好的組合仍有 4.8% 答錯。</span></div>
 </div>
 </section>
 
