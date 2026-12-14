@@ -118,6 +118,19 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <h3>Why study this?<span class="hz">為什麼要研究？</span></h3>
 <p class="en">LLMs can pass medical licensing exams, yet they often fail at simple arithmetic. Clinicians, meanwhile, often need to calculate scores, such as stroke risk, and a wrong score could affect their decisions.</p>
 <p class="zh">LLM 能通過醫師執照考試，卻常在簡單算術上出錯。臨床上又經常需要計算分數，例如中風風險，算錯就可能影響判斷。</p>
+<span class="src p">Paper: Introduction</span>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Step in the story</span><span class="zh">故事的每一步</span></th><th><span class="en">What the paper says</span><span class="zh">論文怎麼說</span></th><th><span class="en">So…</span><span class="zh">所以…</span></th></tr></thead>
+<tbody>
+<tr><td><span class="en">LLMs know a lot of medicine</span><span class="zh">LLM 懂很多醫學知識</span></td><td><span class="en">They recently answered about 90% of US medical licensing exam questions correctly</span><span class="zh">近期能答對約 90% 的美國醫師執照考題</span></td><td><span class="en">They have potential</span><span class="zh">有潛力</span></td></tr>
+<tr><td><span class="en">…but they miscount</span><span class="zh">但是會算錯</span></td><td><span class="en">Misusing simple arithmetic is a common form of hallucination; even single-digit addition is weak</span><span class="zh">用錯簡單算術是常見的幻覺，連個位數加法也表現不佳</span></td><td><span class="en">Not yet safe for clinical use</span><span class="zh">還不能安心用在臨床</span></td></tr>
+<tr><td><span class="en">Attempt 1: better prompts (CoT)</span><span class="zh">嘗試一：改變提問方式（CoT）</span></td><td><span class="en">Helps in differential diagnosis, but one study of medical calculations saw no gain</span><span class="zh">對鑑別診斷有幫助，但一項醫學計算研究沒有看到提升</span></td><td><span class="en">Changing the prompt may not be enough</span><span class="zh">只改提問可能不夠</span></td></tr>
+<tr><td><span class="en">Attempt 2: look things up (RAG)</span><span class="zh">嘗試二：查資料（RAG）</span></td><td><span class="en">Promising for knowledge questions, but the LLM still does the arithmetic</span><span class="zh">對知識型問題效果看好，但算術仍由 LLM 執行</span></td><td><span class="en">Knowledge is added; calculation is not</span><span class="zh">補了知識，沒補計算</span></td></tr>
+<tr><td><span class="en">Attempt 3: use tools (agents)</span><span class="zh">嘗試三：使用工具（agent）</span></td><td><span class="en">LLMs can write and run programs, and do better on mathematics benchmarks this way</span><span class="zh">LLM 能寫程式並執行，數學測驗的表現因此更好</span></td><td><span class="en">Calculation can be handed over</span><span class="zh">計算可以交出去</span></td></tr>
+<tr><td><span class="en">Physicians already use calculators</span><span class="zh">醫師本來就使用計算器</span></td><td><span class="en">65% of US physicians use MDCalc (the website's own figure), but entering many inputs is burdensome</span><span class="zh">65% 的美國醫師使用 MDCalc（網站自行公布），但輸入大量資料很繁瑣</span></td><td><span class="en">A more convenient way is needed</span><span class="zh">需要更方便的方式</span></td></tr>
+<tr><td><span class="en">Physicians already use LLMs</span><span class="zh">醫師也已經在用 LLM</span></td><td><span class="en">In an informal survey of 107 physicians, 76% regularly used LLMs for clinical care</span><span class="zh">一項非正式調查訪問 107 位醫師，76% 經常用於臨床照護</span></td><td><span class="en">We must know how well they calculate</span><span class="zh">必須先知道它算得準不準</span></td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mute)"><span class="en">The "So…" column is our summary.</span><span class="zh">「所以…」一欄是我們的整理。</span></p>
 <div class="box"><b class="h"><span class="en">Main question</span><span class="zh">主問題</span></b><b style="font-size:20px"><span class="en">How accurately do LLMs perform clinical calculations, and how much do external tools help?</span><span class="zh">LLM 做臨床計算有多準確？提供外部工具能改善多少？</span></b></div>
 <div class="scroll"><table class="stack">
 <thead><tr><th><span class="en">Sub-question</span><span class="zh">子問題</span></th><th><span class="en">How it is studied</span><span class="zh">怎麼研究</span></th><th><span class="en">Where it is answered</span><span class="zh">在哪裡回答</span></th></tr></thead>
@@ -128,20 +141,20 @@ input[type=range]{width:100%;accent-color:var(--red)}
 </tbody></table></div>
 <p style="font-size:14px;color:var(--mute)"><span class="en">The three sub-questions are organised from the content of the paper; the paper does not list them itself.</span><span class="zh">三個子問題依論文內容整理，論文原文未逐條列出。</span></p>
 <h3>Two phases of the study<span class="hz">研究分成兩個階段</span></h3>
-<style>.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:18px 0}.phase>div{border-radius:8px;padding:18px;background:var(--surface);border:1px solid var(--line)}.phase h3{margin:0 0 6px}.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14.5px;margin-top:10px}.pipe span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 9px}.pipe i{color:var(--mute);font-style:normal}</style>
-<div class="phase">
-<div><h3><span class="en">Part 1 · Exploratory analysis</span><span class="zh">第一部分 · 探索性分析</span></h3>
-<p class="en">Consumer ChatGPT (GPT-4, Nov 2023, with its built-in code interpreter and web search) was given hand-written vignettes for 48 popular MDCalc calculators. Physicians graded every answer and built an error taxonomy.</p>
-<p class="zh">以消費版 ChatGPT（GPT-4，2023 年 11 月，內建 code interpreter 與網路搜尋）回答 48 個熱門 MDCalc 計算器的手寫病例（vignette）。醫師批改每個答案，並建立錯誤分類架構。</p>
-<div class="pipe en"><span>50 MDCalc calculators</span><i>→</i><span>48 (2 obsolete)</span><i>→</i><span>5 vignettes each</span><i>→</i><span>212 scorable answers</span></div>
-<div class="pipe zh"><span>50 個 MDCalc 計算器</span><i>→</i><span>48 個（2 個已過時）</span><i>→</i><span>每個 5 題病例</span><i>→</i><span>212 個可評分答案</span></div></div>
-<div><h3><span class="en">Part 2 · Focused analysis</span><span class="zh">第二部分 · 聚焦分析</span></h3>
-<p class="en">Ten calculators were chosen from the lowest-scoring ones, with some attention to diversity, then turned into 1,000 templated vignettes and given to 10 agents: 2 LLMs (LLaMa-3.1-70B, GPT-4o) × 5 tool configurations.</p>
-<p class="zh">從得分最低的計算器中選出 10 個（兼顧多樣性），做成 1,000 題範本化病例，交給 10 個 agent：2 個 LLM（LLaMa-3.1-70B、GPT-4o）× 5 種工具配置。</p>
-<div class="pipe en"><span>10 calculators × 100</span><i>→</i><span>1,000 vignettes</span><i>→</i><span>× 10 arms</span><i>→</i><span>10,000 trials</span><i>→</i><span>GEE + Holm</span></div>
-<div class="pipe zh"><span>10 個計算器 × 100</span><i>→</i><span>1,000 題病例</span><i>→</i><span>× 10 組（arm）</span><i>→</i><span>10,000 次試驗</span><i>→</i><span>GEE + Holm</span></div></div>
-</div>
+<span class="src p">Paper: Introduction, Fig. 1, Methods</span>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th><span class="en">Part 1 · Exploratory analysis</span><span class="zh">第一部分 · 探索性分析</span></th><th><span class="en">Part 2 · Focused analysis</span><span class="zh">第二部分 · 聚焦分析</span></th></tr></thead>
+<tbody>
+<tr><td><span class="en"><b>Purpose</b></span><span class="zh"><b>目的</b></span></td><td><span class="en">See how things stand and find common errors</span><span class="zh">了解現況，找出常見錯誤</span></td><td><span class="en">Test how much each tool helps</span><span class="zh">測試各種工具的效果</span></td></tr>
+<tr><td><span class="en"><b>Model</b></span><span class="zh"><b>對象</b></span></td><td><span class="en">Consumer ChatGPT (GPT-4, Nov 2023)</span><span class="zh">一般人使用的 ChatGPT（GPT-4，2023 年 11 月）</span></td><td><span class="en">GPT-4o and LLaMa-3.1-70b</span><span class="zh">GPT-4o 和 LLaMa-3.1-70b</span></td></tr>
+<tr><td><span class="en"><b>Questions</b></span><span class="zh"><b>題目</b></span></td><td><span class="en">48 calculation tasks, 212 scorable answers</span><span class="zh">48 種計算任務，212 個可評分答案</span></td><td><span class="en">10 tasks chosen from the weakest ones, 1,000 vignettes</span><span class="zh">從表現最差的任務中選出 10 種，共 1,000 題</span></td></tr>
+<tr><td><span class="en"><b>Method</b></span><span class="zh"><b>做法</b></span></td><td><span class="en">Imitate how clinicians would ask</span><span class="zh">模擬醫師平常的提問方式</span></td><td><span class="en">Compare 5 tool configurations, 10,000 trials</span><span class="zh">比較 5 種工具配置，共 10,000 次試驗</span></td></tr>
+<tr><td><span class="en"><b>Answers</b></span><span class="zh"><b>對應問題</b></span></td><td><span class="en">RQ1, RQ2</span><span class="zh">RQ1、RQ2</span></td><td><span class="en">RQ3, and more on RQ2</span><span class="zh">RQ3，並補充 RQ2</span></td></tr>
+</tbody></table></div>
 <figure class="pf"><button type="button" title="Enlarge / 放大"><img src="images/fig1.webp" width="1753" height="1185" alt="Flow chart of the exploratory and focused analyses"></button><figcaption><span class="en"><b>Fig. 1.</b> Overview of the study: (a) exploratory analysis, (b) focused analysis. Click to enlarge.</span><span class="zh"><b>Fig. 1.</b> 研究流程：(a) 探索性分析，(b) 聚焦分析。點擊可放大。</span> <span class="en">Source: Goodell et al. 2025, CC BY-NC-ND 4.0.</span><span class="zh">來源：Goodell et al. 2025，CC BY-NC-ND 4.0。</span></figcaption></figure>
+<h3>What the authors contribute<span class="hz">作者的三項貢獻</span></h3>
+<ul class="en"><li><b>An error classification</b> that shows which step of the reasoning failed.</li><li><b>OpenMedCalc</b>, a set of calculation tools built for LLMs.</li><li><b>Two public datasets</b> annotated by physicians (KP 22).</li></ul>
+<ul class="zh"><li><b>錯誤分類架構</b>：看出模型錯在推理的哪一步。</li><li><b>OpenMedCalc</b>：專為 LLM 建立的計算工具。</li><li><b>兩份公開資料集</b>：由醫師標註（見 KP 22）。</li></ul>
 <h3>Key terms used throughout<span class="hz">全篇關鍵名詞</span></h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th><span class="en">Term</span><span class="zh">名詞</span></th><th><span class="en">Meaning in this paper</span><span class="zh">在本論文中的意義</span></th><th><span class="en">Where explained</span><span class="zh">說明位置</span></th></tr></thead>
