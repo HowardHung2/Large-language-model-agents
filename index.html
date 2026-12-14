@@ -47,10 +47,8 @@ nav.bar .tg{flex:none;min-width:64px}
 .hero{padding:44px 20px 0}
 .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .eyebrow a{color:inherit}
-.hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;max-width:24ch}
+.hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;max-width:24ch}.hero .lede{font-size:21px;max-width:60ch;margin-top:22px}.hero .figs{margin-top:32px}
 .lede{color:var(--mute);font-size:17.5px}
-.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:18px}
-@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .figs div{border-top:2px solid var(--line);padding-top:8px}.figs b{display:block;font-size:clamp(26px,3vw,34px)}.figs span{font-size:13.5px;color:var(--mute)}
 .chart{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px clamp(14px,2vw,22px)}
@@ -74,22 +72,12 @@ nav.bar .tg{flex:none;min-width:64px}
 <div class="wrap">
 <p class="eyebrow">npj Digital Medicine 8:163 (2025) · Goodell, Chu, Rouholiman &amp; Chu · <a href="https://doi.org/10.1038/s41746-025-01475-8">doi:10.1038/s41746-025-01475-8</a></p>
 <h1>Large language model agents can use tools to perform clinical calculations<span class="hz">大型語言模型代理可使用工具進行臨床計算</span></h1>
-<div class="hgrid">
-<div>
-<p class="lede en">LLMs pass licensing exams yet get one in three clinical calculations wrong. Give them a task-specific calculator and errors fall up to 13-fold. This guide walks through the study step by step: how a clinical score is computed, where LLMs go wrong, and how much each tool helps.</p>
-<p class="lede zh">LLM 能通過醫師執照考試，臨床計算卻每三題錯一題；給它專用的計算工具後，錯誤率最多下降 13 倍。本頁逐步說明整個研究：臨床分數怎麼算、LLM 錯在哪裡，以及每種工具能改善多少。</p>
+<p class="lede en">LLMs pass licensing exams yet struggle with simple arithmetic. <b>How accurately do they perform clinical calculations, and how much do external tools help?</b></p>
+<p class="lede zh">LLM 能通過醫師執照考試，卻常在簡單算術上出錯。<b>LLM 做臨床計算有多準確？提供外部工具能改善多少？</b></p>
 <div class="figs">
-<div><b>34%</b><span class="en">wrong answers by consumer ChatGPT on 212 vignettes</span><span class="zh">消費版 ChatGPT 在 212 題病例中的錯誤率</span></div>
-<div><b>10,000</b><span class="en">agent trials in the focused analysis</span><span class="zh">聚焦分析中的 agent 試驗次數</span></div>
-<div><b>95.2%</b><span class="en">accuracy of GPT-4o with OpenMedCalc</span><span class="zh">GPT-4o 搭配 OpenMedCalc 的準確率</span></div>
-</div>
-</div>
-<div class="chart" aria-label="Accuracy by tool configuration">
-<h3><span class="en">Accuracy on 10 difficult calculators (Table 3)</span><span class="zh">10 個高難度計算器的準確率（Table 3）</span></h3>
-<p class="sub"><span class="en">1,000 vignettes per bar. Red = task-specific tools (OpenMedCalc).</span><span class="zh">每條長條 1,000 題病例。紅色 = 專用工具（OpenMedCalc）。</span></p>
-<div id="heroBars"></div>
-<p class="foot"><span class="en">Source: Table 3 of the paper, counts of correct answers out of 1,000.</span><span class="zh">資料來源：論文 Table 3，每組 1,000 題中的答對數。</span></p>
-</div>
+<div><b>48</b><span class="en">clinical calculators tested with ChatGPT</span><span class="zh">種臨床計算器，用來測試 ChatGPT</span></div>
+<div><b>10</b><span class="en">agents compared: 2 LLMs × 5 tool configurations</span><span class="zh">組 agent 互相比較：2 個 LLM × 5 種工具配置</span></div>
+<div><b>10,000</b><span class="en">agent trials in the focused analysis</span><span class="zh">次試驗，用於聚焦分析</span></div>
 </div>
 </div>
 </header>
@@ -397,7 +385,14 @@ $$\cos\theta=\frac{\mathbf q\cdot\mathbf d}{\lVert\mathbf q\rVert\,\lVert\mathbf
 <section class="band" id="results">
 <div class="wrap">
 <span class="kp">KP 15–18 · <span class="en">Reading Table 3</span><span class="zh">解讀 Table 3</span></span>
-<h2>Table 3, recomputed from the counts<span class="hz">用答對數重算 Table 3</span></h2>
+<h2>How much does each tool help?<span class="hz">每種工具能改善多少？</span></h2>
+<div class="chart" aria-label="Accuracy by tool configuration">
+<h3><span class="en">Accuracy on 10 difficult calculators (Table 3)</span><span class="zh">10 個高難度計算器的準確率（Table 3）</span></h3>
+<p class="sub"><span class="en">1,000 vignettes per bar. Red = task-specific tools (OpenMedCalc).</span><span class="zh">每條長條 1,000 題病例。紅色 = 專用工具（OpenMedCalc）。</span></p>
+<div id="heroBars"></div>
+<p class="foot"><span class="en">Source: Table 3 of the paper, counts of correct answers out of 1,000.</span><span class="zh">資料來源：論文 Table 3，每組 1,000 題中的答對數。</span></p>
+</div>
+<h3>Table 3, recomputed from the counts<span class="hz">用答對數重算 Table 3</span></h3>
 <p class="en">Table 3 reports, per arm, the count correct, accuracy with 95% CI, two differences, an odds ratio and three p values. Below, every quantity except the p values (see KP 19) is defined and recomputed from the counts alone. All of them match the paper.</p>
 <p class="zh">Table 3 對每一組列出答對數、準確率與 95% CI、兩種差值、勝算比和三個 p 值。以下除了 p 值（見 KP 19）之外，逐一定義並只用答對數重新計算，全部都和論文一致。</p>
 <div class="scroll"><table id="t3" class="stack"></table></div>
