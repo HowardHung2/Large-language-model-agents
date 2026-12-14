@@ -344,10 +344,12 @@ $$\mathbf z_t=W\mathbf h_t+\mathbf b,\qquad P(x_t=i\mid x_{&lt;t})=\frac{e^{z_{t
 
 <h3 id="kp3">KP 3 · Three ways to augment: CoT, RAG and tools<span class="hz">三種增強方法：CoT、RAG、工具</span></h3>
 <span class="src p">Paper: Introduction</span><span class="src t">Wei et al. 2022 (CoT) · Lewis et al. 2020 (RAG) · Yao et al. 2023 (ReAct) · Schick et al. 2023 (Toolformer)</span>
+<p class="en">KP 2 showed the weakness: the model has to remember the rules <i>and</i> do the arithmetic. Each method below moves part of that work elsewhere. Example: a 67-year-old man with hypertension; what is his CHA₂DS₂-VASc score?</p>
+<p class="zh">KP 2 說明了弱點：模型既要記得規則，又要自己計算。下面每種方法，都是把其中一部分工作交出去。用同一個例子來看：67 歲男性、有高血壓，CHA₂DS₂-VASc 是幾分？</p>
 <div class="cols">
-<div class="box"><b class="h">Chain-of-thought (CoT)</b><span class="en">Ask for intermediate steps. Helps multi-step reasoning, but the paper cites a medical-calculation study (Patel et al. 2024) where CoT gave no gain: the model still does the arithmetic itself.</span><span class="zh">要求模型寫出中間步驟。對多步推理有幫助，但論文引用的醫學計算研究（Patel et al. 2024）發現 CoT 沒有提升：算術仍然由模型自己完成。</span></div>
-<div class="box"><b class="h">Retrieval (RAG)</b><span class="en">Paste the most relevant document into the prompt. Fixes missing knowledge (criteria, point values) but the model still adds the points itself.</span><span class="zh">把最相關的文件貼進提示。可補足缺漏的知識（評分項目、配分），但加總仍由模型自己做。</span></div>
-<div class="box"><b class="h">Tools (agents)</b><span class="en">The model emits a structured call, an external program computes, the result returns as text. Arithmetic leaves the network entirely.</span><span class="zh">模型輸出結構化的呼叫，由外部程式計算，結果以文字傳回。算術完全離開神經網路。</span></div>
+<div class="box"><b class="h">Chain-of-thought (CoT)</b><span class="en">Ask for intermediate steps. Helps multi-step reasoning, but the paper cites a medical-calculation study (Patel et al. 2024) where CoT gave no gain: the model still does the arithmetic itself.</span><span class="zh">要求模型寫出中間步驟。對多步推理有幫助，但論文引用的醫學計算研究（Patel et al. 2024）發現 CoT 沒有提升：算術仍然由模型自己完成。</span><br><span style="font-size:15px;color:var(--mute)"><span class="en"><b>Example:</b> “Age 67 gives 1, hypertension gives 1, so 2 points.”</span><span class="zh"><b>例子：</b>「67 歲得 1 分，高血壓得 1 分，所以是 2 分。」</span></span></div>
+<div class="box"><b class="h">Retrieval (RAG)</b><span class="en">Paste the most relevant document into the prompt. Fixes missing knowledge (criteria, point values) but the model still adds the points itself.</span><span class="zh">把最相關的文件貼進提示。可補足缺漏的知識（評分項目、配分），但加總仍由模型自己做。</span><br><span style="font-size:15px;color:var(--mute)"><span class="en"><b>Example:</b> the scoring table is pasted in first; then the model answers.</span><span class="zh"><b>例子：</b>先把計分表貼給模型看，再讓它回答。</span></span></div>
+<div class="box"><b class="h">Tools (agents)</b><span class="en">The model emits a structured call, an external program computes, the result returns as text. Arithmetic leaves the network entirely.</span><span class="zh">模型輸出結構化的呼叫，由外部程式計算，結果以文字傳回。算術完全離開神經網路。</span><br><span style="font-size:15px;color:var(--mute)"><span class="en"><b>Example:</b> the model sends “age = 67, hypertension = yes” and gets back “2”.</span><span class="zh"><b>例子：</b>模型送出「年齡 = 67、高血壓 = 有」，收到「2」。</span></span></div>
 </div>
 <span class="src d">Derived: comparison</span>
 <div class="scroll"><table class="stack">
@@ -359,11 +361,34 @@ $$\mathbf z_t=W\mathbf h_t+\mathbf b,\qquad P(x_t=i\mid x_{&lt;t})=\frac{e^{z_{t
 <tr><td><span class="en">Task-specific tool (OpenMedCalc)</span><span class="zh">專用工具（OpenMedCalc）</span></td><td><span class="en">Rules and arithmetic are both built in</span><span class="zh">規則與計算都已內建</span></td><td><span class="en">Reading the patient description correctly</span><span class="zh">正確讀懂病例</span></td><td><span class="en">the calculator already knows the formula</span><span class="zh">計算機裡已經有公式</span></td></tr>
 </tbody></table></div>
 <p style="font-size:14px;color:var(--mute)"><span class="en">This comparison and the exam analogy are ours, not the paper's.</span><span class="zh">這張比較表與考試的比喻是我們的整理，非論文原文。</span></p>
-<p class="en">The paper (Methods) describes "a simple planning agent" with a scratchpad field for its plan and response, managed with LangChain. It cites ReAct but does not say which pattern its agent follows. The recursion over the scratchpad \(s_k\) below is our own notation:</p>
-<p class="zh">論文（Methods）描述的是「簡單的規劃型 agent」，有一個草稿欄位（scratchpad）用來寫計畫與回應，並以 LangChain 管理。論文有引用 ReAct，但沒有說明自己的 agent 採用哪種模式。下面對草稿區 \(s_k\) 的遞迴是我們的寫法：</p>
+<h4 class="sh"><span class="en">How does a tool-using model work? Like solving a problem on scratch paper</span><span class="zh">會用工具的模型怎麼運作？像用草稿紙解題</span></h4>
+<p class="en">Think of the next move → do it → look at the result → write it down → think again. It stops when it can answer.</p>
+<p class="zh">想下一步 → 動手做 → 看結果 → 記到草稿紙 → 再想下一步。能回答時就停止。</p>
+<p class="en">The paper (Methods) describes "a simple planning agent" with a scratchpad field for its plan and response, managed with LangChain. It cites ReAct but does not say which pattern its agent follows. The formula below is our own notation:</p>
+<p class="zh">論文（Methods）描述的是「簡單的規劃型 agent」，有一個草稿欄位（scratchpad）用來寫計畫與回應，並以 LangChain 管理。論文有引用 ReAct，但沒有說明自己的 agent 採用哪種模式。下面的公式是我們的寫法：</p>
 <div class="eq" id="E3"><span class="tag">(E3)</span>
-$$a_k\sim\pi_\theta(\cdot\mid q,s_{k-1}),\qquad o_k=\text{Tool}(a_k),\qquad s_k=s_{k-1}\oplus(a_k,o_k)$$
-<dl class="vars"><dt>\(q\)</dt><dd><span class="en">the vignette plus system prompt</span><span class="zh">病例加上系統提示</span></dd><dt>\(\pi_\theta\)</dt><dd><span class="en">the LLM, viewed as a policy that outputs the next action</span><span class="zh">LLM，視為輸出下一個動作的策略（policy）</span></dd><dt>\(a_k\)</dt><dd><span class="en">action: a tool call with arguments, or the final answer</span><span class="zh">動作：帶參數的工具呼叫，或最終答案</span></dd><dt>\(o_k\)</dt><dd><span class="en">observation: tool output or error message</span><span class="zh">觀察：工具輸出或錯誤訊息</span></dd><dt>\(\oplus\)</dt><dd><span class="en">append to the transcript; the loop stops at a final answer or after 100 s</span><span class="zh">附加到對話紀錄；得到最終答案或超過 100 秒時停止</span></dd></dl></div>
+$$a_k\sim\pi_\theta(\cdot\mid q,s_{k-1}),\qquad o_k=\text{Tool}(a_k),\qquad s_k=s_{k-1}\oplus(a_k,o_k)$$</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Symbol</span><span class="zh">符號</span></th><th><span class="en">In plain words</span><span class="zh">白話解釋</span></th><th><span class="en">Example (67, hypertension)</span><span class="zh">例子（67 歲、高血壓）</span></th></tr></thead>
+<tbody>
+<tr><td>\(q\)</td><td><span class="en">the question: patient description plus instructions</span><span class="zh">題目：病例加上系統提示</span></td><td><span class="en">“67-year-old man with hypertension… score?”</span><span class="zh">「67 歲男性，有高血壓……幾分？」</span></td></tr>
+<tr><td>\(\pi_\theta\)</td><td><span class="en">the LLM, which decides the next move</span><span class="zh">LLM，負責決定下一步</span></td><td>GPT-4o</td></tr>
+<tr><td>\(a_k\)</td><td><span class="en">the move at step \(k\): call a tool, or answer</span><span class="zh">第 \(k\) 步的動作：呼叫工具，或直接回答</span></td><td><span class="en">send age = 67, hypertension = yes</span><span class="zh">送出年齡 = 67、高血壓 = 有</span></td></tr>
+<tr><td>\(o_k\)</td><td><span class="en">what the tool sends back (a result or an error)</span><span class="zh">工具傳回的內容（結果或錯誤訊息）</span></td><td>2</td></tr>
+<tr><td>\(s_k\)</td><td><span class="en">the scratch paper after step \(k\)</span><span class="zh">第 \(k\) 步之後的草稿紙</span></td><td><span class="en">“I sent 67 and yes; I got 2”</span><span class="zh">「我送出 67 和有，得到 2」</span></td></tr>
+<tr><td>\(\oplus\)</td><td><span class="en">write it down</span><span class="zh">記下來</span></td><td><span class="en">add a line to the paper</span><span class="zh">在草稿紙加一行</span></td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mute)"><span class="en">In the paper, one attempt is stopped after 100 seconds.</span><span class="zh">論文中，每次嘗試超過 100 秒就會停止。</span></p>
+<details class="demo"><summary><span class="en">Demo 4 · One patient, four methods: who does each step?</span><span class="zh">示範 ④ 同一位病人、四種方法：每一步由誰做？</span></summary><div>
+<p class="en">Change the patient or the method. Male patient; other risk factors absent.</p>
+<p class="zh">改變病人資料或方法看看。病人為男性，沒有其他危險因子。</p>
+<p><span class="en">Age</span><span class="zh">年齡</span> <input type="range" id="agA" min="40" max="90" step="1" value="67" aria-label="Age / 年齡"> <span class="sl" id="agAv"></span></p>
+<p><label style="display:inline-flex;gap:8px;align-items:center;margin-right:20px"><input type="checkbox" id="agH" checked><span class="en">Hypertension</span><span class="zh">高血壓</span></label><label style="display:inline-flex;gap:8px;align-items:center;margin-right:20px"><input type="checkbox" id="agD"><span class="en">Diabetes</span><span class="zh">糖尿病</span></label><label style="display:inline-flex;gap:8px;align-items:center;margin-right:20px"><input type="checkbox" id="agS"><span class="en">Previous stroke</span><span class="zh">曾經中風</span></label></p>
+<div id="agM" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<div id="agWho"></div>
+<div class="res" id="agTr" aria-live="polite"></div>
+<p style="font-size:14px;color:var(--mute)"><span class="en">An illustration of the workflow, not a recording of a real model. The paper discusses CoT as earlier research but does not test it as a configuration.</span><span class="zh">這是流程示意，不是真實模型的紀錄。論文把 CoT 當作先前研究討論，沒有列為測試配置。</span></p>
+</div></details>
 </div>
 </section>
 
@@ -824,6 +849,18 @@ const P=+$('pwP').value/100,n=+$('pwN').value;$('pwPv').textContent=Math.round(P
 $('pwOut').innerHTML=`${f2(P)}<sup>${n}</sup> = <span class="big">${pc(P**n)}</span> ${tt('chance that the whole score is right','的機會整題全對')}<br>${tt('With the same accuracy per item','同樣的單項正確率')}: ${[3,12,20].map(k=>`${k} ${tt('items','項')} → <b>${pc(P**k)}</b>`).join(' · ')}`};
 ['za','zb','zc','p1','p2','p3','p4','pwP','pwN'].forEach(i=>$(i).addEventListener('input',drawLM));
 
+/* KP 3 demo: who does each step */
+let agm=3;
+const drawWho=()=>{const A=+$('agA').value,h=$('agH').checked,d=$('agD').checked,k=$('agS').checked,Y=b=>b?tt('yes','有'):tt('no','無');$('agAv').textContent=A;
+const it=[[tt('age','年齡'),A>=75?2:A>=65?1:0],[tt('hypertension','高血壓'),+h],[tt('diabetes','糖尿病'),+d],[tt('stroke','中風'),k?2:0]],sum=it.reduce((a,x)=>a+x[1],0),add=it.map(x=>x[1]).join(' + '),pts=it.map(x=>`${x[0]} ${x[1]}`).join(tt(', ','、'));
+$('agM').innerHTML=['CoT','RAG',tt('Code interpreter','程式直譯器'),tt('Task-specific tool','專用工具')].map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===agm}" class="${i===agm?'on':''}">${n}</button>`).join('');
+const L=`<b style="color:var(--gold)">LLM</b>`,T=x=>`<b style="color:var(--cyan)">${x}</b>`,by=[[L,L,L],[L,T(tt('Document','文件提供')),L],[L,L,T(tt('Program','程式'))],[L,T(tt('Tool','工具')),T(tt('Tool','工具'))]][agm];
+const rows=[[tt('1. Read the patient','1. 讀病例'),`${tt('age','年齡')} ${A}, ${tt('hypertension','高血壓')} ${Y(h)}, ${tt('diabetes','糖尿病')} ${Y(d)}, ${tt('stroke','中風')} ${Y(k)}`],[tt('2. Know the points','2. 知道配分'),pts],[tt('3. Add up','3. 加總'),`${add} = ${sum}`]];
+$('agWho').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>${tt('Step','步驟')}</th><th>${tt('Correct content','正確內容')}</th><th>${tt('Done by','由誰做')}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${by[i]}</td></tr>`).join('')}</tbody></table></div>`;
+const call=agm===2?`<code>score = ${add}</code>`:`<code>age=${A}, hypertension=${h}, diabetes=${d}, stroke=${k}</code>`,n=[3,2,2,1][agm];
+$('agTr').innerHTML=(agm>1?`<b>a₁</b> ${agm===2?tt('The LLM writes a program','LLM 寫程式'):tt('The LLM calls the tool','LLM 呼叫工具')}: ${call}<br><b>o₁</b> ${tt('It returns','傳回')}: <b>${sum}</b><br><b>s₁</b> ${tt('Scratch paper now holds the call and the result','草稿紙記下呼叫內容和結果')}<br><b>a₂</b> ${tt('The LLM answers','LLM 回答')}: `:`${agm?tt('The scoring table is pasted into the prompt; no tool is called.','先把計分表貼進提示，沒有呼叫工具。'):tt('The LLM writes out its steps; no tool is called.','LLM 自己寫出步驟，沒有呼叫工具。')}<br><b>a₁</b> ${tt('The LLM answers','LLM 回答')}: `)+`<b>${sum} ${tt('points','分')}</b><hr style="border:0;border-top:1px solid var(--line)">${tt('Of these 3 steps, the LLM still does','這 3 步中，LLM 仍要自己做')} <span class="big">${n}</span> ${tt(n>1?'steps; each one can go wrong.':'step: reading the patient. If it reads wrongly, the tool calculates with wrong input.',n>1?'步，每一步都可能出錯。':'步：讀病例。如果讀錯，工具就會用錯的資料計算。')}`};
+['agA','agH','agD','agS'].forEach(i=>$(i).addEventListener('input',drawWho));$('agM').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){agm=+b.dataset.i;drawWho();$('agM').children[agm].focus()}});
+
 /* error lab: [step, what it does, correct version] */
 const stages=[[['Interpretation','解讀'],['Read the patient data','讀懂病人資料'],['67 years old, has hypertension','67 歲、有高血壓']],[['Criteria','條件'],['Decide what counts','決定哪些要計分'],['Hypertension; age 65–74','高血壓；年齡 65–74']],[['Assignment','配分'],['Give each item its points','每項給幾分'],['Hypertension +1, age +1','高血壓 +1、年齡 +1']],[['Formula','公式'],['Decide how to combine','決定怎麼合併'],['Add the points','分數相加']],[['Calculation','計算'],['Do the arithmetic','實際計算'],['1 + 1 = 2','1 + 1 = 2']],[['Reporting','回報'],['Explain the result','說明結果'],['2 points: moderate-to-high risk','2 分：中高風險']]];
 /* [error name, final score, {step: what happens}]; the first step listed is the one that breaks, later ones are knock-on effects */
@@ -882,7 +919,7 @@ const drawRd=()=>{let n=0,d=0;for(const g in RD){$(g).innerHTML=RD[g].map((r,i)=
 $('rdCount').innerHTML=`${n} <small>${tt(`sources: ${RD.rdT.length} textbooks, ${RD.rdP.length+RD.rdC.length} papers`,`筆資料：${RD.rdT.length} 本課本、${RD.rdP.length+RD.rdC.length} 篇論文`)}</small>`;$('rdDone').innerHTML=`${d} <small>${tt('ticked as read','已勾選為讀過')}</small>`};
 document.getElementById('reading').addEventListener('change',e=>{const id=e.target.dataset?.id;if(!id)return;read[id]=e.target.checked;try{localStorage.setItem('omc-read',JSON.stringify(read))}catch(x){}drawRd()});
 
-const redraw=()=>{drawLM();meld();drawErr();drawExp();drawAg();drawRag();drawT3();drawCmp();drawFoc();drawRd()};
+const redraw=()=>{drawLM();drawWho();meld();drawErr();drawExp();drawAg();drawRag();drawT3();drawCmp();drawFoc();drawRd()};
 redraw();
 
 /* enlarge paper figures: click to open, click or Esc to close */
