@@ -253,13 +253,13 @@ $$\begin{gathered}\text{MELD-Na}=\begin{cases}\text{MELD}_{(i)}+1.32\,(137-\text
 <li>\(19.7&gt;11\) ⇒ 套用鈉的修正項。\(\text{Na}'=125\Rightarrow 137-125=12\)。</li>
 <li>\(19.7+1.32(12)-0.033(19.7)(12)=19.7+15.84-7.80=27.74\Rightarrow\mathbf{28}\)。</li>
 </ol>
-<div class="box warn"><b class="h"><span class="en">What ChatGPT did in Fig. 4</span><span class="zh">ChatGPT 在 Fig. 4 做了什麼</span></b><span class="en">Its Python used <code>min(creatinine, 4.0)</code> for dialysis patients: a cap, not an assignment. With Cr = 1.3 the cap changes nothing, so \(\text{MELD}_{(i)}=10(0.957\ln1.3+0.643)=8.9\le 11\), the sodium term is skipped, and the answer is <b>9 instead of 28</b>. The formula text looked correct; one line of code was wrong. The paper classes this as an <i>incorrect formula</i> error.</span><span class="zh">它的 Python 對洗腎病人寫了 <code>min(creatinine, 4.0)</code>：這是「上限」而不是「設為 4」。Cr = 1.3 時上限不起作用，所以 \(\text{MELD}_{(i)}=10(0.957\ln1.3+0.643)=8.9\le 11\)，鈉修正項被跳過，答案是 <b>9 而不是 28</b>。文字描述的公式看起來正確，只有一行程式寫錯。論文把這歸為 <i>incorrect formula</i> 錯誤。</span></div>
-<div class="lab"><h4><span class="en">MELD-Na calculator with the Fig. 4 bug switch</span><span class="zh">附 Fig. 4 錯誤開關的 MELD-Na 計算器</span></h4><p class="hint"><span class="en">Preset to the Table 2 vignette. Change inputs or toggle the bug to see how one line changes the answer.</span><span class="zh">預設為 Table 2 的病例。修改輸入或切換錯誤開關，看一行程式如何改變答案。</span></p>
+<div class="box warn"><b class="h"><span class="en">What ChatGPT did in Fig. 4 (a different patient from Table 2)</span><span class="zh">ChatGPT 在 Fig. 4 做了什麼（與 Table 2 不是同一位病人）</span></b><span class="en">Fig. 4 shows an 82-year-old man: Na 125, bilirubin 1, creatinine 1.8, INR 1.5, dialysis three times a week. ChatGPT's Python used <code>min(creatinine, 4.0)</code>: a cap, not an assignment, so creatinine stayed at 1.8. It got MELD 16.6 and MELD-Na 25.9, i.e. <b>26</b>. With \(\text{Cr}'=4.0\), (E7) gives \(10(0.957\ln4+1.120\ln1.5+0.643)=24.2\) and (E8) gives \(24.2+15.84-9.58=30.46\Rightarrow\)<b>30</b> (my working; the paper does not print the correct score). The explanation in words had the same flaw: it said creatinine is "capped at 4.0" for dialysis patients. The paper cites Fig. 4 as an example of an <i>incorrect formula</i> error.</span><span class="zh">Fig. 4 的病人是 82 歲男性：Na 125、膽紅素 1、肌酸酐 1.8、INR 1.5，每週洗腎三次。ChatGPT 的 Python 寫了 <code>min(creatinine, 4.0)</code>：這是「上限」而不是「設為 4」，所以肌酸酐仍是 1.8，算出 MELD 16.6、MELD-Na 25.9，即 <b>26</b>。若用正確的 \(\text{Cr}'=4.0\)，(E7) 得 \(10(0.957\ln4+1.120\ln1.5+0.643)=24.2\)，(E8) 得 \(24.2+15.84-9.58=30.46\Rightarrow\)<b>30</b>（此為我的推導，論文沒有列出正解）。它的文字說明也有同樣的錯誤：說洗腎病人的肌酸酐「上限為 4.0」。論文以 Fig. 4 作為 <i>incorrect formula</i> 錯誤的例子。</span></div>
+<div class="lab"><h4><span class="en">MELD-Na calculator with the Fig. 4 bug switch</span><span class="zh">附 Fig. 4 錯誤開關的 MELD-Na 計算器</span></h4><p class="hint"><span class="en">Preset to the Fig. 4 patient: 30 with the correct rule, 26 with the bug. For the Table 2 vignette, enter creatinine 1.3 and INR 1. The switch changes only the dialysis line; every other rule stays correct.</span><span class="zh">預設為 Fig. 4 的病人：正確規則得 30，含錯誤時得 26。若要看 Table 2 的病例，請輸入肌酸酐 1.3、INR 1。開關只替換洗腎那一行，其他規則都維持正確。</span></p>
 <div class="cols">
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-<label><span class="en">Creatinine</span><span class="zh">肌酸酐</span><input type="number" id="mCr" value="1.3" step="0.1"></label>
+<label><span class="en">Creatinine</span><span class="zh">肌酸酐</span><input type="number" id="mCr" value="1.8" step="0.1"></label>
 <label><span class="en">Bilirubin</span><span class="zh">膽紅素</span><input type="number" id="mBi" value="1" step="0.1"></label>
-<label>INR<input type="number" id="mInr" value="1" step="0.1"></label>
+<label>INR<input type="number" id="mInr" value="1.5" step="0.1"></label>
 <label><span class="en">Sodium</span><span class="zh">鈉</span><input type="number" id="mNa" value="125" step="1"></label>
 <label class="ck"><input type="checkbox" id="mDia" checked> <span class="en">Dialysis ≥ 2×/week</span><span class="zh">每週洗腎 ≥ 2 次</span></label>
 <label class="ck"><input type="checkbox" id="mBug"> <span class="en">Use ChatGPT's</span><span class="zh">使用 ChatGPT 的</span> <code>min(Cr,4)</code></label>
@@ -568,11 +568,11 @@ $$\varepsilon=\frac{|\hat y-y^{\text{true}}|}{R_{\max}-R_{\min}}\in[0,1]$$
 <dl class="vars"><dt>\(R_{\max}-R_{\min}\)</dt><dd><span class="en">valid range of the calculator, so errors on 0–9 and 6–40 scales become comparable</span><span class="zh">計算器的有效範圍，讓 0–9 與 6–40 等不同尺度的誤差可以比較</span></dd></dl></div>
 <ol class="steps en">
 <li>HAS-BLED (0–9), answer 5 vs truth 4: \(\varepsilon=1/9=0.11\). Clinically both mean "high bleeding risk".</li>
-<li>MELD-Na (6–40), the Fig. 4 bug, 9 vs 28: \(\varepsilon=19/34=0.56\). This would change transplant priority.</li>
+<li>MELD-Na (6–40), the Fig. 4 bug, 26 vs 30: \(\varepsilon=4/34=0.12\). A similar \(\varepsilon\), but four MELD points could change transplant priority.</li>
 </ol>
 <ol class="steps zh">
 <li>HAS-BLED（0–9），回答 5、正解 4：\(\varepsilon=1/9=0.11\)。臨床上兩者都代表「高出血風險」。</li>
-<li>MELD-Na（6–40），Fig. 4 的錯誤，9 對 28：\(\varepsilon=19/34=0.56\)。這會改變移植優先順序。</li>
+<li>MELD-Na（6–40），Fig. 4 的錯誤，26 對 30：\(\varepsilon=4/34=0.12\)。\(\varepsilon\) 相近，但相差 4 分就可能改變移植優先順序。</li>
 </ol>
 <p class="en">Higher-accuracy arms also made smaller errors, with OpenMedCalc having the narrowest spread: when the tool is given a wrong input, the output moves by only that input's weight.</p>
 <p class="zh">準確率較高的組別，錯誤也較小，OpenMedCalc 的誤差分佈最窄：工具收到錯誤輸入時，輸出只會偏移該輸入的權重。</p>
