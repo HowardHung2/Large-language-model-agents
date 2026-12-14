@@ -451,9 +451,57 @@ $$a_k\sim\pi_\theta(\cdot\mid q,s_{k-1}),\qquad o_k=\text{Tool}(a_k),\qquad s_k=
 <span class="src p">Paper: Table 1 (five clinical roles)</span><span class="src d">Derived: algebraic families</span>
 <p class="en">The five types above describe <i>clinical use</i>. Mathematically, almost all calculators fall into one of two forms, and this is what decides which error classes can occur.</p>
 <p class="zh">上面五類是依<i>臨床用途</i>來分。但從數學上看，幾乎全部屬於以下兩種形式之一，而這決定了會出現哪些錯誤類型。</p>
-<div class="eq" id="E4"><span class="tag">(E4)</span>
-$$\text{Points-based: }\;S=\sum_{k=1}^{K}w_k\,\mathbb 1[c_k(\mathbf x)]\qquad\qquad \text{Formula-based: }\;y=f(\mathbf x)$$
-<dl class="vars"><dt>\(\mathbf x\)</dt><dd><span class="en">patient data extracted from the vignette (age, labs, history)</span><span class="zh">從病例擷取的病人資料（年齡、檢驗值、病史）</span></dd><dt>\(c_k(\mathbf x)\)</dt><dd><span class="en">criterion \(k\), a true/false test such as "age ≥ 75"</span><span class="zh">第 \(k\) 個評分條件，是真／假判斷，例如「年齡 ≥ 75」</span></dd><dt>\(\mathbb 1[\cdot]\)</dt><dd><span class="en">indicator: 1 if the criterion holds, 0 otherwise</span><span class="zh">指示函數：條件成立為 1，否則為 0</span></dd><dt>\(w_k\)</dt><dd><span class="en">points for criterion \(k\); in some scores simplified from regression coefficients, in others set by expert judgement or earlier studies</span><span class="zh">條件 \(k\) 的配分；有些由迴歸係數簡化而來，有些則依專家判斷或既有研究訂定</span></dd><dt>\(f\)</dt><dd><span class="en">a closed-form expression, e.g. logarithms in MELD-Na or \(\text{QT}/\sqrt{\text{RR}}\) in Bazett's QTc</span><span class="zh">封閉形式的算式，例如 MELD-Na 中的對數，或 Bazett QTc 的 \(\text{QT}/\sqrt{\text{RR}}\)</span></dd></dl></div>
+<h4 class="sh"><span class="en">Type 1 · Points-based: add points item by item</span><span class="zh">型態一 · 加權計分型（逐項加分）</span></h4>
+<p class="en">Go through the conditions one by one. If a condition is met, add its points; if not, add 0. The total is the score.</p>
+<p class="zh">逐條檢查條件，符合就加分，不符合就加 0 分，最後加總。</p>
+<div class="eq" id="E4"><span class="tag">(E4a)</span>
+$$S=\sum_{k=1}^{K}w_k\,\mathbb 1[c_k(\mathbf x)]$$
+<dl class="vars"><dt>\(S\)</dt><dd><span class="en">the total score</span><span class="zh">總分</span></dd><dt>\(\sum\)</dt><dd><span class="en">add up from condition 1 to condition \(K\)</span><span class="zh">從第 1 條加到第 \(K\) 條</span></dd><dt>\(\mathbf x\)</dt><dd><span class="en">patient data extracted from the vignette (age, labs, history)</span><span class="zh">從病例擷取的病人資料（年齡、檢驗值、病史）</span></dd><dt>\(c_k(\mathbf x)\)</dt><dd><span class="en">criterion \(k\), a true/false test such as "age ≥ 75"</span><span class="zh">第 \(k\) 個評分條件，是真／假判斷，例如「年齡 ≥ 75」</span></dd><dt>\(\mathbb 1[\cdot]\)</dt><dd><span class="en">indicator: 1 if the criterion holds, 0 otherwise</span><span class="zh">指示函數：條件成立為 1，否則為 0</span></dd><dt>\(w_k\)</dt><dd><span class="en">points for criterion \(k\); in some scores simplified from regression coefficients, in others set by expert judgement or earlier studies</span><span class="zh">條件 \(k\) 的配分；有些由迴歸係數簡化而來，有些則依專家判斷或既有研究訂定</span></dd></dl></div>
+<details class="demo"><summary><span class="en">Demo 5 · Work out a score step by step (CHA₂DS₂-VASc)</span><span class="zh">示範 ⑤ 帶入數值逐步算分（CHA₂DS₂-VASc）</span></summary><div>
+<p class="en"><b>Step 1.</b> Set the patient data \(\mathbf x\).</p>
+<p class="zh"><b>第 1 步：</b>設定病人資料 \(\mathbf x\)。</p>
+<p><span class="en">Age</span><span class="zh">年齡</span> <input type="range" id="caA" min="40" max="90" step="1" value="67" aria-label="Age / 年齡"> <span class="sl" id="caAv"></span></p>
+<p><label style="display:inline-flex;gap:8px;align-items:center;margin:0 20px 8px 0"><input type="checkbox" id="caC"><span class="en">Heart failure</span><span class="zh">心衰竭</span></label><label style="display:inline-flex;gap:8px;align-items:center;margin:0 20px 8px 0"><input type="checkbox" id="caH" checked><span class="en">Hypertension</span><span class="zh">高血壓</span></label><label style="display:inline-flex;gap:8px;align-items:center;margin:0 20px 8px 0"><input type="checkbox" id="caD"><span class="en">Diabetes</span><span class="zh">糖尿病</span></label><label style="display:inline-flex;gap:8px;align-items:center;margin:0 20px 8px 0"><input type="checkbox" id="caT"><span class="en">Stroke / TIA</span><span class="zh">中風／TIA</span></label><label style="display:inline-flex;gap:8px;align-items:center;margin:0 20px 8px 0"><input type="checkbox" id="caV"><span class="en">Vascular disease</span><span class="zh">血管疾病</span></label><label style="display:inline-flex;gap:8px;align-items:center;margin:0 20px 8px 0"><input type="checkbox" id="caF"><span class="en">Female</span><span class="zh">女性</span></label></p>
+<p class="en"><b>Steps 2–4.</b> Check each condition → turn it into 1 or 0 → multiply by its points.</p>
+<p class="zh"><b>第 2–4 步：</b>判斷條件 → 換成 1 或 0 → 乘上配分。</p>
+<div id="caT2"></div>
+<div class="res" id="caOut" aria-live="polite"></div>
+<p><label style="display:inline-flex;gap:8px;align-items:center;margin:0 20px 8px 0;margin-top:12px"><input type="checkbox" id="caE"><span class="en">See an assignment error: the model remembers hypertension as 3 points</span><span class="zh">看看配分錯誤：模型把高血壓記成 3 分</span></label></p>
+</div></details>
+<h4 class="sh"><span class="en">Type 2 · Formula-based: put numbers into a formula</span><span class="zh">型態二 · 公式型（代入算式）</span></h4>
+<p class="en">Put the patient's numbers into one formula and get the result directly.</p>
+<p class="zh">把病人的數值放進一條算式，直接得到結果。</p>
+<div class="eq" id="E4b"><span class="tag">(E4b)</span>
+$$y=f(\mathbf x)$$
+<dl class="vars"><dt>\(y\)</dt><dd><span class="en">the result</span><span class="zh">計算結果</span></dd><dt>\(\mathbf x\)</dt><dd><span class="en">the patient's numbers, such as QT and heart rate</span><span class="zh">病人的數值，例如 QT 與心跳</span></dd><dt>\(f\)</dt><dd><span class="en">a closed-form expression, e.g. logarithms in MELD-Na or \(\text{QT}/\sqrt{\text{RR}}\) in Bazett's QTc</span><span class="zh">封閉形式的算式，例如 MELD-Na 中的對數，或 Bazett QTc 的 \(\text{QT}/\sqrt{\text{RR}}\)</span></dd></dl></div>
+<details class="demo"><summary><span class="en">Demo 6 · Work out a formula step by step (QTc, Bazett)</span><span class="zh">示範 ⑥ 帶入數值逐步計算（QTc，Bazett 公式）</span></summary><div>
+<p class="en">QTc adjusts the QT interval on an ECG for heart rate: QTc = QT ÷ √RR.</p>
+<p class="zh">QTc 是把心電圖的 QT 間期依心跳快慢校正：QTc = QT ÷ √RR。</p>
+<p class="en"><b>Step 1.</b> Set the patient data \(\mathbf x\).</p>
+<p class="zh"><b>第 1 步：</b>設定病人資料 \(\mathbf x\)。</p>
+<p><span class="en">QT (ms)</span><span class="zh">QT（毫秒）</span> <input type="range" id="qtQ" min="300" max="500" step="1" value="400" aria-label="QT (ms) / QT（毫秒）"> <span class="sl" id="qtQv"></span></p>
+<p><span class="en">Heart rate (per minute)</span><span class="zh">心跳（每分鐘）</span> <input type="range" id="qtH" min="40" max="150" step="1" value="75" aria-label="Heart rate (per minute) / 心跳（每分鐘）"> <span class="sl" id="qtHv"></span></p>
+<div id="qtT"></div>
+<div class="res" id="qtOut" aria-live="polite"></div>
+<p><label style="display:inline-flex;gap:8px;align-items:center;margin:0 20px 8px 0;margin-top:12px"><input type="checkbox" id="qtE"><span class="en">See a formula error: the model forgets the square root</span><span class="zh">看看公式錯誤：模型忘了開根號</span></label></p>
+<p style="font-size:14px;color:var(--mute)"><span class="en">Made-up values for teaching.</span><span class="zh">數值為教學用的假設。</span></p>
+</div></details>
+<details class="demo"><summary><span class="en">Why does this affect the type of error?</span><span class="zh">為什麼這會影響錯誤類型？</span></summary><div>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th><span class="en">Points-based</span><span class="zh">加權計分型</span></th><th><span class="en">Formula-based</span><span class="zh">公式型</span></th></tr></thead>
+<tbody>
+<tr><td><span class="en"><b>Like…</b></span><span class="zh"><b>好比</b></span></td><td><span class="en">collecting loyalty points</span><span class="zh">集點</span></td><td><span class="en">a maths formula</span><span class="zh">數學公式</span></td></tr>
+<tr><td><span class="en"><b>What must be remembered</b></span><span class="zh"><b>要記住什麼</b></span></td><td><span class="en">every condition and its points</span><span class="zh">每個條件和它的配分</span></td><td><span class="en">one formula</span><span class="zh">一條算式</span></td></tr>
+<tr><td><span class="en"><b>Example</b></span><span class="zh"><b>例子</b></span></td><td><span class="en">CHA₂DS₂-VASc: 8 conditions with points</span><span class="zh">CHA₂DS₂-VASc：8 組條件和配分</span></td><td><span class="en">QTc: 1 formula, 2 numbers</span><span class="zh">QTc：1 條公式、2 個數值</span></td></tr>
+<tr><td><span class="en"><b>Likely errors</b></span><span class="zh"><b>容易犯的錯</b></span></td><td><span class="en">missing a condition (<i>incorrect criteria</i>), giving the wrong points (<i>assignment error</i>)</span><span class="zh">漏掉條件（<i>incorrect criteria</i>）、給錯分數（<i>assignment error</i>）</span></td><td><span class="en">wrong formula (<i>incorrect formula</i>), wrong arithmetic (<i>calculation error</i>)</span><span class="zh">用錯公式（<i>incorrect formula</i>）、算錯數（<i>calculation error</i>）</span></td></tr>
+<tr><td><span class="en"><b>Try it</b></span><span class="zh"><b>動手看看</b></span></td><td><span class="en">tick the last box in Demo 5</span><span class="zh">勾選示範 ⑤ 最下方的選項</span></td><td><span class="en">tick the last box in Demo 6</span><span class="zh">勾選示範 ⑥ 最下方的選項</span></td></tr>
+</tbody></table></div>
+<p class="en"><b>The reasoning:</b> more items → more to remember → more chances to be wrong.</p>
+<p class="zh"><b>推理順序：</b>項目越多 → 要記的越多 → 越容易記錯。</p>
+<p class="en"><b>An exception:</b> a formula is not always easy. MELD-Na is formula-based, but it has special rules for dialysis and for high or low values (KP 6).</p>
+<p class="zh"><b>例外：</b>公式型不一定簡單。MELD-Na 是公式型，但洗腎、數值過高或過低都有特別規則（見 KP 6）。</p>
+<p style="font-size:14px;color:var(--mute)"><span class="en">This is our inference, not a claim of the paper. KP 10 checks it against the results.</span><span class="zh">這是我們的推論，非論文主張。KP 10 會用實際結果檢驗。</span></p>
+</div></details>
 <div class="box inf"><b class="h"><span class="en">Reasonable inference linking to Fig. 2b</span><span class="zh">合理推論：與 Fig. 2b 的關聯</span></b><span class="en">Points-based scores have many \((c_k,w_k)\) pairs to recall, so <i>incorrect criteria</i> and <i>assignment errors</i> dominate there. Formula-based descriptive calculators (CrCl, anion gap) have few inputs and well-known formulas, so they should be easier. KP 10 checks this against the results.</span><span class="zh">加權計分型要記住很多組 \((c_k,w_k)\)，所以 <i>incorrect criteria</i> 和 <i>assignment error</i> 是主要錯誤。公式型的 descriptive 計算器（CrCl、anion gap）輸入少、公式廣為人知，應該比較容易。KP 10 會用實際結果檢驗。</span></div>
 
 <h3 id="kp5">KP 5 · CHA₂DS₂-VASc, the paper's running example<span class="hz">CHA₂DS₂-VASc：論文的貫穿範例</span></h3>
@@ -908,6 +956,17 @@ const call=agm===2?`<code>score = ${add}</code>`:`<code>age=${A}, hypertension=$
 $('agTr').innerHTML=(agm>1?`<b>a₁</b> ${agm===2?tt('The LLM writes a program','LLM 寫程式'):tt('The LLM calls the tool','LLM 呼叫工具')}: ${call}<br><b>o₁</b> ${tt('It returns','傳回')}: <b>${sum}</b><br><b>s₁</b> ${tt('Scratch paper now holds the call and the result','草稿紙記下呼叫內容和結果')}<br><b>a₂</b> ${tt('The LLM answers','LLM 回答')}: `:`${agm?tt('The scoring table is pasted into the prompt; no tool is called.','先把計分表貼進提示，沒有呼叫工具。'):tt('The LLM writes out its steps; no tool is called.','LLM 自己寫出步驟，沒有呼叫工具。')}<br><b>a₁</b> ${tt('The LLM answers','LLM 回答')}: `)+`<b>${sum} ${tt('points','分')}</b><hr style="border:0;border-top:1px solid var(--line)">${tt('Of these 3 steps, the LLM still does','這 3 步中，LLM 仍要自己做')} <span class="big">${n}</span> ${tt(n>1?'steps; each one can go wrong.':'step: reading the patient. If it reads wrongly, the tool calculates with wrong input.',n>1?'步，每一步都可能出錯。':'步：讀病例。如果讀錯，工具就會用錯的資料計算。')}`};
 ['agA','agH','agD','agS'].forEach(i=>$(i).addEventListener('input',drawWho));$('agM').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){agm=+b.dataset.i;drawWho();$('agM').children[agm].focus()}});
 
+/* KP 4 demos */
+const drawK4=()=>{const A=+$('caA').value,on=i=>$(i).checked,bad=on('caE');$('caAv').textContent=A;
+const C=[[tt('Heart failure','心衰竭'),on('caC'),1],[tt('Hypertension','高血壓'),on('caH'),bad?3:1],[tt('Age ≥ 75','年齡 ≥ 75'),A>=75,2],[tt('Diabetes','糖尿病'),on('caD'),1],[tt('Stroke / TIA','中風／TIA'),on('caT'),2],[tt('Vascular disease','血管疾病'),on('caV'),1],[tt('Age 65–74','年齡 65–74'),A>=65&&A<75,1],[tt('Female','女性'),on('caF'),1]],v=C.map(x=>x[1]?x[2]:0),S=v.reduce((a,x)=>a+x,0),R=S-(bad&&on('caH')?2:0);
+const tb=(h,r)=>`<div class="scroll"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,r=x=>`<b style="color:var(--red)">${x}</b>`;
+$('caT2').innerHTML=tb(['k',tt('Condition','條件'),tt('Met?','成立？'),tt('1 or 0','換成 1 或 0'),tt('Points','配分'),tt('Adds','得分')],C.map((x,i)=>[i+1,x[1]?`<b>${x[0]}</b>`:x[0],x[1]?`<b>${tt('Yes','是')}</b>`:tt('No','否'),+x[1],bad&&i===1?r('3 ✗'):x[2],x[1]?`<b>${+x[1]} × ${x[2]} = ${v[i]}</b>`:`0 × ${x[2]} = 0`]));
+$('caOut').innerHTML=`<b>${tt('Step 5. Add up','第 5 步：加總')}</b><br>S = ${v.join(' + ')} = <span class="big">${S}</span> ${tt('points','分')}${bad?`<br>${on('caH')?r(tt(`The correct score is ${R}. The condition and the addition are right; only the points are wrong.`,`正確是 ${R} 分。條件判斷和加法都對，只有配分錯了。`)):tt('Tick Hypertension to see the effect.','請先勾選「高血壓」，才看得到影響。')}`:''}`;
+const Q=+$('qtQ').value,H=+$('qtH').value,rr=60/H,q=Math.sqrt(rr),e=$('qtE').checked,y=Q/(e?rr:q),ok=Q/q,g=x=>x.toFixed(3);$('qtQv').textContent=Q;$('qtHv').textContent=H;
+$('qtT').innerHTML=tb([tt('Step','步驟'),tt('What to do','做什麼'),tt('With numbers','帶入數字')],[[2,tt('Find RR, the time between two heartbeats (seconds)','算出 RR：兩次心跳的間隔（秒）'),`60 ÷ ${H} = ${g(rr)}`],[3,tt('Take the square root','開根號'),e?r(tt('skipped ✗','漏掉了 ✗')):`√${g(rr)} = ${g(q)}`],[4,tt('Divide','相除'),`${Q} ÷ ${g(e?rr:q)} = ${Math.round(y)}`]]);
+$('qtOut').innerHTML=`QTc ≈ <span class="big">${Math.round(y)}</span> ${tt('ms','毫秒')}${e?`<br>${Math.round(y)===Math.round(ok)?tt('At a heart rate of 60, RR = 1 and √1 = 1, so the error does not show.','心跳剛好 60 時，RR = 1，√1 = 1，所以看不出錯誤。'):r(tt(`The correct value is about ${Math.round(ok)} ms. The division is right; the formula is wrong.`,`正確約為 ${Math.round(ok)} 毫秒。除法沒有算錯，是公式用錯了。`))}`:''}`};
+['caA','caC','caH','caD','caT','caV','caF','caE','qtQ','qtH','qtE'].forEach(i=>$(i).addEventListener('input',drawK4));
+
 /* error lab: [step, what it does, correct version] */
 const stages=[[['Interpretation','解讀'],['Read the patient data','讀懂病人資料'],['67 years old, has hypertension','67 歲、有高血壓']],[['Criteria','條件'],['Decide what counts','決定哪些要計分'],['Hypertension; age 65–74','高血壓；年齡 65–74']],[['Assignment','配分'],['Give each item its points','每項給幾分'],['Hypertension +1, age +1','高血壓 +1、年齡 +1']],[['Formula','公式'],['Decide how to combine','決定怎麼合併'],['Add the points','分數相加']],[['Calculation','計算'],['Do the arithmetic','實際計算'],['1 + 1 = 2','1 + 1 = 2']],[['Reporting','回報'],['Explain the result','說明結果'],['2 points: moderate-to-high risk','2 分：中高風險']]];
 /* [error name, final score, {step: what happens}]; the first step listed is the one that breaks, later ones are knock-on effects */
@@ -966,7 +1025,7 @@ const drawRd=()=>{let n=0,d=0;for(const g in RD){$(g).innerHTML=RD[g].map((r,i)=
 $('rdCount').innerHTML=`${n} <small>${tt(`sources: ${RD.rdT.length} textbooks, ${RD.rdP.length+RD.rdC.length} papers`,`筆資料：${RD.rdT.length} 本課本、${RD.rdP.length+RD.rdC.length} 篇論文`)}</small>`;$('rdDone').innerHTML=`${d} <small>${tt('ticked as read','已勾選為讀過')}</small>`};
 document.getElementById('reading').addEventListener('change',e=>{const id=e.target.dataset?.id;if(!id)return;read[id]=e.target.checked;try{localStorage.setItem('omc-read',JSON.stringify(read))}catch(x){}drawRd()});
 
-const redraw=()=>{drawLM();drawWho();meld();drawErr();drawExp();drawAg();drawRag();drawT3();drawCmp();drawFoc();drawRd()};
+const redraw=()=>{drawK4();drawLM();drawWho();meld();drawErr();drawExp();drawAg();drawRag();drawT3();drawCmp();drawFoc();drawRd()};
 redraw();
 
 /* enlarge paper figures: click to open, click or Esc to close */
