@@ -121,18 +121,29 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <section class="band" id="overview">
 <div class="wrap">
 <span class="kp">KP 1 · <span class="en">Overview</span><span class="zh">總覽</span></span>
-<h2>What the study asks, and how it is built<span class="hz">研究問題與兩階段設計</span></h2>
+<h2>Research questions and study design<span class="hz">研究問題與研究設計</span></h2>
 <p class="legend en">Source tags on every knowledge point (KP): <span class="src p">Paper</span> stated in the paper · <span class="src t">Textbook</span> background added from a textbook or primary source · <span class="src d">Derived</span> my own step-by-step working, checked against the paper's numbers. Coloured boxes mark <b style="color:var(--cyan)">confirmed facts</b>, <b style="color:var(--gold)">reasonable inferences</b> and <b style="color:var(--red)">uncertainties or inconsistencies</b>.</p>
 <p class="legend zh">每個知識點（KP）都有來源標籤：<span class="src p">Paper</span> 論文明確寫出 · <span class="src t">Textbook</span> 從課本或原始文獻補充的背景 · <span class="src d">Derived</span> 我自己的逐步推導，並已和論文數字核對。色框代表：<b style="color:var(--cyan)">已確認的事實</b>、<b style="color:var(--gold)">合理推論</b>、<b style="color:var(--red)">不確定或論文內部不一致</b>。</p>
-<p class="en">The research question is simple: <b>can a large language model (LLM) be trusted to compute clinical scores</b> such as CHA₂DS₂-VASc or MELD-Na, and if not, <b>which kind of augmentation fixes it</b>? The authors answer in two phases.</p>
-<p class="zh">研究問題很單純：<b>大型語言模型（LLM）能不能被信任去計算臨床分數</b>（例如 CHA₂DS₂-VASc、MELD-Na）？如果不行，<b>哪一種增強方法能修正它</b>？作者分兩個階段回答。</p>
+<h3>Why study this?<span class="hz">為什麼要研究？</span></h3>
+<p class="en">LLMs can pass medical licensing exams, yet they often fail at simple arithmetic. Clinicians, meanwhile, often need to calculate scores, such as stroke risk, and a wrong score could affect their decisions.</p>
+<p class="zh">LLM 能通過醫師執照考試，卻常在簡單算術上出錯。臨床上又經常需要計算分數，例如中風風險，算錯就可能影響判斷。</p>
+<div class="box"><b class="h"><span class="en">Main question</span><span class="zh">主問題</span></b><b style="font-size:20px"><span class="en">How accurately do LLMs perform clinical calculations, and how much do external tools help?</span><span class="zh">LLM 做臨床計算有多準確？提供外部工具能改善多少？</span></b></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Sub-question</span><span class="zh">子問題</span></th><th><span class="en">How it is studied</span><span class="zh">怎麼研究</span></th><th><span class="en">Where it is answered</span><span class="zh">在哪裡回答</span></th></tr></thead>
+<tbody>
+<tr><td><b>RQ1</b> <span class="en">How accurate is off-the-shelf ChatGPT?</span><span class="zh">現成的 ChatGPT 算得多準？</span></td><td><span class="en">Hand-written vignettes for 48 calculators</span><span class="zh">用 48 種計算器的手寫病例測試</span></td><td><a href="#explore"><span class="en">Exploratory</span><span class="zh">探索性分析</span></a></td></tr>
+<tr><td><b>RQ2</b> <span class="en">Which step of the reasoning goes wrong?</span><span class="zh">錯在推理的哪一步？</span></td><td><span class="en">Physicians label the type of each error</span><span class="zh">醫師逐題標註錯誤類型</span></td><td><a href="#explore"><span class="en">Exploratory</span><span class="zh">探索性分析</span></a> · <a href="#errors"><span class="en">Error analysis</span><span class="zh">錯誤分析</span></a></td></tr>
+<tr><td><b>RQ3</b> <span class="en">Which tool helps most, and which errors remain?</span><span class="zh">哪種工具改善最多，還剩什麼錯？</span></td><td><span class="en">2 LLMs × 5 configurations, 10,000 trials</span><span class="zh">2 個 LLM × 5 種配置，共 10,000 次試驗</span></td><td><a href="#results"><span class="en">Result metrics</span><span class="zh">結果指標</span></a> · <a href="#stats"><span class="en">Statistics</span><span class="zh">統計</span></a> · <a href="#errors"><span class="en">Error analysis</span><span class="zh">錯誤分析</span></a></td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mute)"><span class="en">The three sub-questions are organised from the content of the paper; the paper does not list them itself.</span><span class="zh">三個子問題依論文內容整理，論文原文未逐條列出。</span></p>
+<h3>Two phases of the study<span class="hz">研究分成兩個階段</span></h3>
 <style>.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin:18px 0}.phase>div{border-radius:8px;padding:18px;background:var(--surface);border:1px solid var(--line)}.phase h3{margin:0 0 6px}.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14.5px;margin-top:10px}.pipe span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 9px}.pipe i{color:var(--mute);font-style:normal}</style>
 <div class="phase">
 <div><h3><span class="en">Part 1 · Exploratory analysis</span><span class="zh">第一部分 · 探索性分析</span></h3>
 <p class="en">Consumer ChatGPT (GPT-4, Nov 2023, with its built-in code interpreter and web search) was given hand-written vignettes for 48 popular MDCalc calculators. Physicians graded every answer and built an error taxonomy.</p>
 <p class="zh">以消費版 ChatGPT（GPT-4，2023 年 11 月，內建 code interpreter 與網路搜尋）回答 48 個熱門 MDCalc 計算器的手寫病例（vignette）。醫師批改每個答案，並建立錯誤分類架構。</p>
-<div class="pipe en"><span>50 MDCalc calculators</span><i>→</i><span>48 (2 obsolete)</span><i>→</i><span>5 vignettes each</span><i>→</i><span>212 scorable answers</span><i>→</i><span>66% correct</span></div>
-<div class="pipe zh"><span>50 個 MDCalc 計算器</span><i>→</i><span>48 個（2 個已過時）</span><i>→</i><span>每個 5 題病例</span><i>→</i><span>212 個可評分答案</span><i>→</i><span>66% 正確</span></div></div>
+<div class="pipe en"><span>50 MDCalc calculators</span><i>→</i><span>48 (2 obsolete)</span><i>→</i><span>5 vignettes each</span><i>→</i><span>212 scorable answers</span></div>
+<div class="pipe zh"><span>50 個 MDCalc 計算器</span><i>→</i><span>48 個（2 個已過時）</span><i>→</i><span>每個 5 題病例</span><i>→</i><span>212 個可評分答案</span></div></div>
 <div><h3><span class="en">Part 2 · Focused analysis</span><span class="zh">第二部分 · 聚焦分析</span></h3>
 <p class="en">Ten calculators were chosen from the lowest-scoring ones, with some attention to diversity, then turned into 1,000 templated vignettes and given to 10 agents: 2 LLMs (LLaMa-3.1-70B, GPT-4o) × 5 tool configurations.</p>
 <p class="zh">從得分最低的計算器中選出 10 個（兼顧多樣性），做成 1,000 題範本化病例，交給 10 個 agent：2 個 LLM（LLaMa-3.1-70B、GPT-4o）× 5 種工具配置。</p>
