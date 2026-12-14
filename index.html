@@ -172,7 +172,7 @@ $$P(x_1,\dots,x_T)=\prod_{t=1}^{T}P\!\left(x_t\mid x_{&lt;t}\right)$$
 <div class="eq" id="E2"><span class="tag">(E2)</span>
 $$\mathbf z_t=W\mathbf h_t+\mathbf b,\qquad P(x_t=i\mid x_{&lt;t})=\frac{e^{z_{t,i}}}{\sum_{j=1}^{|V|}e^{z_{t,j}}}$$
 <dl class="vars"><dt>\(W\in\mathbb R^{|V|\times d}\)</dt><dd><span class="en">output (unembedding) matrix; \(|V|\) is vocabulary size (about 128k for LLaMa-3)</span><span class="zh">輸出（unembedding）矩陣；\(|V|\) 是詞彙表大小（LLaMa-3 約 128k）</span></dd><dt>\(\mathbf z_t\)</dt><dd><span class="en">vector of logits, one real number per possible next token</span><span class="zh">logit 向量，每個可能的下一個 token 對應一個實數</span></dd><dt>\(e^{z}/\sum e^{z}\)</dt><dd><span class="en">the softmax function: positive and sums to 1</span><span class="zh">softmax 函數：輸出皆為正且總和為 1</span></dd></dl></div>
-<div class="box inf"><b class="h"><span class="en">Reasonable inference: why this hurts arithmetic</span><span class="zh">合理推論：為什麼這會傷害算術</span></b><span class="en">Nothing in (E1)–(E2) performs addition. The model writes "17" after "9 + 8 =" only because that continuation received the highest probability during training. For common sums that probability is sharp; for a 12-criterion score with unusual weights, it is not, which matches the paper's finding that errors concentrate in long, rarely seen calculators (KP 10).</span><span class="zh">(E1)–(E2) 裡沒有任何步驟在做加法。模型在「9 + 8 =」後面寫出「17」，只是因為訓練時這個接續的機率最高。常見的加法機率分佈很尖銳；但對一個有 12 項、權重不常見的分數，就不是如此。這和論文發現「錯誤集中在冗長、少見的計算器」一致（KP 10）。</span></div>
+<div class="box inf"><b class="h"><span class="en">Reasonable inference: why this hurts arithmetic</span><span class="zh">合理推論：為什麼這會傷害算術</span></b><span class="en">Nothing in (E1)–(E2) performs addition. The model writes "17" after "9 + 8 =" only because that continuation received the highest probability during training. For common sums that probability is sharp; for a 12-criterion score with unusual weights, it is not. KP 10 shows which calculators turned out to be hard.</span><span class="zh">(E1)–(E2) 裡沒有任何步驟在做加法。模型在「9 + 8 =」後面寫出「17」，只是因為訓練時這個接續的機率最高。常見的加法機率分佈很尖銳；但對一個有 12 項、權重不常見的分數，就不是如此。哪些計算器比較難，見 KP 10。</span></div>
 
 <h3 id="kp3">KP 3 · Three ways to augment: CoT, RAG and tools<span class="hz">三種增強方法：CoT、RAG、工具</span></h3>
 <span class="src p">Paper: Introduction</span><span class="src t">Wei et al. 2022 (CoT) · Lewis et al. 2020 (RAG) · Yao et al. 2023 (ReAct) · Schick et al. 2023 (Toolformer)</span>
@@ -203,7 +203,7 @@ $$a_k\sim\pi_\theta(\cdot\mid q,s_{k-1}),\qquad o_k=\text{Tool}(a_k),\qquad s_k=
 <div class="eq" id="E4"><span class="tag">(E4)</span>
 $$\text{Points-based: }\;S=\sum_{k=1}^{K}w_k\,\mathbb 1[c_k(\mathbf x)]\qquad\qquad \text{Formula-based: }\;y=f(\mathbf x)$$
 <dl class="vars"><dt>\(\mathbf x\)</dt><dd><span class="en">patient data extracted from the vignette (age, labs, history)</span><span class="zh">從病例擷取的病人資料（年齡、檢驗值、病史）</span></dd><dt>\(c_k(\mathbf x)\)</dt><dd><span class="en">criterion \(k\), a true/false test such as "age ≥ 75"</span><span class="zh">第 \(k\) 個評分條件，是真／假判斷，例如「年齡 ≥ 75」</span></dd><dt>\(\mathbb 1[\cdot]\)</dt><dd><span class="en">indicator: 1 if the criterion holds, 0 otherwise</span><span class="zh">指示函數：條件成立為 1，否則為 0</span></dd><dt>\(w_k\)</dt><dd><span class="en">points for criterion \(k\), originally rounded from a regression coefficient</span><span class="zh">條件 \(k\) 的配分，原本由迴歸係數四捨五入而來</span></dd><dt>\(f\)</dt><dd><span class="en">a closed-form expression, e.g. logarithms in MELD-Na or \(\text{QT}/\sqrt{\text{RR}}\) in Bazett's QTc</span><span class="zh">封閉形式的算式，例如 MELD-Na 中的對數，或 Bazett QTc 的 \(\text{QT}/\sqrt{\text{RR}}\)</span></dd></dl></div>
-<div class="box inf"><b class="h"><span class="en">Reasonable inference linking to Fig. 2b</span><span class="zh">合理推論：與 Fig. 2b 的關聯</span></b><span class="en">Points-based scores have many \((c_k,w_k)\) pairs to recall, so <i>incorrect criteria</i> and <i>assignment errors</i> dominate there. Formula-based descriptive calculators (CrCl, anion gap) have few inputs and well-known formulas, which is consistent with the paper's 89% accuracy for descriptive vs 39% for predictive tasks.</span><span class="zh">加權計分型要記住很多組 \((c_k,w_k)\)，所以 <i>incorrect criteria</i> 和 <i>assignment error</i> 是主要錯誤。公式型的 descriptive 計算器（CrCl、anion gap）輸入少、公式廣為人知，這與論文中 descriptive 任務 89%、predictive 任務 39% 的準確率一致。</span></div>
+<div class="box inf"><b class="h"><span class="en">Reasonable inference linking to Fig. 2b</span><span class="zh">合理推論：與 Fig. 2b 的關聯</span></b><span class="en">Points-based scores have many \((c_k,w_k)\) pairs to recall, so <i>incorrect criteria</i> and <i>assignment errors</i> dominate there. Formula-based descriptive calculators (CrCl, anion gap) have few inputs and well-known formulas, so they should be easier. KP 10 checks this against the results.</span><span class="zh">加權計分型要記住很多組 \((c_k,w_k)\)，所以 <i>incorrect criteria</i> 和 <i>assignment error</i> 是主要錯誤。公式型的 descriptive 計算器（CrCl、anion gap）輸入少、公式廣為人知，應該比較容易。KP 10 會用實際結果檢驗。</span></div>
 
 <h3 id="kp5">KP 5 · CHA₂DS₂-VASc, the paper's running example<span class="hz">CHA₂DS₂-VASc：論文的貫穿範例</span></h3>
 <span class="src p">Paper: Fig. 3</span><span class="src t">Lip et al. 2010, Chest</span>
@@ -273,8 +273,8 @@ $$\begin{gathered}\text{MELD-Na}=\begin{cases}\text{MELD}_{(i)}+1.32\,(137-\text
 <div class="eq" id="E9"><span class="tag">(E9)</span>
 $$\hat y=\underbrace{R}_{\text{report}}\circ\underbrace{C}_{\text{calculate}}\circ\underbrace{F}_{\text{formula}}\circ\underbrace{A}_{\text{assign}}\circ\underbrace{K}_{\text{criteria}}\circ\underbrace{I}_{\text{interpret}}\,(\text{vignette})$$
 <dl class="vars"><dt>\(I\)</dt><dd><span class="en">text → patient data \(\mathbf x\)</span><span class="zh">文字 → 病人資料 \(\mathbf x\)</span></dd><dt>\(K\)</dt><dd><span class="en">choose the criteria set \(\{c_k\}\)</span><span class="zh">選擇評分條件集合 \(\{c_k\}\)</span></dd><dt>\(A\)</dt><dd><span class="en">attach weights \(w_k\)</span><span class="zh">給每個條件配分 \(w_k\)</span></dd><dt>\(F\)</dt><dd><span class="en">choose the combining rule (sum, log-linear…)</span><span class="zh">選擇組合規則（加總、對數線性…）</span></dd><dt>\(C\)</dt><dd><span class="en">carry out the arithmetic</span><span class="zh">執行算術</span></dd><dt>\(R\)</dt><dd><span class="en">translate the number into a clinical statement</span><span class="zh">把數字轉成臨床解讀</span></dd></dl></div>
-<p class="en">With a task-specific tool, \(K,A,F,C\) are executed by deterministic code, so \(\hat y=R\circ\text{Tool}\circ I\). Only interpretation (and in principle reporting) can still go wrong; KP 20 shows that the authors found only interpretation errors in these arms.</p>
-<p class="zh">使用專用工具時，\(K,A,F,C\) 都由確定性的程式執行，所以 \(\hat y=R\circ\text{Tool}\circ I\)。只剩解讀（理論上還有回報）可能出錯；KP 20 會說明，作者在這些組別中只發現解讀錯誤。</p>
+<p class="en">With a task-specific tool, \(K,A,F,C\) are executed by deterministic code, so \(\hat y=R\circ\text{Tool}\circ I\). Only interpretation (and in principle reporting) can still go wrong; KP 20 checks this against the results.</p>
+<p class="zh">使用專用工具時，\(K,A,F,C\) 都由確定性的程式執行，所以 \(\hat y=R\circ\text{Tool}\circ I\)。只剩解讀（理論上還有回報）可能出錯；KP 20 會用實際結果檢驗。</p>
 <div class="lab"><h4><span class="en">Error-injection lab: break one link of Mr Jones's CHA₂DS₂-VASc</span><span class="zh">錯誤注入實驗：弄斷 Jones 先生 CHA₂DS₂-VASc 推理鏈的一環</span></h4><p class="hint"><span class="en">Each button reproduces the example error the paper gives for that class in Fig. 3.</span><span class="zh">每個按鈕重現論文 Fig. 3 中該錯誤類型的範例。</span></p>
 <div id="errBtns" style="display:flex;flex-wrap:wrap;gap:8px"></div>
 <style>.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:14px 0}.chain div{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14.5px}.chain div b{display:block;font-size:13px;color:var(--mute)}.chain div.bad{border-color:var(--red);background:var(--red-s)}</style>
@@ -365,7 +365,7 @@ $$\cos\theta=\frac{\mathbf q\cdot\mathbf d}{\lVert\mathbf q\rVert\,\lVert\mathbf
 <div class="lab"><h4><span class="en">Toy retrieval with 4-dimensional "embeddings"</span><span class="zh">用 4 維「嵌入」的玩具檢索</span></h4><p class="hint"><span class="en">Hand-made vectors with interpretable axes: [cardiac, liver, ICU/organ failure, bleeding]. Real embeddings are learned and not interpretable.</span><span class="zh">手工設定的向量，各軸有意義：[心臟、肝臟、ICU／器官衰竭、出血]。真實的嵌入是學出來的，無法這樣解讀。</span></p>
 <label for="ragQ"><span class="en">Prompt</span><span class="zh">提示</span></label><select id="ragQ"></select>
 <div id="ragOut" style="margin-top:12px"></div></div>
-<div class="box inf"><b class="h"><span class="en">Reasonable inference</span><span class="zh">合理推論</span></b><span class="en">Because the vignette names the calculator explicitly, retrieval was probably almost always correct; RAG's gains (+29 points LLaMa, +41 GPT) therefore measure the value of having the criteria and weights in context, not of finding them.</span><span class="zh">因為病例明確寫出計算器名稱，檢索大概幾乎都正確；所以 RAG 的提升（LLaMa +29 個百分點、GPT +41）衡量的是「把條件與配分放進上下文」的價值，而不是「找到它們」的價值。</span></div>
+<div class="box inf"><b class="h"><span class="en">Reasonable inference</span><span class="zh">合理推論</span></b><span class="en">Because the vignette names the calculator explicitly, retrieval was probably almost always correct; any gain from RAG would therefore measure the value of having the criteria and weights in context, not of finding them.</span><span class="zh">因為病例明確寫出計算器名稱，檢索大概幾乎都正確；所以 RAG 若有提升，衡量的是「把條件與配分放進上下文」的價值，而不是「找到它們」的價值。</span></div>
 
 <h3 id="kp14">KP 14 · OpenMedCalc: irreducible inputs<span class="hz">OpenMedCalc：不可再化約的輸入</span></h3>
 <span class="src p">Paper: Methods, "OpenMedCalc toolkit"</span><span class="src d">Derived: function decomposition</span>
@@ -377,8 +377,6 @@ $$\cos\theta=\frac{\mathbf q\cdot\mathbf d}{\lVert\mathbf q\rVert\,\lVert\mathbf
   "chf": false, "hypertension": true, "diabetes": false,
   "stroke_tia_te": false, "vascular_disease": false }
 → { "score": 2 }</code></pre>
-<p class="en">This also explains the NIHSS result: GPT with OpenMedCalc reached 94% vs 48% for the next-best GPT arm. Freed from recalling how each scored NIHSS entry is graded, the model can spend its effort on reading the neurological exam correctly.</p>
-<p class="zh">這也解釋了 NIHSS 的結果：GPT 搭配 OpenMedCalc 達 94%，次佳的 GPT 組只有 48%。不必記住 NIHSS 每個計分項目的評分方式後，模型可以把力氣放在正確解讀神經學檢查。</p>
 </div>
 </section>
 
@@ -414,6 +412,9 @@ $$\Delta_{\text{abs}}(a)=\hat p_a-\hat p_{\text{base}},\qquad \Delta_{\text{inc}
 <p class="en">Example, LLaMa OMC: \(\Delta_{\text{abs}}=84.0-11.4=72.6\approx73\); \(\Delta_{\text{inc}}=84.0-53.5=30.5\approx30\). Note the order is a convention: OMC is compared with RAG+CI although OMC arms did <i>not</i> include RAG or CI. So \(\Delta_{\text{inc}}\) for OMC means "better than the best generic setup", not "the effect of adding OMC on top of RAG+CI".</p>
 <p class="zh">例，LLaMa OMC：\(\Delta_{\text{abs}}=84.0-11.4=72.6\approx73\)；\(\Delta_{\text{inc}}=84.0-53.5=30.5\approx30\)。注意這個順序只是慣例：OMC 和 RAG+CI 比較，但 OMC 組<i>並沒有</i>包含 RAG 或 CI。所以 OMC 的 \(\Delta_{\text{inc}}\) 意思是「比最好的通用配置還好多少」，而不是「在 RAG+CI 之上再加 OMC 的效果」。</p>
 
+<p class="en"><b>RAG as an example:</b> compared with the base model, RAG alone adds 29 percentage points for LLaMa and 41 for GPT.</p>
+<p class="zh"><b>以 RAG 為例：</b>和 base 相比，單獨加入 RAG 使 LLaMa 提升 29 個百分點，GPT 提升 41 個百分點。</p>
+
 <h3 id="kp17">KP 17 · Odds and the odds ratio<span class="hz">勝算與勝算比</span></h3>
 <span class="src p">Paper: Table 3 "OR"</span><span class="src t">Agresti, Categorical Data Analysis (2×2 tables); Hosmer et al., Applied Logistic Regression</span>
 <p class="en">Odds turn a probability on [0, 1] into a ratio on [0, ∞):</p>
@@ -445,6 +446,8 @@ $$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OMC}}},\qquad 
 <li>GPT：\(0.639/0.048=13.3\) →「13 倍」；相對下降 \(92.5\%\)。</li>
 </ol>
 <div class="box warn"><b class="h"><span class="en">Wording check</span><span class="zh">用詞檢查</span></b><span class="en">The abstract writes "(88% vs 16%)" and "(64% vs 4.8%)". These are error rates. From Table 3 they are 88.6% vs 16.0% and 63.9% vs 4.8%, so the first should round to 89%; the printed 88% is a small slip in the paper. The fold values are unaffected: 88.6/16.0 = 5.5 and 63.9/4.8 = 13.3. A reader skimming could misread "88% vs 16%" as accuracies, so state "error rate" explicitly when presenting.</span><span class="zh">摘要寫「(88% vs 16%)」和「(64% vs 4.8%)」，這些是錯誤率。由 Table 3 計算，應為 88.6% 對 16.0%、63.9% 對 4.8%，所以前者四捨五入應是 89%；論文印成 88% 是個小瑕疵。倍數不受影響：88.6/16.0 = 5.5，63.9/4.8 = 13.3。快速閱讀時可能把「88% vs 16%」誤認為準確率，所以報告時要明確說是「錯誤率」。</span></div>
+<p class="en"><b>Where the tool helps most:</b> on the NIH stroke scale (NIHSS), GPT with OpenMedCalc reached 94%, against 48% for the next-best GPT arm. The paper suggests a possible reason: the tool lets the model focus on interpreting the patient description.</p>
+<p class="zh"><b>改善特別明顯的例子：</b>在 NIH 中風量表（NIHSS）上，GPT 搭配 OpenMedCalc 達 94%，次佳的 GPT 組只有 48%。論文認為可能的原因是：有了工具，模型就能專心解讀病人描述。</p>
 </div>
 </section>
 
