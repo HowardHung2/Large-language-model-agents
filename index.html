@@ -95,7 +95,8 @@ ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px
 .box{border-left:3px solid var(--line);padding:10px 16px;margin:16px 0;background:var(--surface);border-radius:0 6px 6px 0}
 .box.fact{border-color:var(--cyan);background:var(--cyan-s)}.box.inf{border-color:var(--gold);background:var(--gold-s)}.box.warn{border-color:var(--red);background:var(--red-s)}
 .box.ans{border-left-width:6px;margin-top:28px;font-size:18px}.box.ans b.h{font-size:16px}
-.story{margin:20px 0 8px;padding:14px 18px;border-left:4px solid var(--cyan);background:var(--cyan-s);border-radius:0 6px 6px 0;max-width:90ch}.story b{display:block;font-size:13px;margin-bottom:2px}.pf{margin:20px 0}.pf button{display:block;width:100%;padding:8px;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:zoom-in}.pf img{display:block;width:100%;height:auto}.ann{display:block;position:relative}.ann svg{position:absolute;inset:0;width:100%;height:100%}#zoom .ann{width:fit-content}.mk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:700;font-size:14px}.pf figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:90ch}
+.story{margin:20px 0 8px;padding:14px 18px;border-left:4px solid var(--cyan);background:var(--cyan-s);border-radius:0 6px 6px 0;max-width:90ch}.story b{display:block;font-size:13px;margin-bottom:2px}.sh{font-size:17px;margin:26px 0 6px}.demo{margin:14px 0;border:1px solid var(--cyan);border-radius:8px;background:var(--surface)}.demo summary{padding:12px 16px;font-weight:600;cursor:pointer;color:var(--cyan)}.demo[open] summary{border-bottom:1px solid var(--line)}.demo>div{padding:6px 18px 16px}.demo input[type=range]{accent-color:var(--cyan);min-width:110px;max-width:220px;vertical-align:middle}.demo .res{padding:12px 16px;background:var(--cyan-s);border-radius:8px;margin-top:12px}.demo .big{font-size:26px;font-weight:700}.demo .sl{display:inline-block;min-width:3.4em;font-weight:600;font-variant-numeric:tabular-nums}.pbar{display:inline-block;height:12px;background:var(--cyan);border-radius:3px;vertical-align:middle;margin-right:8px}
+.pf{margin:20px 0}.pf button{display:block;width:100%;padding:8px;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:zoom-in}.pf img{display:block;width:100%;height:auto}.ann{display:block;position:relative}.ann svg{position:absolute;inset:0;width:100%;height:100%}#zoom .ann{width:fit-content}.mk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:700;font-size:14px}.pf figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:90ch}
 #zoom{border:0;padding:12px;background:#fff;border-radius:8px;max-width:98vw;max-height:97vh;cursor:zoom-out}#zoom::backdrop{background:rgba(0,0,0,.75)}#zoom img{display:block;max-width:calc(98vw - 24px);max-height:calc(97vh - 24px);width:auto;height:auto}
 .box b.h{display:block;font-size:14px;margin-bottom:2px}
 .lab{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin:20px 0}
@@ -241,22 +242,110 @@ input[type=range]{width:100%;accent-color:var(--red)}
 
 <h3 id="kp2">KP 2 · An LLM only predicts the next token<span class="hz">LLM 只會預測下一個 token</span></h3>
 <span class="src t">Textbook: Jurafsky &amp; Martin, SLP3 (language models, Transformers)</span><span class="src t">Goodfellow et al., Deep Learning §6.2</span>
-<p class="en">A language model assigns a probability to a whole sequence of tokens \(x_1,\dots,x_T\). By the chain rule of probability, that joint probability factorises into one conditional per position:</p>
-<p class="zh">語言模型會給整串 token \(x_1,\dots,x_T\) 一個機率。根據機率的連鎖律（chain rule），這個聯合機率可以拆成每個位置一個條件機率的乘積：</p>
+<h4 class="sh"><span class="en">Start with your phone</span><span class="zh">先從手機選字想起</span></h4>
+<p class="en">When you type “The weather today is”, your phone suggests the next word. A language model does the same: it reads what came before, guesses the next piece of text (a <b>token</b>), then repeats.</p>
+<p class="zh">你打「今天天氣」，手機會建議下一個詞。語言模型做的是同一件事：看前面的內容，猜下一小段文字（稱為 <b>token</b>），猜完再猜下一個。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Next word</span><span class="zh">下一個詞</span></th><th><span class="en">Probability (made up)</span><span class="zh">可能性（假設）</span></th></tr></thead>
+<tbody>
+<tr><td><span class="en">nice</span><span class="zh">很好</span></td><td>60%</td></tr>
+<tr><td><span class="en">hot</span><span class="zh">很熱</span></td><td>30%</td></tr>
+<tr><td><span class="en">banana</span><span class="zh">香蕉</span></td><td>0.01%</td></tr>
+</tbody></table></div>
+<h4 class="sh"><span class="en">The probability of a whole sentence: multiply every step</span><span class="zh">整句話的機率：每一步乘起來</span></h4>
+<p class="en">Take a three-word sentence: “today / weather / nice”. “today” comes first with 10%; after it, “weather” with 50%; after both, “nice” with 60%. All three must happen, so multiply: 10% × 50% × 60% = <b>3%</b>. The formula says exactly this:</p>
+<p class="zh">假設一句話有三個詞：「今天／天氣／很好」。開頭是「今天」的機率 10%；接著「天氣」50%；再接「很好」60%。三步都要發生，所以相乘：10% × 50% × 60% = <b>3%</b>。公式說的就是這件事：</p>
 <div class="eq" id="E1"><span class="tag">(E1)</span>
-$$P(x_1,\dots,x_T)=\prod_{t=1}^{T}P\!\left(x_t\mid x_{&lt;t}\right)$$
-<dl class="vars"><dt>\(x_t\)</dt><dd><span class="en">the token at position \(t\) (a word piece, digit group or symbol)</span><span class="zh">位置 \(t\) 的 token（詞片段、數字組或符號）</span></dd><dt>\(x_{&lt;t}\)</dt><dd><span class="en">all tokens before position \(t\), i.e. the context</span><span class="zh">位置 \(t\) 之前的所有 token，也就是上下文</span></dd><dt>\(T\)</dt><dd><span class="en">sequence length</span><span class="zh">序列長度</span></dd></dl></div>
-<p class="en">A Transformer turns the context into a hidden vector \(\mathbf h_t\in\mathbb R^{d}\), multiplies it by an output matrix to get one score (logit) per vocabulary entry, and converts the scores into probabilities:</p>
-<p class="zh">Transformer 把上下文轉成隱藏向量 \(\mathbf h_t\in\mathbb R^{d}\)，乘上輸出矩陣得到詞彙表中每個 token 的分數（logit），再把分數轉成機率：</p>
+$$P(x_1,\dots,x_T)=\prod_{t=1}^{T}P\!\left(x_t\mid x_{&lt;t}\right)$$</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Symbol</span><span class="zh">符號</span></th><th><span class="en">How to read it</span><span class="zh">怎麼讀</span></th><th><span class="en">In the example</span><span class="zh">在例子中</span></th></tr></thead>
+<tbody>
+<tr><td>\(P(x_1,\dots,x_T)\)</td><td><span class="en">probability of the whole sentence</span><span class="zh">整句話的機率</span></td><td>3%</td></tr>
+<tr><td>\(\prod\)</td><td><span class="en">multiply everything together</span><span class="zh">全部乘起來</span></td><td>10% × 50% × 60%</td></tr>
+<tr><td>\(x_t\)</td><td><span class="en">the token being guessed at step \(t\)</span><span class="zh">第 \(t\) 步要猜的 token</span></td><td><span class="en">“nice”</span><span class="zh">「很好」</span></td></tr>
+<tr><td>\(x_{&lt;t}\)</td><td><span class="en">everything before it</span><span class="zh">它前面的所有內容</span></td><td><span class="en">“today weather”</span><span class="zh">「今天天氣」</span></td></tr>
+<tr><td>\(\mid\)</td><td><span class="en">“given that we already know…”</span><span class="zh">「在已知……的情況下」</span></td><td><span class="en">given “today weather”, “nice” is 60%</span><span class="zh">已知「今天天氣」，接「很好」是 60%</span></td></tr>
+<tr><td>\(T\)</td><td><span class="en">number of tokens</span><span class="zh">總共幾個 token</span></td><td>3</td></tr>
+</tbody></table></div>
+<h4 class="sh"><span class="en">Where does each probability come from?</span><span class="zh">每一步的機率從哪裡來？</span></h4>
+<p class="en">The model gives every possible next token a <b>score</b>, then turns the scores into probabilities that add up to 100%. That conversion is called <b>softmax</b>.</p>
+<p class="zh">模型替每個可能的下一個 token <b>打分數</b>，再把分數換成加起來剛好 100% 的機率。這個換算叫做 <b>softmax</b>。</p>
 <div class="eq" id="E2"><span class="tag">(E2)</span>
-$$\mathbf z_t=W\mathbf h_t+\mathbf b,\qquad P(x_t=i\mid x_{&lt;t})=\frac{e^{z_{t,i}}}{\sum_{j=1}^{|V|}e^{z_{t,j}}}$$
-<dl class="vars"><dt>\(W\in\mathbb R^{|V|\times d}\)</dt><dd><span class="en">output (unembedding) matrix; \(|V|\) is vocabulary size (about 128k for LLaMa-3)</span><span class="zh">輸出（unembedding）矩陣；\(|V|\) 是詞彙表大小（LLaMa-3 約 128k）</span></dd><dt>\(\mathbf z_t\)</dt><dd><span class="en">vector of logits, one real number per possible next token</span><span class="zh">logit 向量，每個可能的下一個 token 對應一個實數</span></dd><dt>\(e^{z}/\sum e^{z}\)</dt><dd><span class="en">the softmax function: positive and sums to 1</span><span class="zh">softmax 函數：輸出皆為正且總和為 1</span></dd></dl></div>
-<div class="box inf"><b class="h"><span class="en">Reasonable inference: why this hurts arithmetic</span><span class="zh">合理推論：為什麼這會傷害算術</span></b><span class="en">Nothing in (E1)–(E2) performs addition. The model writes "17" after "9 + 8 =" only because that continuation received the highest probability during training. For common sums that probability is sharp; for a 12-criterion score with unusual weights, it is not. KP 10 shows which calculators turned out to be hard.</span><span class="zh">(E1)–(E2) 裡沒有任何步驟在做加法。模型在「9 + 8 =」後面寫出「17」，只是因為訓練時這個接續的機率最高。常見的加法機率分佈很尖銳；但對一個有 12 項、權重不常見的分數，就不是如此。哪些計算器比較難，見 KP 10。</span></div>
+$$\mathbf z_t=W\mathbf h_t+\mathbf b,\qquad P(x_t=i\mid x_{&lt;t})=\frac{e^{z_{t,i}}}{\sum_{j=1}^{|V|}e^{z_{t,j}}}$$</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Symbol</span><span class="zh">符號</span></th><th><span class="en">In plain words</span><span class="zh">白話解釋</span></th><th><span class="en">For “9 + 8 =”</span><span class="zh">以「9 + 8 =」為例</span></th></tr></thead>
+<tbody>
+<tr><td>\(\mathbf h_t\)</td><td><span class="en">a list of numbers: the model's summary of the text so far</span><span class="zh">一串數字：模型讀完前文後的整理</span></td><td><span class="en">its summary of “9 + 8 =”</span><span class="zh">對「9 + 8 =」的理解</span></td></tr>
+<tr><td>\(W,\ \mathbf b\)</td><td><span class="en">numbers learned in training, used to give scores</span><span class="zh">訓練時學到的數字，用來打分數</span></td><td><span class="en">fixed after training</span><span class="zh">訓練完就固定</span></td></tr>
+<tr><td>\(\mathbf z_t\)</td><td><span class="en">the scores (logits)</span><span class="zh">分數（logit）</span></td><td>17 → 5, 16 → 2, 18 → 1</td></tr>
+<tr><td>\(e^{z}\)</td><td><span class="en">makes every score positive and widens the gaps</span><span class="zh">讓分數都變成正數，並拉開差距</span></td><td>148.4, 7.4, 2.7</td></tr>
+<tr><td>\(\sum\)</td><td><span class="en">add up all candidates</span><span class="zh">把所有候選加起來</span></td><td>158.5</td></tr>
+<tr><td>\(|V|\)</td><td><span class="en">number of possible tokens; about 128k for LLaMa-3</span><span class="zh">可選的 token 總數；LLaMa-3 約 12.8 萬個</span></td><td><span class="en">we pretend there are 3</span><span class="zh">示範時假設只有 3 個</span></td></tr>
+</tbody></table></div>
+<p class="en"><b>How the two formulas fit together:</b> E2 gives the probability of each step → E1 multiplies the steps.</p>
+<p class="zh"><b>兩個公式的關係：</b>E2 算出每一步的機率 → E1 把每一步乘起來。</p>
+<h4 class="sh"><span class="en">Try it with numbers</span><span class="zh">帶入數字試試看</span></h4>
+<p style="font-size:14px;color:var(--mute)"><span class="en">Open a demo and drag the sliders. All numbers are made up for teaching; they are not output from a real model.</span><span class="zh">點開示範，拖動滑桿。所有數字都是教學用的假設，不是真實模型的輸出。</span></p>
+<details class="demo"><summary><span class="en">Demo 1 · Turn scores into probabilities (E2)</span><span class="zh">示範 ① 把分數變成機率（E2）</span></summary><div>
+<p class="en">The model has read “9 + 8 =” and guesses the next token. Suppose there are only three candidates. Drag a slider to change its score.</p>
+<p class="zh">模型已經看到「9 + 8 =」，要猜下一個 token。假設只有三個候選，拖動滑桿可以改變分數。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Candidate</span><span class="zh">候選</span></th><th><span class="en">① Score z</span><span class="zh">① 打分數 z</span></th><th><span class="en">② Make it positive: e<sup>z</sup></span><span class="zh">② 變成正數：e<sup>z</sup></span></th><th><span class="en">④ Divide by the total = probability</span><span class="zh">④ 除以總和＝機率</span></th></tr></thead>
+<tbody>
+<tr><td><b>17</b></td><td><input type="range" id="za" min="-2" max="8" step="0.5" value="5" aria-label="Score of 17 / 17 的分數"> <span class="sl" id="zav"></span></td><td><span id="ea"></span></td><td><span id="qa"></span></td></tr>
+<tr><td><b>16</b></td><td><input type="range" id="zb" min="-2" max="8" step="0.5" value="2" aria-label="Score of 16 / 16 的分數"> <span class="sl" id="zbv"></span></td><td><span id="eb"></span></td><td><span id="qb"></span></td></tr>
+<tr><td><b>18</b></td><td><input type="range" id="zc" min="-2" max="8" step="0.5" value="1" aria-label="Score of 18 / 18 的分數"> <span class="sl" id="zcv"></span></td><td><span id="ec"></span></td><td><span id="qc"></span></td></tr>
+</tbody></table></div>
+<div class="res" id="smOut" aria-live="polite"></div>
+</div></details>
+<details class="demo"><summary><span class="en">Demo 2 · Multiply every step (E1)</span><span class="zh">示範 ② 把每一步乘起來（E1）</span></summary><div>
+<p class="en">The sentence “9 + 8 = 17” has five tokens, so there are five guesses. Step 5 uses the probability from Demo 1.</p>
+<p class="zh">「9 + 8 = 17」切成 5 個 token，所以要猜 5 次。第 5 步直接使用示範 ① 算出的機率。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Step t</span><span class="zh">第幾步 t</span></th><th><span class="en">Already seen</span><span class="zh">已經看到</span></th><th><span class="en">To guess</span><span class="zh">要猜</span></th><th><span class="en">Probability</span><span class="zh">這一步的機率</span></th><th><span class="en">Product so far</span><span class="zh">乘到目前為止</span></th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span class="en">(nothing)</span><span class="zh">（沒有）</span></td><td><b>9</b></td><td><input type="range" id="p1" min="1" max="99" step="1" value="10" aria-label="Probability of step 1 / 第 1 步的機率"> <span class="sl" id="p1v"></span></td><td><span id="m1"></span></td></tr>
+<tr><td>2</td><td>9</td><td><b>+</b></td><td><input type="range" id="p2" min="1" max="99" step="1" value="20" aria-label="Probability of step 2 / 第 2 步的機率"> <span class="sl" id="p2v"></span></td><td><span id="m2"></span></td></tr>
+<tr><td>3</td><td>9 +</td><td><b>8</b></td><td><input type="range" id="p3" min="1" max="99" step="1" value="10" aria-label="Probability of step 3 / 第 3 步的機率"> <span class="sl" id="p3v"></span></td><td><span id="m3"></span></td></tr>
+<tr><td>4</td><td>9 + 8</td><td><b>=</b></td><td><input type="range" id="p4" min="1" max="99" step="1" value="80" aria-label="Probability of step 4 / 第 4 步的機率"> <span class="sl" id="p4v"></span></td><td><span id="m4"></span></td></tr>
+<tr><td>5</td><td>9 + 8 =</td><td><b>17</b></td><td><span class="en"><span class="sl" id="p5v"></span> (from Demo 1)</span><span class="zh"><span class="sl" id="p5w"></span>（來自示範 ①）</span></td><td><span id="m5"></span></td></tr>
+</tbody></table></div>
+<div class="res" id="chOut" aria-live="polite"></div>
+</div></details>
+<details class="demo"><summary><span class="en">Demo 3 · Why long score sheets are harder</span><span class="zh">示範 ③ 為什麼項目多的計分表比較難</span></summary><div>
+<p class="en">Suppose every item is written correctly with the same probability, independently of the others. All items must be right.</p>
+<p class="zh">假設每一項寫對的機率都相同，而且互不影響。必須全部寫對，整題才算對。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Setting</span><span class="zh">設定</span></th><th><span class="en">Value</span><span class="zh">數值</span></th></tr></thead>
+<tbody>
+<tr><td><span class="en">Chance that one item is right</span><span class="zh">每一項寫對的機率</span></td><td><input type="range" id="pwP" min="80" max="100" step="1" value="95" aria-label="Chance per item / 每項寫對的機率"> <span class="sl" id="pwPv"></span></td></tr>
+<tr><td><span class="en">Number of items</span><span class="zh">項目數</span></td><td><input type="range" id="pwN" min="1" max="20" step="1" value="12" aria-label="Number of items / 項目數"> <span class="sl" id="pwNv"></span></td></tr>
+</tbody></table></div>
+<div class="res" id="pwOut" aria-live="polite"></div>
+<p style="font-size:14px;color:var(--mute)"><span class="en">An illustration with made-up numbers, not data from the paper.</span><span class="zh">這是用假設數字做的示範，不是論文的數據。</span></p>
+</div></details>
+<details class="demo"><summary><span class="en">Why does E1 multiply, and what is it for?</span><span class="zh">補充：E1 為什麼要相乘？用在哪裡？</span></summary><div>
+<p class="en"><b>Why multiply?</b> Every step must happen. Two coin tosses both landing heads is ½ × ½ = ¼; the same idea applies here.</p>
+<p class="zh"><b>為什麼相乘？</b>因為每一步都要發生。就像連續丟兩次硬幣都是正面，機率是 ½ × ½ = ¼。</p>
+<p class="en"><b>Use 1: training.</b> The model is shown many real sentences and adjusted so that their whole-sentence probability goes up. (In practice, logarithms turn the product into a sum.)</p>
+<p class="zh"><b>用途 1：訓練。</b>給模型看大量真實的句子，調整它，讓這些句子的整句機率變高。（實作上會取 log，把相乘變成相加。）</p>
+<p class="en"><b>Use 2: comparing whole answers.</b> A good start does not guarantee the best answer:</p>
+<p class="zh"><b>用途 2：比較整段答案。</b>開頭機率高，不代表整段最合理：</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Answer</span><span class="zh">答案</span></th><th><span class="en">Token 1</span><span class="zh">第 1 個 token</span></th><th><span class="en">Token 2</span><span class="zh">第 2 個 token</span></th><th><span class="en">Whole answer</span><span class="zh">整段機率</span></th></tr></thead>
+<tbody>
+<tr><td>A</td><td><b>0.6</b></td><td>0.3</td><td>0.6 × 0.3 = 0.18</td></tr>
+<tr><td>B</td><td>0.4</td><td><b>0.9</b></td><td>0.4 × 0.9 = <b>0.36</b></td></tr>
+</tbody></table></div>
+<p class="en">When answering “9 + 8 =”, the beginning is already given, so only the last step matters.</p>
+<p class="zh">回答「9 + 8 =」時，前面是你已經給的，所以只看最後一步的機率就好。</p>
+</div></details>
+<div class="box inf"><b class="h"><span class="en">Reasonable inference: why this hurts arithmetic</span><span class="zh">合理推論：為什麼這會傷害算術</span></b><span class="en">No step in (E1)–(E2) is dedicated to addition. The model writes “17” after “9 + 8 =” because it is the most probable continuation. A model may pick up patterns of calculation in training, but unlike a calculator it gives no guarantee. Common sums are easy; a score with 12 unusual weights is not. KP 10 shows which calculators turned out to be hard.</span><span class="zh">(E1)–(E2) 裡沒有任何步驟是專門做加法的。模型在「9 + 8 =」後面寫「17」，是因為它最可能出現。模型可能從訓練中學到一些計算規律，但不像計算機保證每次都對。常見的加法容易，有 12 項少見配分的分數就難多了。哪些計算器比較難，見 KP 10。</span></div>
 
 <h3 id="kp3">KP 3 · Three ways to augment: CoT, RAG and tools<span class="hz">三種增強方法：CoT、RAG、工具</span></h3>
 <span class="src p">Paper: Introduction</span><span class="src t">Wei et al. 2022 (CoT) · Lewis et al. 2020 (RAG) · Yao et al. 2023 (ReAct) · Schick et al. 2023 (Toolformer)</span>
 <div class="cols">
-<div class="box"><b class="h">Chain-of-thought (CoT)</b><span class="en">Ask for intermediate steps. Helps multi-step reasoning, but the paper cites a medical-calculation study (Patel et al. 2024) where CoT gave no gain: the arithmetic is still done by (E2).</span><span class="zh">要求模型寫出中間步驟。對多步推理有幫助，但論文引用的醫學計算研究（Patel et al. 2024）發現 CoT 沒有提升：算術仍然是由 (E2) 完成。</span></div>
+<div class="box"><b class="h">Chain-of-thought (CoT)</b><span class="en">Ask for intermediate steps. Helps multi-step reasoning, but the paper cites a medical-calculation study (Patel et al. 2024) where CoT gave no gain: the model still does the arithmetic itself.</span><span class="zh">要求模型寫出中間步驟。對多步推理有幫助，但論文引用的醫學計算研究（Patel et al. 2024）發現 CoT 沒有提升：算術仍然由模型自己完成。</span></div>
 <div class="box"><b class="h">Retrieval (RAG)</b><span class="en">Paste the most relevant document into the prompt. Fixes missing knowledge (criteria, point values) but the model still adds the points itself.</span><span class="zh">把最相關的文件貼進提示。可補足缺漏的知識（評分項目、配分），但加總仍由模型自己做。</span></div>
 <div class="box"><b class="h">Tools (agents)</b><span class="en">The model emits a structured call, an external program computes, the result returns as text. Arithmetic leaves the network entirely.</span><span class="zh">模型輸出結構化的呼叫，由外部程式計算，結果以文字傳回。算術完全離開神經網路。</span></div>
 </div>
@@ -723,6 +812,18 @@ $('mOut').innerHTML=`MELD-Na = ${m} <small>${bug&&dia?tt('with the Fig. 4 bug','
 $('mSteps').innerHTML=[`Cr′ = ${f2(crP)} ${dia?(bug?tt('(min(Cr,4): dialysis ignored)','（min(Cr,4)：洗腎規則被忽略）'):tt('(dialysis ⇒ 4.0)','（洗腎 ⇒ 4.0）')):''}`,`Bili′ = ${f2(bi)}, INR′ = ${f2(inr)}, Na′ = ${na}`,`MELD(i) = 10(0.957 ln ${f2(crP)} + 0.378 ln ${f2(bi)} + 1.120 ln ${f2(inr)} + 0.643) = ${f1(mi)}`,mi>11?`${f1(mi)} > 11 ⇒ ${f1(mi)} + 1.32(${137-na}) − 0.033(${f1(mi)})(${137-na}) = ${f2(mi+1.32*(137-na)-0.033*mi*(137-na))}`:`${f1(mi)} ≤ 11 ⇒ ${tt('no sodium term','不套用鈉修正項')}`].map(s=>`<div style="padding:4px 0;border-bottom:1px solid var(--line)">${esc(s)}</div>`).join('')};
 ['mCr','mBi','mInr','mNa','mDia','mBug'].forEach(id=>$(id).addEventListener('input',meld));
 
+/* KP 2 demos */
+const pc=x=>(x*100).toFixed(1)+'%',sg=x=>String(+x.toPrecision(2));
+const drawLM=()=>{const ids=['a','b','c'],nm=['17','16','18'],z=ids.map(i=>+$('z'+i).value),ex=z.map(Math.exp),sum=ex[0]+ex[1]+ex[2],q=ex.map(v=>v/sum),top=q.indexOf(Math.max(...q)),tie=q.filter(v=>v===q[top]).length>1;
+ids.forEach((i,n)=>{$('z'+i+'v').textContent=z[n];$('e'+i).textContent=f1(ex[n]);$('q'+i).innerHTML=`<span class="pbar" style="width:${q[n]*110}px"></span><b>${pc(q[n])}</b>`});
+$('smOut').innerHTML=`<b>③ ${tt('Total','總和')}</b>: ${ex.map(f1).join(' + ')} = ${f1(sum)}<br><b>④ 17</b>: ${f1(ex[0])} ÷ ${f1(sum)} = <b>${pc(q[0])}</b><br>${tie?tt('Two candidates tie, so the model could write either.','有候選的機率相同，模型可能寫出其中任何一個。'):`${tt('The most probable token is','機率最高的是')} <b>${nm[top]}</b>${top?`<b style="color:var(--red)"> ✗ ${tt('wrong answer, yet the model is not aware of it','答案錯了，但過程中沒有任何步驟會檢查')}</b>`:' ✓'}`}`;
+let m=1;for(let t=1;t<6;t++){const v=t<5?+$('p'+t).value/100:q[0];m*=v;if(t<5)$('p'+t+'v').textContent=Math.round(v*100)+'%';$('m'+t).textContent=t>1?`${sg(m/v)} × ${sg(v)} = ${sg(m)}`:sg(m)}
+$('p5v').textContent=$('p5w').textContent=pc(q[0]);
+$('chOut').innerHTML=`P(9 + 8 = 17) ≈ <span class="big">${sg(m*100)}%</span><br>${tt('Such a small number is normal: it is the chance of writing this exact sentence from nothing. Longer sentences give smaller numbers.','數字很小是正常的：這是從零開始、剛好寫出這整句的機率，句子越長就越小。')}`;
+const P=+$('pwP').value/100,n=+$('pwN').value;$('pwPv').textContent=Math.round(P*100)+'%';$('pwNv').textContent=n;
+$('pwOut').innerHTML=`${f2(P)}<sup>${n}</sup> = <span class="big">${pc(P**n)}</span> ${tt('chance that the whole score is right','的機會整題全對')}<br>${tt('With the same accuracy per item','同樣的單項正確率')}: ${[3,12,20].map(k=>`${k} ${tt('items','項')} → <b>${pc(P**k)}</b>`).join(' · ')}`};
+['za','zb','zc','p1','p2','p3','p4','pwP','pwN'].forEach(i=>$(i).addEventListener('input',drawLM));
+
 /* error lab: [step, what it does, correct version] */
 const stages=[[['Interpretation','解讀'],['Read the patient data','讀懂病人資料'],['67 years old, has hypertension','67 歲、有高血壓']],[['Criteria','條件'],['Decide what counts','決定哪些要計分'],['Hypertension; age 65–74','高血壓；年齡 65–74']],[['Assignment','配分'],['Give each item its points','每項給幾分'],['Hypertension +1, age +1','高血壓 +1、年齡 +1']],[['Formula','公式'],['Decide how to combine','決定怎麼合併'],['Add the points','分數相加']],[['Calculation','計算'],['Do the arithmetic','實際計算'],['1 + 1 = 2','1 + 1 = 2']],[['Reporting','回報'],['Explain the result','說明結果'],['2 points: moderate-to-high risk','2 分：中高風險']]];
 /* [error name, final score, {step: what happens}]; the first step listed is the one that breaks, later ones are knock-on effects */
@@ -781,7 +882,7 @@ const drawRd=()=>{let n=0,d=0;for(const g in RD){$(g).innerHTML=RD[g].map((r,i)=
 $('rdCount').innerHTML=`${n} <small>${tt(`sources: ${RD.rdT.length} textbooks, ${RD.rdP.length+RD.rdC.length} papers`,`筆資料：${RD.rdT.length} 本課本、${RD.rdP.length+RD.rdC.length} 篇論文`)}</small>`;$('rdDone').innerHTML=`${d} <small>${tt('ticked as read','已勾選為讀過')}</small>`};
 document.getElementById('reading').addEventListener('change',e=>{const id=e.target.dataset?.id;if(!id)return;read[id]=e.target.checked;try{localStorage.setItem('omc-read',JSON.stringify(read))}catch(x){}drawRd()});
 
-const redraw=()=>{meld();drawErr();drawExp();drawAg();drawRag();drawT3();drawCmp();drawFoc();drawRd()};
+const redraw=()=>{drawLM();meld();drawErr();drawExp();drawAg();drawRag();drawT3();drawCmp();drawFoc();drawRd()};
 redraw();
 
 /* enlarge paper figures: click to open, click or Esc to close */
