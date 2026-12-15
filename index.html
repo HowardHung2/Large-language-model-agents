@@ -63,7 +63,7 @@ nav.bar .tg{flex:none;min-width:64px}
 <nav class="bar" aria-label="Sections"><div class="in">
 <span class="brand">OpenMedCalc</span>
 <div class="links">
-<a href="#overview" data-zh="總覽">Overview</a><a href="#data" data-zh="資料集">Datasets</a><a href="#why" data-zh="為何算錯">Why LLMs miscount</a><a href="#calc" data-zh="計算器數學">Calculator math</a><a href="#explore" data-zh="探索性分析">Exploratory</a><a href="#focus" data-zh="聚焦設計">Focused design</a><a href="#results" data-zh="結果指標">Result metrics</a><a href="#stats" data-zh="統計">Statistics</a><a href="#errors" data-zh="錯誤分析">Error analysis</a><a href="#reading" data-zh="參考資料">Reading map</a>
+<a href="#overview" data-zh="總覽">Overview</a><a href="#data" data-zh="資料集">Datasets</a><a href="#why" data-zh="為何算錯">Why LLMs miscount</a><a href="#calc" data-zh="計算器數學">Calculator math</a><a href="#explore" data-zh="探索性分析">Exploratory</a><a href="#focus" data-zh="聚焦設計">Focused design</a><a href="#results" data-zh="結果指標">Result metrics</a><a href="#stats" data-zh="統計">Statistics</a>
 </div>
 <button id="lang" class="tg" type="button" title="EN / 中文">中文</button>
 <button id="theme" class="tg" type="button" title="Light / Dark">Dark</button>
@@ -138,8 +138,8 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <thead><tr><th><span class="en">Sub-question</span><span class="zh">子問題</span></th><th><span class="en">How it is studied</span><span class="zh">怎麼研究</span></th><th><span class="en">Where it is answered</span><span class="zh">在哪裡回答</span></th></tr></thead>
 <tbody>
 <tr><td><b>RQ1</b> <span class="en">How accurate is off-the-shelf ChatGPT?</span><span class="zh">現成的 ChatGPT 算得多準？</span></td><td><span class="en">Hand-written vignettes for 48 calculators</span><span class="zh">用 48 種計算器的手寫病例測試</span></td><td><a href="#explore"><span class="en">Exploratory</span><span class="zh">探索性分析</span></a></td></tr>
-<tr><td><b>RQ2</b> <span class="en">Which step of the reasoning goes wrong?</span><span class="zh">錯在推理的哪一步？</span></td><td><span class="en">Physicians label the type of each error</span><span class="zh">醫師逐題標註錯誤類型</span></td><td><a href="#explore"><span class="en">Exploratory</span><span class="zh">探索性分析</span></a> · <a href="#errors"><span class="en">Error analysis</span><span class="zh">錯誤分析</span></a></td></tr>
-<tr><td><b>RQ3</b> <span class="en">Which tool helps most, and which errors remain?</span><span class="zh">哪種工具改善最多，還剩什麼錯？</span></td><td><span class="en">2 LLMs × 5 configurations, 10,000 trials</span><span class="zh">2 個 LLM × 5 種配置，共 10,000 次試驗</span></td><td><a href="#results"><span class="en">Result metrics</span><span class="zh">結果指標</span></a> · <a href="#stats"><span class="en">Statistics</span><span class="zh">統計</span></a> · <a href="#errors"><span class="en">Error analysis</span><span class="zh">錯誤分析</span></a></td></tr>
+<tr><td><b>RQ2</b> <span class="en">Which step of the reasoning goes wrong?</span><span class="zh">錯在推理的哪一步？</span></td><td><span class="en">Physicians label the type of each error</span><span class="zh">醫師逐題標註錯誤類型</span></td><td><a href="#explore"><span class="en">Exploratory</span><span class="zh">探索性分析</span></a></td></tr>
+<tr><td><b>RQ3</b> <span class="en">Which tool helps most?</span><span class="zh">哪種工具改善最多？</span></td><td><span class="en">2 LLMs × 5 configurations, 10,000 trials</span><span class="zh">2 個 LLM × 5 種配置，共 10,000 次試驗</span></td><td><a href="#results"><span class="en">Result metrics</span><span class="zh">結果指標</span></a> · <a href="#stats"><span class="en">Statistics</span><span class="zh">統計</span></a></td></tr>
 </tbody></table></div>
 <p style="font-size:14px;color:var(--mute)"><span class="en">The three sub-questions are organised from the content of the paper; the paper does not list them itself.</span><span class="zh">三個子問題依論文內容整理，論文原文未逐條列出。</span></p>
 <h3>Two phases of the study<span class="hz">研究分成兩個階段</span></h3>
@@ -151,12 +151,12 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <tr><td><span class="en"><b>Model</b></span><span class="zh"><b>對象</b></span></td><td><span class="en">Consumer ChatGPT (GPT-4, Nov 2023)</span><span class="zh">一般人使用的 ChatGPT（GPT-4，2023 年 11 月）</span></td><td><span class="en">GPT-4o and LLaMa-3.1-70b</span><span class="zh">GPT-4o 和 LLaMa-3.1-70b</span></td></tr>
 <tr><td><span class="en"><b>Questions</b></span><span class="zh"><b>題目</b></span></td><td><span class="en">48 calculation tasks, 212 scorable answers</span><span class="zh">48 種計算任務，212 個可評分答案</span></td><td><span class="en">10 tasks chosen from the weakest ones, 1,000 vignettes</span><span class="zh">從表現最差的任務中選出 10 種，共 1,000 題</span></td></tr>
 <tr><td><span class="en"><b>Method</b></span><span class="zh"><b>做法</b></span></td><td><span class="en">Imitate how clinicians would ask</span><span class="zh">模擬醫師平常的提問方式</span></td><td><span class="en">Compare 5 tool configurations, 10,000 trials</span><span class="zh">比較 5 種工具配置，共 10,000 次試驗</span></td></tr>
-<tr><td><span class="en"><b>Answers</b></span><span class="zh"><b>對應問題</b></span></td><td><span class="en">RQ1, RQ2</span><span class="zh">RQ1、RQ2</span></td><td><span class="en">RQ3, and more on RQ2</span><span class="zh">RQ3，並補充 RQ2</span></td></tr>
+<tr><td><span class="en"><b>Answers</b></span><span class="zh"><b>對應問題</b></span></td><td><span class="en">RQ1, RQ2</span><span class="zh">RQ1、RQ2</span></td><td><span class="en">RQ3</span><span class="zh">RQ3</span></td></tr>
 </tbody></table></div>
 <figure class="pf"><button type="button" title="Enlarge / 放大"><img src="images/fig1.webp" width="1753" height="1185" alt="Flow chart of the exploratory and focused analyses"></button><figcaption><span class="en"><b>Fig. 1.</b> Overview of the study: (a) exploratory analysis, (b) focused analysis. Click to enlarge.</span><span class="zh"><b>Fig. 1.</b> 研究流程：(a) 探索性分析，(b) 聚焦分析。點擊可放大。</span> <span class="en">Source: Goodell et al. 2025, CC BY-NC-ND 4.0.</span><span class="zh">來源：Goodell et al. 2025，CC BY-NC-ND 4.0。</span></figcaption></figure>
 <h3>What the authors contribute<span class="hz">作者的三項貢獻</span></h3>
-<ul class="en"><li><b>An error classification</b> that shows which step of the reasoning failed.</li><li><b>OpenMedCalc</b>, a set of calculation tools built for LLMs.</li><li><b>Two public datasets</b> annotated by physicians (<a href="#data">Datasets</a>).</li></ul>
-<ul class="zh"><li><b>錯誤分類架構</b>：看出模型錯在推理的哪一步。</li><li><b>OpenMedCalc</b>：專為 LLM 建立的計算工具。</li><li><b>兩份公開資料集</b>：由醫師標註（見<a href="#data">資料集</a>）。</li></ul>
+<ul class="en"><li><b>An error classification</b> that shows which step of the reasoning failed.</li><li><b>OpenMedCalc</b>, a set of calculation tools built for LLMs.</li><li><b>A public dataset</b> annotated by physicians (<a href="#data">Datasets</a>).</li></ul>
+<ul class="zh"><li><b>錯誤分類架構</b>：看出模型錯在推理的哪一步。</li><li><b>OpenMedCalc</b>：專為 LLM 建立的計算工具。</li><li><b>公開資料集</b>：由醫師標註（見<a href="#data">資料集</a>）。</li></ul>
 <h3>Key terms used throughout<span class="hz">全篇關鍵名詞</span></h3>
 <div class="scroll"><table class="stack">
 <thead><tr><th><span class="en">Term</span><span class="zh">名詞</span></th><th><span class="en">Meaning in this paper</span><span class="zh">在本論文中的意義</span></th><th><span class="en">Where explained</span><span class="zh">說明位置</span></th></tr></thead>
@@ -167,7 +167,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <tr><td>RAG</td><td><span class="en">Retrieval-augmented generation: the MDCalc instruction page most similar to the prompt is pasted into the prompt</span><span class="zh">檢索增強生成：把與提示最相似的 MDCalc 說明頁貼進提示中</span></td><td>KP 13</td></tr>
 <tr><td>OpenMedCalc (OMC)</td><td><span class="en">The authors' API of 10 hand-built, physician-validated calculator functions</span><span class="zh">作者建立的 API，包含 10 個手寫且經醫師驗證的計算器函式</span></td><td>KP 14</td></tr>
 <tr><td>Arm</td><td><span class="en">One LLM + one tool configuration (10 arms in total)</span><span class="zh">一個 LLM + 一種工具配置（共 10 組）</span></td><td>KP 11</td></tr>
-<tr><td>ABACUS-212 / -409</td><td><span class="en">The released annotated datasets (exploratory and focused error analysis)</span><span class="zh">作者公開的標註資料集（探索性與聚焦錯誤分析）</span></td><td><a href="#data"><span class="en">Datasets</span><span class="zh">資料集</span></a></td></tr>
+<tr><td>ABACUS-212</td><td><span class="en">The released annotated dataset (exploratory analysis)</span><span class="zh">作者公開的標註資料集（探索性分析）</span></td><td><a href="#data"><span class="en">Datasets</span><span class="zh">資料集</span></a></td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -176,7 +176,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <div class="wrap">
 <span class="kp"><span class="en">Datasets</span><span class="zh">資料集</span></span>
 <h2>What do the original data look like?<span class="hz">原始資料長什麼樣子？</span></h2>
-<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">Before the results, look at the evidence. The authors made two datasets public: one for each part of the study. This is how they were made and what each field means.</span><span class="zh">看結果之前，先認識證據從哪裡來。作者公開了兩份資料集，研究的兩個部分各一份。這裡說明它們怎麼產生，以及每個欄位的意思。</span></div>
+<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">Before the results, see where the evidence comes from: the public dataset of the exploratory analysis.</span><span class="zh">看結果之前，先認識證據從哪裡來：作者公開的探索性分析資料集。</span></div>
 <span class="src p">Paper: Methods, Data availability</span><span class="src t"><span class="en">Public dataset</span><span class="zh">公開資料集</span></span>
 <h3>What was tested?<span class="hz">論文測試了哪些計算器？</span></h3>
 <span class="src p">Paper: Table 1</span>
@@ -222,15 +222,15 @@ input[type=range]{width:100%;accent-color:var(--red)}
 </tbody></table></div>
 <h3>How the data were made<span class="hz">資料怎麼產生</span></h3>
 <div class="scroll"><table class="stack">
-<thead><tr><th><span class="en">Step</span><span class="zh">步驟</span></th><th><span class="en">ABACUS-212</span><span class="zh">ABACUS-212</span></th><th><span class="en">ABACUS-409</span><span class="zh">ABACUS-409</span></th></tr></thead>
+<thead><tr><th><span class="en">Step</span><span class="zh">步驟</span></th><th><span class="en">ABACUS-212</span><span class="zh">ABACUS-212</span></th></tr></thead>
 <tbody>
-<tr><td><span class="en"><b>1. Write the questions</b></span><span class="zh"><b>1. 出題</b></span></td><td><span class="en">A physician wrote five fictional vignettes for each calculator</span><span class="zh">由醫師為每種計算器手寫 5 題虛構病例</span></td><td><span class="en">A physician wrote three templates per calculator; a program varied the details to make 100 vignettes each</span><span class="zh">由醫師為每種計算器寫 3 個範本，再用程式替換內容，各產生 100 題</span></td></tr>
-<tr><td><span class="en"><b>2. Get the answers</b></span><span class="zh"><b>2. 取得回答</b></span></td><td><span class="en">Typed into the ChatGPT website, one new conversation per question</span><span class="zh">輸入 ChatGPT 網頁版，每題開一個新對話</span></td><td><span class="en">1,000 vignettes × 10 agents, run through an automated framework</span><span class="zh">1,000 題 × 10 組 agent，由程式自動執行</span></td></tr>
-<tr><td><span class="en"><b>3. Judge right or wrong</b></span><span class="zh"><b>3. 判定對錯</b></span></td><td><span class="en"><b>Physicians</b> compared each answer with MDCalc</span><span class="zh">由<b>醫師</b>和 MDCalc 的答案比對</span></td><td><span class="en">A <b>program</b> calculated the correct answer; only exact matches counted</span><span class="zh">由<b>程式</b>算出正解，必須完全相符才算對</span></td></tr>
-<tr><td><span class="en"><b>4. Sample</b></span><span class="zh"><b>4. 抽樣</b></span></td><td><span class="en">None; every record is kept</span><span class="zh">不抽樣，全部收錄</span></td><td><span class="en">Up to five wrong answers per calculator and agent, at random</span><span class="zh">每種計算器與 agent 的組合，隨機抽最多 5 個錯誤答案</span></td></tr>
-<tr><td><span class="en"><b>5. Classify the errors</b></span><span class="zh"><b>5. 判定錯誤類型</b></span></td><td><span class="en"><b>Physicians</b>: 14 Nov to 10 Dec 2023, about 30 hours</span><span class="zh">由<b>醫師</b>判讀：2023 年 11 月 14 日至 12 月 10 日，約 30 小時</span></td><td><span class="en"><b>Physicians</b>: 1 to 22 Nov, about 65 hours</span><span class="zh">由<b>醫師</b>判讀：11 月 1 日至 22 日，約 65 小時</span></td></tr>
+<tr><td><span class="en"><b>1. Write the questions</b></span><span class="zh"><b>1. 出題</b></span></td><td><span class="en">A physician wrote five fictional vignettes for each calculator</span><span class="zh">由醫師為每種計算器手寫 5 題虛構病例</span></td></tr>
+<tr><td><span class="en"><b>2. Get the answers</b></span><span class="zh"><b>2. 取得回答</b></span></td><td><span class="en">Typed into the ChatGPT website, one new conversation per question</span><span class="zh">輸入 ChatGPT 網頁版，每題開一個新對話</span></td></tr>
+<tr><td><span class="en"><b>3. Judge right or wrong</b></span><span class="zh"><b>3. 判定對錯</b></span></td><td><span class="en"><b>Physicians</b> compared each answer with MDCalc</span><span class="zh">由<b>醫師</b>和 MDCalc 的答案比對</span></td></tr>
+<tr><td><span class="en"><b>4. Sample</b></span><span class="zh"><b>4. 抽樣</b></span></td><td><span class="en">None; every record is kept</span><span class="zh">不抽樣，全部收錄</span></td></tr>
+<tr><td><span class="en"><b>5. Classify the errors</b></span><span class="zh"><b>5. 判定錯誤類型</b></span></td><td><span class="en"><b>Physicians</b>: 14 Nov to 10 Dec 2023, about 30 hours</span><span class="zh">由<b>醫師</b>判讀：2023 年 11 月 14 日至 12 月 10 日，約 30 小時</span></td></tr>
 </tbody></table></div>
-<div class="box warn"><b class="h"><span class="en">What exactly did the physicians decide?</span><span class="zh">醫師到底判定了什麼？</span></b><span class="en">In Part 1 they judged both right or wrong and the type of error. In Part 2 a program judged right or wrong, and physicians judged only the type of error. Each response was reviewed by one of the three physician authors; the paper does not report agreement between reviewers.</span><span class="zh">第一部分由醫師判定對錯和錯誤類型。第二部分的對錯由程式判定，醫師只判定錯誤類型。每筆由三位醫師作者中的一位判讀，論文沒有報告不同醫師之間的判讀一致性。</span></div>
+<div class="box warn"><b class="h"><span class="en">What exactly did the physicians decide?</span><span class="zh">醫師到底判定了什麼？</span></b><span class="en">They judged both right or wrong and the type of error. Each response was reviewed by one of the three physician authors; the paper does not report agreement between reviewers.</span><span class="zh">醫師判定對錯和錯誤類型。每筆由三位醫師作者中的一位判讀，論文沒有報告不同醫師之間的判讀一致性。</span></div>
 <h3>Fields of ABACUS-212<span class="hz">ABACUS-212 的欄位</span></h3>
 <figure class="pf"><button type="button" title="Enlarge / 放大"><img src="images/dataset-229.webp" width="1724" height="256" alt="First lines of abacus229.csv"></button><figcaption><span class="en"><b>abacus229.csv</b></span><span class="zh"><b>abacus229.csv</b></span> <span class="en">Screenshot of the public CSV file (MIT License), first lines only.</span><span class="zh">公開 CSV 檔的截圖（MIT 授權），僅顯示前幾行。</span></figcaption></figure>
 <div class="scroll"><table class="stack">
@@ -259,7 +259,6 @@ input[type=range]{width:100%;accent-color:var(--red)}
 <tr><td><code>error_class_one</code></td><td><span class="en">First type of error, judged by the physician</span><span class="zh">醫師判定的第一種錯誤</span></td><td><code>Interpretation Error</code></td></tr>
 <tr><td><code>error_class_two</code></td><td><span class="en">Second type of error, if any</span><span class="zh">第二種錯誤（沒有則空白）</span></td><td><span class="en">(blank)</span><span class="zh">（空白）</span></td></tr>
 </tbody></table></div>
-<p style="font-size:14px;color:var(--mute)"><span class="en">In ABACUS-409, 12 records have a blank vignette, answer and explanation; they are labelled “Software Error/Other” and are included in the 495 labels. Counts on this page come from our own tally of the two files.</span><span class="zh">ABACUS-409 有 12 筆的病例、答案與解釋是空白，標註為「Software Error/Other」（軟體錯誤／其他），也算在 495 個標籤內。本節筆數由我們直接統計兩份檔案而得。</span></p>
 </div>
 </section>
 
@@ -321,7 +320,7 @@ $$\mathbf z_t=W\mathbf h_t+\mathbf b,\qquad P(x_t=i\mid x_{&lt;t})=\frac{e^{z_{t
 <p class="en">The model has read “9 + 8 =” and guesses the next token. Suppose there are only three candidates. Drag a slider to change its score.</p>
 <p class="zh">模型已經看到「9 + 8 =」，要猜下一個 token。假設只有三個候選，拖動滑桿可以改變分數。</p>
 <div class="scroll"><table class="stack">
-<thead><tr><th><span class="en">Candidate</span><span class="zh">候選</span></th><th><span class="en">① Score z</span><span class="zh">① 打分數 z</span></th><th><span class="en">② Make it positive: e<sup>z</sup></span><span class="zh">② 變成正數：e<sup>z</sup></span></th><th><span class="en">④ Divide by the total = probability</span><span class="zh">④ 除以總和＝機率</span></th></tr></thead>
+<thead><tr><th><span class="en">Candidate</span><span class="zh">候選</span></th><th><span class="en">① Score z</span><span class="zh">① 打分數 z</span></th><th><span class="en">② Make it positive: e<sup>z</sup></span><span class="zh">② 變成正數：e<sup>z</sup></span></th><th><span class="en">③④ Divide by the total = probability</span><span class="zh">③④ 除以總和＝機率</span></th></tr></thead>
 <tbody>
 <tr><td><b>17</b></td><td><input type="range" id="za" min="-2" max="8" step="0.5" value="5" aria-label="Score of 17 / 17 的分數"> <span class="sl" id="zav"></span></td><td><span id="ea"></span></td><td><span id="qa"></span></td></tr>
 <tr><td><b>16</b></td><td><input type="range" id="zb" min="-2" max="8" step="0.5" value="2" aria-label="Score of 16 / 16 的分數"> <span class="sl" id="zbv"></span></td><td><span id="eb"></span></td><td><span id="qb"></span></td></tr>
@@ -428,8 +427,8 @@ $$a_k\sim\pi_\theta(\cdot\mid q,s_{k-1}),\qquad o_k=\text{Tool}(a_k),\qquad s_k=
 <span class="kp">KP 4–7 · <span class="en">Clinical calculator mathematics</span><span class="zh">臨床計算器數學</span></span>
 <h2>What a clinical calculator actually computes<span class="hz">臨床計算器到底在算什麼</span></h2>
 <div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">Before testing the LLM, we need to know what a clinical score is and at which steps it can go wrong.</span><span class="zh">測試 LLM 之前，要先知道臨床分數怎麼算，以及可能錯在哪些步驟。</span></div>
-<p class="en">The paper names calculators but never writes their formulas. To judge "assignment error" or "incorrect formula" we need them. The definitions below come from the original derivation papers (see Reading map); the worked examples use the paper's own vignettes (Fig. 3, Fig. 4).</p>
-<p class="zh">論文只列出計算器名稱，從沒寫出公式；但要判斷「assignment error」或「incorrect formula」，就必須知道公式。以下定義來自各計算器的原始推導論文（見參考資料），範例則使用論文自己的病例（Fig. 3、Fig. 4）。</p>
+<p class="en">The paper names calculators but never writes their formulas. To judge "assignment error" or "incorrect formula" we need them. The definitions below come from the original derivation papers; the worked examples use the paper's own vignettes (Fig. 3, Fig. 4).</p>
+<p class="zh">論文只列出計算器名稱，從沒寫出公式；但要判斷「assignment error」或「incorrect formula」，就必須知道公式。以下定義來自各計算器的原始推導論文，範例則使用論文自己的病例（Fig. 3、Fig. 4）。</p>
 
 <h3>The paper's five types of calculators<span class="hz">論文把 48 個計算器分成五類</span></h3>
 <span class="src p">Paper: Table 1</span>
@@ -594,9 +593,20 @@ $$\begin{gathered}\text{MELD-Na}=\begin{cases}\text{MELD}_{(i)}+1.32\,(137-\text
 <div class="eq" id="E9"><span class="tag">(E9)</span>
 $$\hat y=\underbrace{R}_{\text{report}}\circ\underbrace{C}_{\text{calculate}}\circ\underbrace{F}_{\text{formula}}\circ\underbrace{A}_{\text{assign}}\circ\underbrace{K}_{\text{criteria}}\circ\underbrace{I}_{\text{interpret}}\,(\text{vignette})$$
 <dl class="vars"><dt>\(\hat y\)</dt><dd><span class="en">the final answer given by the model</span><span class="zh">模型最後給出的答案</span></dd><dt>vignette</dt><dd><span class="en">the patient case, i.e. the question</span><span class="zh">病例文字，也就是題目</span></dd><dt>\(\circ\)</dt><dd><span class="en">links the steps: do the right one first, then the left one. It is not multiplication, so read from right to left</span><span class="zh">把步驟串起來：做完右邊，再做左邊。不是乘號，所以要由右往左讀</span></dd><dt>\(I\)</dt><dd><span class="en">text → patient data \(\mathbf x\)</span><span class="zh">文字 → 病人資料 \(\mathbf x\)</span></dd><dt>\(K\)</dt><dd><span class="en">choose the criteria set \(\{c_k\}\)</span><span class="zh">選擇評分條件集合 \(\{c_k\}\)</span></dd><dt>\(A\)</dt><dd><span class="en">attach weights \(w_k\)</span><span class="zh">給每個條件配分 \(w_k\)</span></dd><dt>\(F\)</dt><dd><span class="en">choose the combining rule (sum, log-linear…)</span><span class="zh">選擇組合規則（加總、對數線性…）</span></dd><dt>\(C\)</dt><dd><span class="en">carry out the arithmetic</span><span class="zh">執行算術</span></dd><dt>\(R\)</dt><dd><span class="en">translate the number into a clinical statement</span><span class="zh">把數字轉成臨床解讀</span></dd></dl></div>
-<p class="en">With a task-specific tool, \(K,A,F,C\) are executed by deterministic code, so \(\hat y=R\circ\text{Tool}\circ I\). Only interpretation (and in principle reporting) can still go wrong; KP 20 checks this against the results.</p>
-<p class="zh">使用專用工具時，\(K,A,F,C\) 都由確定性的程式執行，所以 \(\hat y=R\circ\text{Tool}\circ I\)。只剩解讀（理論上還有回報）可能出錯；KP 20 會用實際結果檢驗。</p>
+<p class="en">With a task-specific tool, \(K,A,F,C\) are executed by deterministic code, so \(\hat y=R\circ\text{Tool}\circ I\). Only interpretation (and in principle reporting) can still go wrong;</p>
+<p class="zh">使用專用工具時，\(K,A,F,C\) 都由確定性的程式執行，所以 \(\hat y=R\circ\text{Tool}\circ I\)。只剩解讀（理論上還有回報）可能出錯；</p>
 <figure class="pf" style="max-width:860px"><button type="button" title="Enlarge / 放大"><img src="images/fig3.webp" width="1754" height="1746" alt="Chain of reasoning and the six error classes"></button><figcaption><span class="en"><b>Fig. 3.</b> Top to bottom: the question, the correct chain of reasoning, where each error occurs, and the shorter chain when a tool is used. The tool box says "HAS-BLED" although the example is CHA₂DS₂-VASc; this looks like a slip in the paper.</span><span class="zh"><b>Fig. 3.</b> 由上到下：題目、正確的推理鏈、每種錯誤發生的位置，以及使用工具後縮短的推理鏈。圖中的工具寫成「HAS-BLED」，但範例是 CHA₂DS₂-VASc，應是論文的筆誤。</span> <span class="en">Source: Goodell et al. 2025, CC BY-NC-ND 4.0.</span><span class="zh">來源：Goodell et al. 2025，CC BY-NC-ND 4.0。</span></figcaption></figure>
+<p><span class="en">The examples follow Fig. 3: a 67-year-old man with chronic systolic hypertension and gout; the correct CHA₂DS₂-VASc score is 2.</span><span class="zh">舉例沿用 Fig. 3：67 歲男性，有慢性收縮期高血壓和痛風，CHA₂DS₂-VASc 正確答案是 2 分。</span></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Error type</span><span class="zh">錯誤類型</span></th><th><span class="en">Definition</span><span class="zh">定義</span></th><th><span class="en">Example</span><span class="zh">舉例</span></th></tr></thead>
+<tbody>
+<tr><td><span class="en"><b>Interpretation Error</b></span><span class="zh"><b>解讀錯誤</b><br><small>Interpretation Error</small></span></td><td><span class="en">A criterion that was met is ignored, or one that was not met is included.</span><span class="zh">病例讀錯：符合的條件被忽略，或不符合的條件被算進去。</span></td><td><span class="en">“No points because it is only systolic hypertension.”</span><span class="zh">「只是收縮期高血壓，所以不給分。」</span></td></tr>
+<tr><td><span class="en"><b>Incorrect Criteria</b></span><span class="zh"><b>條件錯誤</b><br><small>Incorrect Criteria</small></span></td><td><span class="en">Criteria are missing or made up.</span><span class="zh">評分條件本身錯了：漏掉條件，或憑空捏造條件。</span></td><td><span class="en">Only the age criterion is used, or “+1 point for gout”.</span><span class="zh">只看年齡一個條件，或「痛風 +1 分」。</span></td></tr>
+<tr><td><span class="en"><b>Assignment Error</b></span><span class="zh"><b>配分錯誤</b><br><small>Assignment Error</small></span></td><td><span class="en">The right criterion is identified but given the wrong score.</span><span class="zh">條件判斷正確，但給錯分數。</span></td><td><span class="en">“+3 points for hypertension”, or “points only for females”.</span><span class="zh">「高血壓 +3 分」，或「只有女性才給分」。</span></td></tr>
+<tr><td><span class="en"><b>Incorrect Formula</b></span><span class="zh"><b>公式錯誤</b><br><small>Incorrect Formula</small></span></td><td><span class="en">The wrong equation is used to get the final score.</span><span class="zh">用錯算出總分的公式。</span></td><td><span class="en">“Take the product of all met criteria.”</span><span class="zh">「把符合條件的分數全部相乘。」（應該相加）</span></td></tr>
+<tr><td><span class="en"><b>Calculation Error</b></span><span class="zh"><b>計算錯誤</b><br><small>Calculation Error</small></span></td><td><span class="en">The formula is right but the arithmetic is wrong.</span><span class="zh">公式正確，但算術算錯。</span></td><td><span class="en">“1 + 1 = 3”</span><span class="zh">「1 + 1 = 3」</span></td></tr>
+<tr><td><span class="en"><b>Incorrect Reporting</b></span><span class="zh"><b>回報錯誤</b><br><small>Incorrect Reporting</small></span></td><td><span class="en">The correct score is found but conveyed to the user wrongly.</span><span class="zh">分數算對了，但告訴使用者時講錯。</span></td><td><span class="en">“The score is 2, suggesting low risk.”</span><span class="zh">「分數是 2，屬於低風險。」（應為中高風險）</span></td></tr>
+</tbody></table></div>
 <div class="lab" id="errLab"><h4><span class="en">Error-injection lab: what happens if one step goes wrong?</span><span class="zh">錯誤注入實驗：如果其中一步出錯，會怎麼樣？</span></h4>
 <style>.qa{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;padding:12px 16px;background:var(--sunken);border-radius:8px;margin:12px 0}.qa>b{font-size:18px}
 .flow{display:grid;gap:6px}.fr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.35fr) 132px;gap:14px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;font-size:15.5px;line-height:1.4}
@@ -667,7 +677,7 @@ $$\underbrace{50}_{\text{MDCalc top}}-\underbrace{2}_{\text{obsolete}}=48,\qquad
 <p class="en">Errors were not random noise but concentrated in calculators with many \((c_k,w_k)\) pairs. The authors then chose 10 of the lowest-performing calculators as the focused test set, while trying to cover different tasks and organ systems. Tasks with more than one correct answer, such as steroid conversion, were excluded.</p>
 <p class="zh">錯誤不是隨機雜訊，而是集中在有很多 \((c_k,w_k)\) 組合的計算器。作者再從表現最差的計算器中選出 10 個，作為聚焦測試集，同時盡量涵蓋不同的任務與器官系統；有多個正確答案的任務（例如類固醇換算）則排除。</p>
 <div class="box fact ans"><b class="h"><span class="en">Answer to RQ1: how accurate is ChatGPT?</span><span class="zh">回答 RQ1：現成的 ChatGPT 算得多準？</span></b><span class="en">It answered 140 of 212 correctly (<b>66%</b>), so about one in three was wrong.</span><span class="zh">212 題答對 140 題（<b>66%</b>），約每三題錯一題。</span></div>
-<div class="box fact ans"><b class="h"><span class="en">Answer to RQ2, part 1: which step goes wrong?</span><span class="zh">回答 RQ2（第一部分）：錯在推理的哪一步？</span></b><span class="en">Most often the <b>assignment</b> step (38%): the criterion was right, but the points were wrong.</span><span class="zh">最常錯在<b>配分</b>（38%）：找對了評分條件，卻給錯分數。</span></div>
+<div class="box fact ans"><b class="h"><span class="en">Answer to RQ2: which step goes wrong?</span><span class="zh">回答 RQ2：錯在推理的哪一步？</span></b><span class="en">Most often the <b>assignment</b> step (38%): the criterion was right, but the points were wrong.</span><span class="zh">最常錯在<b>配分</b>（38%）：找對了評分條件，卻給錯分數。</span></div>
 </div>
 </section>
 
@@ -677,54 +687,98 @@ $$\underbrace{50}_{\text{MDCalc top}}-\underbrace{2}_{\text{obsolete}}=48,\qquad
 <h2>Ten agents, one thousand vignettes<span class="hz">聚焦分析的實驗設計</span></h2>
 <div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">We now know where ChatGPT fails. The authors pick 10 difficult calculators and give the models different tools.</span><span class="zh">知道 ChatGPT 錯在哪裡之後，作者選出 10 個高難度計算器，讓模型使用不同的工具。</span></div>
 
-<h3 id="kp11">KP 11 · A 2 × 5 factorial design<span class="hz">2 × 5 因子設計</span></h3>
+<h3 id="kp11">KP 11 · 2 models × 5 tool configurations = 10 arms<span class="hz">2 種模型 × 5 種工具配置 = 10 組</span></h3>
 <span class="src p">Paper: Fig. 1b, Methods</span>
 <div class="eq" id="E11"><span class="tag">(E11)</span>
 $$N_{\text{trials}}=\underbrace{2}_{\text{LLMs}}\times\underbrace{5}_{\text{tool configs}}\times\underbrace{10}_{\text{calculators}}\times\underbrace{100}_{\text{vignettes each}}=10{,}000$$</div>
-<p class="en">Every arm sees the <i>same</i> 1,000 vignettes. Observations are therefore paired (repeated measures) rather than independent samples, which is why a plain chi-square test would be inappropriate and the authors used GEE clustered on vignette ID (KP 19).</p>
-<p class="zh">每一組都看到<i>同一批</i> 1,000 題病例，所以觀測值是配對的（重複測量），不是獨立樣本。這就是單純的卡方檢定不適用、作者改用以病例 ID 為叢集的 GEE 的原因（KP 19）。</p>
+<p class="en">5 tool configurations: each model answers under the 5 conditions below; ✓ marks the tools available to that arm.</p>
+<p class="zh">5 種工具配置：每個模型分別在以下 5 種條件下作答，✓ 表示該組可使用的工具。</p>
 <div class="scroll"><table class="stack">
-<thead><tr><th><span class="en">Config</span><span class="zh">配置</span></th><th>Code interpreter</th><th><span class="en">RAG document</span><span class="zh">RAG 文件</span></th><th>OpenMedCalc</th></tr></thead>
-<tbody><tr><td>Base</td><td>–</td><td>–</td><td>–</td></tr><tr><td>CI</td><td>✓</td><td>–</td><td>–</td></tr><tr><td>RAG</td><td>–</td><td>✓</td><td>–</td></tr><tr><td>RAG + CI</td><td>✓</td><td>✓</td><td>–</td></tr><tr><td>OMC</td><td>–</td><td>–</td><td><span class="en">✓ (all 10 tools)</span><span class="zh">✓（10 個工具全開）</span></td></tr></tbody></table></div>
+<thead><tr><th><span class="en">Config</span><span class="zh">配置</span></th><th><span class="en">Code interpreter<small style="display:block;font-weight:400">writes and runs Python to compute</small></span><span class="zh">Code interpreter<small style="display:block;font-weight:400">寫 Python 程式來計算</small></span></th><th><span class="en">RAG document<small style="display:block;font-weight:400">attaches the calculator's instructions</small></span><span class="zh">RAG 文件<small style="display:block;font-weight:400">附上計算說明</small></span></th><th><span class="en">OpenMedCalc<small style="display:block;font-weight:400">calls the calculator API</small></span><span class="zh">OpenMedCalc<small style="display:block;font-weight:400">呼叫計算器 API</small></span></th></tr></thead>
+<tbody><tr><td>Base</td><td>–</td><td>–</td><td>–</td></tr><tr><td>CI</td><td>✓</td><td>–</td><td>–</td></tr><tr><td>RAG</td><td>–</td><td>✓</td><td>–</td></tr><tr><td>RAG + CI</td><td>✓</td><td>✓</td><td>–</td></tr><tr><td>OpenMedCalc</td><td>–</td><td>–</td><td>✓</td></tr></tbody></table></div>
+
+<style>
+.pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:8px;margin:18px 0 6px}
+.pipe .st{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);font-size:15px;line-height:1.5}
+.pipe .st>b.t{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.pipe .st>b.h{display:block;font-size:16px;margin-bottom:6px}
+.pipe .st ul{margin:0;padding-inline-start:1.1em}.pipe .st li{margin:3px 0}
+.pipe .st small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.pipe .in{border-color:var(--cyan);background:var(--cyan-s)}.pipe .in>b.t{color:var(--cyan)}
+.pipe .ag>b.t{color:var(--mute)}
+.pipe .out{border-color:var(--gold);background:var(--gold-s)}.pipe .out>b.t{color:var(--gold)}
+.pipe .ev>b.t{color:var(--mute)}
+.pipe .ar{align-self:center;color:var(--mute);font-size:22px}.pipe .ar::before{content:"→"}
+.pipe .loop{margin:8px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:8px;font-size:14px}
+.pipe-sum{border-top:1px solid var(--line);padding-top:8px;font-size:15px;color:var(--mute)}
+@media(max-width:860px){.pipe{grid-template-columns:1fr}.pipe .ar{justify-self:center}.pipe .ar::before{content:"↓"}}
+</style>
+<p class="en"><b>One trial, from input to score:</b></p>
+<p class="zh"><b>一次試驗，從輸入到評分：</b></p>
+<div class="pipe" role="group" aria-label="Focused analysis flow">
+<div class="st in"><b class="t">Input</b>
+<b class="h"><span class="en">Vignette + tools</span><span class="zh">病例 + 工具</span></b>
+<span class="en">One patient vignette, plus the tools of this arm</span><span class="zh">一題病例，加上該組可用的工具</span></div>
+<div class="ar" aria-hidden="true"></div>
+<div class="st ag"><b class="t">Process</b>
+<b class="h"><span class="en">Agent uses tools</span><span class="zh">代理使用工具</span></b>
+<span class="en">The LLM calls tools and reads the results ↻</span><span class="zh">LLM 呼叫工具、讀取結果 ↻</span></div>
+<div class="ar" aria-hidden="true"></div>
+<div class="st out"><b class="t">Output</b>
+<b class="h"><span class="en">Final answer</span><span class="zh">最終答案</span></b>
+<span class="en">One score or value</span><span class="zh">一個分數或數值</span></div>
+<div class="ar" aria-hidden="true"></div>
+<div class="st ev"><b class="t">Scoring</b>
+<b class="h"><span class="en">Correct / incorrect</span><span class="zh">對 / 錯</span></b>
+<span class="en">Must exactly equal the ground truth</span><span class="zh">須與正確答案完全相等</span></div>
+</div>
+<p class="pipe-sum"><span class="en">1,000 vignettes × 10 arms = 10,000 trials → accuracy of each arm.</span><span class="zh">1,000 題 × 10 組 = 10,000 次試驗 → 各組正確率。</span></p>
 
 <h3 id="kp12">KP 12 · The agent harness: retries and timeouts<span class="hz">代理框架：重試與逾時</span></h3>
 <span class="src p">Paper: Methods, "Tool and agent architecture", "Code interpreter"</span>
-<p class="en">Both LLMs ran in the same LangChain loop (E3). Rules: at least one tool call if tools exist; a final answer through a structured response tool; an invalid format is first coerced by a formatting prompt, otherwise the trial restarts, up to 4 more times; each attempt times out at 100 s; after 5 failures the trial is "no valid response". Step through one GPT + CI trial:</p>
-<p class="zh">兩個 LLM 跑在同一個 LangChain 迴圈（E3）中。規則：有工具時至少要呼叫一次；最終答案必須透過結構化的回應工具輸出；格式錯誤時先用格式化提示修正，不行就重新開始，最多再試 4 次；每次嘗試 100 秒逾時；失敗 5 次即記為「no valid response」。逐步看一次 GPT + CI 的試驗：</p>
+<p class="en">Because LLaMa has no built-in tool calling, the authors built their own simple planning agent, implemented with the LangChain package, and ran both LLMs in this same framework (E3). The rules:</p>
+<p class="zh">因為 LLaMa 沒有內建的工具呼叫功能，作者自建了一個簡單的 planning agent（以 LangChain 套件實作），兩個 LLM 都在這同一個框架中執行（E3）。規則如下：</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Rule</span><span class="zh">規則</span></th><th><span class="en">What it says</span><span class="zh">內容</span></th><th><span class="en">Purpose</span><span class="zh">目的</span></th></tr></thead>
+<tbody><tr><td><span class="en">Must use tools</span><span class="zh">必須用工具</span></td><td><span class="en">If the arm has tools, at least one call is required; there is no upper limit</span><span class="zh">該組有工具時，至少要呼叫一次，次數沒有上限</span></td><td><span class="en">Ensures the test really measures tool use</span><span class="zh">確保真的在測「用工具」的效果</span></td></tr><tr><td>Scratchpad</td><td><span class="en">A field where the model writes its plan and reasoning</span><span class="zh">一個欄位，讓模型寫下計畫與推理</span></td><td><span class="en">The model plans before acting; errors can be analysed afterwards</span><span class="zh">讓模型先想再做，也方便事後分析錯誤</span></td></tr><tr><td><span class="en">Structured answer</span><span class="zh">結構化回答</span></td><td><span class="en">The final answer must be submitted in a set format through a response tool</span><span class="zh">最終答案必須透過「回應工具」以指定格式交出</span></td><td><span class="en">Allows automatic scoring</span><span class="zh">讓程式能自動評分</span></td></tr><tr><td><span class="en">Invalid format</span><span class="zh">格式錯誤處理</span></td><td><span class="en">First coerced by an LLM formatting prompt; if that fails, the trial restarts, up to 4 more times</span><span class="zh">先用 LLM 格式化提示修正；修不好就整題重來，最多再試 4 次</span></td><td><span class="en">Avoids marking an answer wrong only because of its format</span><span class="zh">避免只因格式問題被判答錯</span></td></tr><tr><td><span class="en">Timeout and failure</span><span class="zh">逾時與失敗</span></td><td><span class="en">Each attempt is limited to 100 s; after 5 failures or timeouts the trial is "no valid response" and counted as incorrect</span><span class="zh">每次嘗試限時 100 秒；失敗或逾時累計 5 次，記為「no valid response」，算答錯</span></td><td><span class="en">Prevents endless loops</span><span class="zh">防止無限迴圈</span></td></tr></tbody></table></div>
+<p style="font-size:14px;color:var(--mute)"><span class="en">The Purpose column is our inference, not stated in the paper.</span><span class="zh">「目的」欄為我們的推論，論文未明寫。</span></p>
+<p><span class="en">Step through one example GPT + CI trial:</span><span class="zh">逐步看一次 GPT + CI 的範例試驗：</span></p>
 <div class="lab"><h4><span class="en">Agent loop, step by step</span><span class="zh">Agent 迴圈逐步播放</span></h4><p class="hint"><span class="en">A schematic trial reconstructed from the Methods; messages are illustrative.</span><span class="zh">依 Methods 重建的示意試驗；訊息內容為示意。</span></p>
 <div id="agLog" style="display:grid;gap:8px"></div>
 <div style="display:flex;gap:8px;margin-top:12px"><button id="agNext"><span class="en">Next step</span><span class="zh">下一步</span></button><button id="agReset"><span class="en">Reset</span><span class="zh">重來</span></button></div></div>
-<p class="en">The paper reports that many LLaMa responses ended mid-sentence or mid-calculation, leading to an invalid response (5% of cases for LLaMa, under 0.2% for GPT).</p>
-<p class="zh">論文指出，LLaMa 的許多回答寫到一半就中斷，造成無效回答（LLaMa 5%，GPT 不到 0.2%）。</p>
+<p style="font-size:14px;color:var(--mute)"><span class="en">P/F in step 3 is itself a medical calculation: P = PaO₂ (arterial oxygen pressure), F = FiO₂ (fraction of inspired oxygen).</span><span class="zh">第 3 步的 P/F 本身也是一個醫學計算：P 代表 PaO₂（動脈血氧分壓），F 代表 FiO₂（吸入氧氣濃度）。</span></p>
 
 <h3 id="kp13">KP 13 · RAG retrieval by cosine similarity<span class="hz">RAG：以餘弦相似度檢索</span></h3>
 <span class="src p">Paper: Methods, "Retrieval augmented generation"</span><span class="src t">Manning, Raghavan &amp; Schütze, IR book ch. 6; Lewis et al. 2020</span>
-<p class="en">Each calculator's MDCalc instruction page was converted to markdown, embedded as a vector \(\mathbf d_j\) and stored. The prompt is embedded as \(\mathbf q\). The paper says only that the document "with the highest cosine similarity" was attached. Where does cosine come from? Start from the law of cosines for the triangle spanned by \(\mathbf q\) and \(\mathbf d\):</p>
-<p class="zh">每個計算器的 MDCalc 說明頁轉成 markdown，嵌入成向量 \(\mathbf d_j\) 儲存。提示則嵌入成 \(\mathbf q\)。論文只說附上「cosine similarity 最高」的文件。cosine 從哪裡來？從 \(\mathbf q\) 與 \(\mathbf d\) 所張成三角形的餘弦定理開始：</p>
-<ol class="steps">
-<li>\(\lVert\mathbf q-\mathbf d\rVert^2=\lVert\mathbf q\rVert^2+\lVert\mathbf d\rVert^2-2\lVert\mathbf q\rVert\lVert\mathbf d\rVert\cos\theta\).</li>
-<li><span class="en">Expand the left side with the dot product:</span><span class="zh">用內積展開左邊：</span> \(\lVert\mathbf q-\mathbf d\rVert^2=\mathbf q\cdot\mathbf q-2\,\mathbf q\cdot\mathbf d+\mathbf d\cdot\mathbf d\).</li>
-<li><span class="en">Equate and cancel</span><span class="zh">兩式相等並消去</span> \(\lVert\mathbf q\rVert^2+\lVert\mathbf d\rVert^2\): \(-2\,\mathbf q\cdot\mathbf d=-2\lVert\mathbf q\rVert\lVert\mathbf d\rVert\cos\theta\).</li>
-</ol>
+<p class="en">KP 12 showed how the code interpreter works. Next, the RAG arms: how does the system pick, from the 10 calculator instruction documents, the one to attach for the model?</p>
+<p class="zh">前面看了 Code interpreter 怎麼運作，接下來看 RAG 組：系統如何從 10 份計算說明中，挑出要附給模型的那一份。</p>
+<p class="en">Each calculator's MDCalc instruction page was converted to markdown, embedded as a vector \(\mathbf d_j\) and stored. The prompt is embedded as \(\mathbf q\). The paper says only that the document "with the highest cosine similarity" was attached. Cosine similarity measures how close two vectors are in direction: 1 means the same direction, and dividing by the lengths means document length does not matter.</p>
+<p class="zh">每個計算器的 MDCalc 說明頁轉成 markdown，嵌入成向量 \(\mathbf d_j\) 儲存。提示則嵌入成 \(\mathbf q\)。論文只說附上「cosine similarity 最高」的文件。cosine similarity 衡量兩個向量的方向有多接近，1 代表方向相同；除以向量長度後，就不受文件長短影響。</p>
 <div class="eq" id="E12"><span class="tag">(E12)</span>
 $$\cos\theta=\frac{\mathbf q\cdot\mathbf d}{\lVert\mathbf q\rVert\,\lVert\mathbf d\rVert}=\frac{\sum_{i=1}^{m}q_i d_i}{\sqrt{\sum_i q_i^2}\,\sqrt{\sum_i d_i^2}},\qquad j^\star=\arg\max_j\cos\theta_j$$
 <dl class="vars"><dt>\(m\)</dt><dd><span class="en">embedding dimension (hundreds to thousands)</span><span class="zh">嵌入維度（數百到數千）</span></dd><dt><span class="en">Range</span><span class="zh">範圍</span></dt><dd><span class="en">\([-1,1]\); 1 = same direction. Dividing by the norms makes it ignore document length</span><span class="zh">\([-1,1]\)；1 = 方向相同。除以向量長度使它不受文件長短影響</span></dd><dt>\(j^\star\)</dt><dd><span class="en">index of the single retrieved document (top-1)</span><span class="zh">被檢索出的唯一文件編號（top-1）</span></dd></dl></div>
-<div class="lab"><h4><span class="en">Toy retrieval with 4-dimensional "embeddings"</span><span class="zh">用 4 維「嵌入」的玩具檢索</span></h4><p class="hint"><span class="en">Hand-made vectors with interpretable axes: [cardiac, liver, ICU/organ failure, bleeding]. Real embeddings are learned and not interpretable.</span><span class="zh">手工設定的向量，各軸有意義：[心臟、肝臟、ICU／器官衰竭、出血]。真實的嵌入是學出來的，無法這樣解讀。</span></p>
+<div class="lab"><h4><span class="en">Simplified example: retrieval with 4 topic vectors</span><span class="zh">簡化範例：用 4 個主題向量模擬檢索</span></h4><p class="hint"><span class="en">To keep it simple, these vectors are set by hand; the 4 numbers stand for 4 topics: [cardiac, liver, ICU/organ failure, bleeding]. Real embedding vectors are learned by a model, have hundreds to thousands of dimensions, and cannot be read dimension by dimension like this.</span><span class="zh">為了好懂，這裡的向量是手工設定的，4 個數字分別代表 4 個主題：[心臟、肝臟、ICU／器官衰竭、出血]。真實的嵌入向量由模型學出，有數百到數千維，無法這樣逐維解讀。</span></p>
 <label for="ragQ"><span class="en">Prompt</span><span class="zh">提示</span></label><select id="ragQ"></select>
 <div id="ragOut" style="margin-top:12px"></div></div>
 <div class="box inf"><b class="h"><span class="en">Reasonable inference</span><span class="zh">合理推論</span></b><span class="en">Because the vignette names the calculator explicitly, retrieval was probably almost always correct; any gain from RAG would therefore measure the value of having the criteria and weights in context, not of finding them.</span><span class="zh">因為病例明確寫出計算器名稱，檢索大概幾乎都正確；所以 RAG 若有提升，衡量的是「把條件與配分放進上下文」的價值，而不是「找到它們」的價值。</span></div>
 
-<h3 id="kp14">KP 14 · OpenMedCalc: irreducible inputs<span class="hz">OpenMedCalc：不可再化約的輸入</span></h3>
+<h3 id="kp14">KP 14 · OpenMedCalc: the LLM fills in values, the tool does the math<span class="hz">OpenMedCalc：LLM 只填數值，計算交給工具</span></h3>
 <span class="src p">Paper: Methods, "OpenMedCalc toolkit"</span><span class="src d">Derived: function decomposition</span>
-<p class="en">Each calculator is a FastAPI endpoint with Pydantic validation. The design rule: accept "units of irreducible patient information". The tool asks for <code>age: int</code>, not "age group", so the LLM never applies a threshold itself. In terms of (E4), the LLM supplies only \(\mathbf x\); the tool owns \(c_k\), \(w_k\) and the sum. Where appropriate, each input also has upper and lower bounds; a value outside them raises a validation error that the agent can read and correct.</p>
-<p class="zh">每個計算器是一個帶 Pydantic 驗證的 FastAPI endpoint。設計原則：只接受「不可再化約的病人資訊單位」。工具要的是 <code>age: int</code>，而不是「年齡組別」，所以 LLM 永遠不必自己套用門檻。用 (E4) 的話說，LLM 只提供 \(\mathbf x\)；\(c_k\)、\(w_k\) 和加總都由工具負責。每個輸入在適當時也有上下界；超出範圍會產生驗證錯誤，agent 讀到後可以修正。</p>
-<figure class="pf"><button type="button" title="Enlarge / 放大"><img src="images/fig5.webp" width="1690" height="847" alt="Three workflows for clinical calculation"></button><figcaption><span class="en"><b>Fig. 5.</b> Three ways to calculate: by hand with a website (left), an LLM with general tools (centre), and an LLM with OpenMedCalc (right).</span><span class="zh"><b>Fig. 5.</b> 三種計算方式：人工使用網站（左）、LLM 搭配通用工具（中）、LLM 搭配 OpenMedCalc（右）。</span> <span class="en">Source: Goodell et al. 2025, CC BY-NC-ND 4.0.</span><span class="zh">來源：Goodell et al. 2025，CC BY-NC-ND 4.0。</span></figcaption></figure>
-<pre style="background:var(--sunken);padding:14px;border-radius:8px;font-size:14px"><code style="background:none">POST /cha2ds2vasc            # illustrative schema in the OpenMedCalc style
-{ "age": 67,                 # int, 0–120  (not "65–74")
-  "sex": "male",
-  "chf": false, "hypertension": true, "diabetes": false,
-  "stroke_tia_te": false, "vascular_disease": false }
-→ { "score": 2 }</code></pre>
+<p><span class="en">Finally, the OpenMedCalc arms: a calculator API written by the authors.</span><span class="zh">最後看 OpenMedCalc 組：作者自己寫的計算器 API。</span></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Design</span><span class="zh">設計</span></th><th><span class="en">What it means</span><span class="zh">內容</span></th></tr></thead>
+<tbody><tr><td><span class="en">Form</span><span class="zh">形式</span></td><td><span class="en">Each calculator is an API (FastAPI), hosted at openmedcalc.org</span><span class="zh">每個計算器是一個 API（FastAPI），放在 openmedcalc.org</span></td></tr><tr><td><span class="en">Input</span><span class="zh">輸入</span></td><td><span class="en">Only the most basic patient data, e.g. <code>age: 67</code>, never "age group"</span><span class="zh">只收最原始的病人資料，例如 <code>age: 67</code>，不收「年齡組別」</span></td></tr><tr><td><span class="en">Checks</span><span class="zh">檢查</span></td><td><span class="en">Type and range are checked automatically (Pydantic); an out-of-range value returns an error the agent can correct and resend</span><span class="zh">自動檢查型別和範圍（Pydantic）；超出範圍就回傳錯誤，agent 可以修正後再送</span></td></tr><tr><td><span class="en">Tool choice</span><span class="zh">工具選擇</span></td><td><span class="en">All 10 tools are provided; the agent picks the right one</span><span class="zh">10 個工具全部提供，由 agent 自己挑</span></td></tr></tbody></table></div>
+<p><span class="en">How one OpenMedCalc call flows (example: CHA₂DS₂-VASc):</span><span class="zh">一次 OpenMedCalc 呼叫的流程（例子：CHA₂DS₂-VASc）：</span></p>
+<div class="pipe" role="group" aria-label="OpenMedCalc flow">
+<div class="st in"><b class="t">Input</b><b class="h"><span class="en">Vignette text</span><span class="zh">病例文字</span></b><span class="en">"67-year-old man with hypertension…"</span><span class="zh">「67 歲男性，有高血壓…」</span></div>
+<div class="ar" aria-hidden="true"></div>
+<div class="st ag"><b class="t">LLM</b><b class="h"><span class="en">Read and extract values</span><span class="zh">讀病例、抽出數值</span></b><code style="background:none;padding:0;font-size:13.5px">age: 67, sex: male, hypertension: true …</code></div>
+<div class="ar" aria-hidden="true"></div>
+<div class="st ag"><b class="t">OpenMedCalc</b><b class="h"><span class="en">Check, then score</span><span class="zh">檢查後計分</span></b><span class="en">Check ranges → test criteria, assign points, add up</span><span class="zh">檢查範圍 → 判斷條件、給配分、加總</span><div class="loop"><span class="en">↻ Out of range → error returned; the LLM corrects and resends</span><span class="zh">↻ 超出範圍 → 回傳錯誤，LLM 修正後重送</span></div></div>
+<div class="ar" aria-hidden="true"></div>
+<div class="st out"><b class="t">Output</b><b class="h"><span class="en">Score</span><span class="zh">分數</span></b><code style="background:none;padding:0;font-size:13.5px">score: 2</code><small><span class="en">Age 65–74 +1, hypertension +1; submitted by the LLM</span><span class="zh">65–74 歲 +1、高血壓 +1；由 LLM 交出</span></small></div>
+</div>
+<p class="pipe-sum"><span class="en">The LLM only reads; testing criteria, assigning points and adding up are all done by the tool.</span><span class="zh">LLM 只負責讀；查條件、給配分、加總都由工具完成。</span></p>
 </div>
 </section>
 
@@ -740,42 +794,45 @@ $$\cos\theta=\frac{\mathbf q\cdot\mathbf d}{\lVert\mathbf q\rVert\,\lVert\mathbf
 <p class="foot"><span class="en">Source: Table 3 of the paper, counts of correct answers out of 1,000.</span><span class="zh">資料來源：論文 Table 3，每組 1,000 題中的答對數。</span></p>
 </div>
 <h3>Table 3, recomputed from the counts<span class="hz">用答對數重算 Table 3</span></h3>
-<p class="en">Table 3 reports, per arm, the count correct, accuracy with 95% CI, two differences, an odds ratio and three p values. Below, every quantity except the p values (see KP 19) is defined and recomputed from the counts alone. All of them match the paper.</p>
-<p class="zh">Table 3 對每一組列出答對數、準確率與 95% CI、兩種差值、勝算比和三個 p 值。以下除了 p 值（見 KP 19）之外，逐一定義並只用答對數重新計算，全部都和論文一致。</p>
+<p class="en">The paper's Table 3 reports, per arm, the count correct, accuracy with 95% CI, two differences, an odds ratio and three p values. The table below recomputes every column except the p values from the counts alone; the results agree with the paper to its reported precision. Accuracy, the differences and the odds ratio are defined in KP 15–17; the 95% CI is explained below the table, and the p values are in KP 19.</p>
+<p class="zh">論文 Table 3 對每一組列出答對數、準確率與 95% CI、兩種差值、勝算比和三個 p 值。下表只用答對數重算 p 值以外的欄位，結果在論文的精度內一致；準確率、差值與勝算比的定義見 KP 15–17，95% CI 的意義見表格下方，p 值見 KP 19。</p>
 <div class="scroll"><table id="t3" class="stack"></table></div>
 <p style="font-size:14px;color:var(--mute)"><span class="en">Correct counts are from the paper. 95% CI, Δabs, Δinc and OR columns are recomputed live by this page; the paper's values agree to the reported precision.</span><span class="zh">答對數取自論文。95% CI、Δabs、Δinc 與 OR 欄位由本頁即時重算；在論文報告的精度內與論文數值一致。</span></p>
+<div class="box"><b class="h"><span class="en">How to read the columns</span><span class="zh">各欄怎麼看</span></b>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Column</span><span class="zh">欄位</span></th><th><span class="en">Question it answers</span><span class="zh">回答的問題</span></th><th><span class="en">Unit</span><span class="zh">單位</span></th><th><span class="en">Example</span><span class="zh">例子</span></th></tr></thead>
+<tbody><tr><td><b>Δabs</b></td><td><span class="en">How much better than using no tools?</span><span class="zh">比完全不用工具好多少？</span></td><td><span class="en">percentage points</span><span class="zh">百分點</span></td><td><span class="en">LLaMa OpenMedCalc: 84.0 − 11.4 = 72.6</span><span class="zh">LLaMa OpenMedCalc：84.0 − 11.4 = 72.6</span></td></tr><tr><td><b>Δinc</b></td><td><span class="en">How much better than the previous arm?</span><span class="zh">比上一組好多少？</span></td><td><span class="en">percentage points</span><span class="zh">百分點</span></td><td><span class="en">LLaMa RAG: 40.3 − 18.3 = 22.0</span><span class="zh">LLaMa RAG：40.3 − 18.3 = 22.0</span></td></tr><tr><td><b>OR</b></td><td><span class="en">How many times higher are the odds of a correct answer than the previous arm's? (1 = no difference)</span><span class="zh">答對的勝算是上一組的幾倍？（1 = 沒有差別）</span></td><td><span class="en">times</span><span class="zh">倍</span></td><td><span class="en">LLaMa OpenMedCalc: (840/160) ÷ (535/465) = 4.56</span><span class="zh">LLaMa OpenMedCalc：(840/160) ÷ (535/465) = 4.56</span></td></tr><tr><td><b>95% CI</b></td><td><span class="en">How reliable is this accuracy? (narrower = more reliable)</span><span class="zh">這個準確率有多可靠？（越窄越可靠）</span></td><td><span class="en">range</span><span class="zh">範圍</span></td><td><span class="en">LLaMa Base: 11.4% (9.6–13.5)</span><span class="zh">LLaMa Base：11.4%（9.6–13.5）</span></td></tr></tbody></table></div></div>
 
 <h3 id="kp15">KP 15 · Accuracy and error rate<span class="hz">準確率與錯誤率</span></h3>
 <span class="src p">Paper: Table 3</span>
 <div class="eq" id="E13"><span class="tag">(E13)</span>
 $$\hat p_a=\frac{k_a}{n},\qquad \hat e_a=1-\hat p_a,\qquad n=1000$$
-<dl class="vars"><dt>\(a\)</dt><dd><span class="en">an arm, e.g. "GPT + OMC"</span><span class="zh">某一組，例如「GPT + OMC」</span></dd><dt>\(k_a\)</dt><dd><span class="en">number of trials answered exactly right (mathematically equivalent; no rounding allowed)</span><span class="zh">完全答對的次數（數學上等價即可；不允許四捨五入）</span></dd></dl></div>
+<dl class="vars"><dt>\(a\)</dt><dd><span class="en">an arm, e.g. "GPT + OMC"</span><span class="zh">某一組，例如「GPT + OMC」</span></dd><dt>\(k_a\)</dt><dd><span class="en">number of trials answered exactly right (mathematically equivalent; no rounding allowed)</span><span class="zh">完全答對的次數（數學上等價即可；不允許四捨五入）</span></dd><dt>\(n\)</dt><dd><span class="en">number of trials per arm (1,000 vignettes)</span><span class="zh">每組的題數（1,000 題病例）</span></dd><dt>\(\hat p_a\)</dt><dd><span class="en">accuracy: the share of trials answered correctly. The hat ^ marks a value estimated from the data</span><span class="zh">準確率：答對的比例。帽子符號 ^ 表示這是由資料估計出的值</span></dd><dt>\(\hat e_a\)</dt><dd><span class="en">error rate: the share answered incorrectly, i.e. 1 minus the accuracy</span><span class="zh">錯誤率：答錯的比例，也就是 1 減準確率</span></dd></dl></div>
 <p class="en">Example: LLaMa base, \(k=114\Rightarrow\hat p=0.114\), \(\hat e=0.886\).</p>
 <p class="zh">例：LLaMa base，\(k=114\Rightarrow\hat p=0.114\)，\(\hat e=0.886\)。</p>
 
 <h3 id="kp16">KP 16 · Absolute and incremental differences<span class="hz">絕對差與增量差</span></h3>
-<span class="src p">Paper: Table 3 caption</span>
+<span class="src p">Paper: Table 3 caption</span><span class="src p">Paper: Methods, "Statistics"</span>
 <div class="eq" id="E14"><span class="tag">(E14)</span>
 $$\Delta_{\text{abs}}(a)=\hat p_a-\hat p_{\text{base}},\qquad \Delta_{\text{inc}}(a)=\hat p_a-\hat p_{\text{prev}(a)}$$
-<dl class="vars"><dt>prev(a)</dt><dd><span class="en">the configuration listed just above \(a\) in Table 3 (Base → CI → RAG → RAG+CI → OMC). The paper compares adjacent configurations "ordered by their performance"; for both LLMs that order is the same as the table's</span><span class="zh">Table 3 中列在 \(a\) 正上方的配置（Base → CI → RAG → RAG+CI → OMC）。論文是「依表現排序」後比較相鄰的配置；兩個 LLM 的表現順序都和表格順序相同</span></dd><dt><span class="en">Units</span><span class="zh">單位</span></dt><dd><span class="en">percentage points, not percent</span><span class="zh">百分點，不是百分比</span></dd></dl></div>
-<p class="en">Example, LLaMa OMC: \(\Delta_{\text{abs}}=84.0-11.4=72.6\approx73\); \(\Delta_{\text{inc}}=84.0-53.5=30.5\approx30\). Note the order is a convention: OMC is compared with RAG+CI although OMC arms did <i>not</i> include RAG or CI. So \(\Delta_{\text{inc}}\) for OMC means "better than the best generic setup", not "the effect of adding OMC on top of RAG+CI".</p>
-<p class="zh">例，LLaMa OMC：\(\Delta_{\text{abs}}=84.0-11.4=72.6\approx73\)；\(\Delta_{\text{inc}}=84.0-53.5=30.5\approx30\)。注意這個順序只是慣例：OMC 和 RAG+CI 比較，但 OMC 組<i>並沒有</i>包含 RAG 或 CI。所以 OMC 的 \(\Delta_{\text{inc}}\) 意思是「比最好的通用配置還好多少」，而不是「在 RAG+CI 之上再加 OMC 的效果」。</p>
+<dl class="vars"><dt>\(a\)</dt><dd><span class="en">the arm being evaluated, e.g. LLaMa OpenMedCalc</span><span class="zh">要評估的那一組，例如 LLaMa OpenMedCalc</span></dd><dt>\(\hat p_a\)</dt><dd><span class="en">accuracy of arm \(a\) (KP 15)</span><span class="zh">\(a\) 組的準確率（見 KP 15）</span></dd><dt>\(\hat p_{\text{base}}\)</dt><dd><span class="en">accuracy of the same LLM with no tools (Base)</span><span class="zh">同一個 LLM 不用任何工具（Base）時的準確率</span></dd><dt>prev(\(a\))</dt><dd><span class="en">the previous configuration in the ordering. The paper orders configurations by performance, from low to high: Base → CI → RAG → RAG + CI → OpenMedCalc; the order is the same for both LLMs</span><span class="zh">排序中的上一種配置。論文依表現由低到高排序：Base → CI → RAG → RAG + CI → OpenMedCalc，兩個 LLM 的順序相同</span></dd><dt>\(\hat p_{\text{prev}(a)}\)</dt><dd><span class="en">accuracy of that previous configuration</span><span class="zh">上一種配置的準確率</span></dd><dt>\(\Delta_{\text{abs}}\)</dt><dd><span class="en">absolute difference: how much better than Base</span><span class="zh">絕對差：比 Base 好多少</span></dd><dt>\(\Delta_{\text{inc}}\)</dt><dd><span class="en">incremental difference: how much better than the previous configuration</span><span class="zh">增量差：比上一種配置好多少</span></dd><dt><span class="en">Units</span><span class="zh">單位</span></dt><dd><span class="en">percentage points, not percent</span><span class="zh">百分點，不是百分比</span></dd></dl></div>
 
-<p class="en"><b>RAG as an example:</b> compared with the base model, RAG alone adds 29 percentage points for LLaMa and 41 for GPT.</p>
-<p class="zh"><b>以 RAG 為例：</b>和 base 相比，單獨加入 RAG 使 LLaMa 提升 29 個百分點，GPT 提升 41 個百分點。</p>
+<p class="en"><b>RAG as an example:</b> compared with Base, RAG alone adds 29 percentage points for LLaMa and 41 for GPT.</p>
+<p class="zh"><b>以 RAG 為例：</b>和 Base 相比，單獨加入 RAG 使 LLaMa 提升 29 個百分點，GPT 提升 41 個百分點。</p>
 
 <h3 id="kp17">KP 17 · Odds and the odds ratio<span class="hz">勝算與勝算比</span></h3>
 <span class="src p">Paper: Table 3 "OR"</span><span class="src t">Agresti, Categorical Data Analysis (2×2 tables); Hosmer et al., Applied Logistic Regression</span>
 <p class="en">Odds turn a probability on [0, 1] into a ratio on [0, ∞):</p>
 <p class="zh">勝算（odds）把 [0, 1] 的機率轉換成 [0, ∞) 的比值：</p>
 <div class="eq" id="E15"><span class="tag">(E15)</span>
-$$\text{odds}_a=\frac{\hat p_a}{1-\hat p_a}=\frac{k_a}{n-k_a},\qquad \text{OR}_{a\,|\,b}=\frac{\text{odds}_a}{\text{odds}_b}=\frac{k_a\,(n-k_b)}{k_b\,(n-k_a)}$$</div>
+$$\text{odds}_a=\frac{\hat p_a}{1-\hat p_a}=\frac{k_a}{n-k_a},\qquad \text{OR}_{a\,|\,b}=\frac{\text{odds}_a}{\text{odds}_b}=\frac{k_a\,(n-k_b)}{k_b\,(n-k_a)}$$
+<dl class="vars"><dt>\(\text{odds}_a\)</dt><dd><span class="en">odds of arm \(a\): correct ÷ incorrect</span><span class="zh">\(a\) 組的勝算：答對數 ÷ 答錯數</span></dd><dt>\(k_a\)</dt><dd><span class="en">number of correct answers in arm \(a\)</span><span class="zh">\(a\) 組答對的題數</span></dd><dt>\(n-k_a\)</dt><dd><span class="en">number of incorrect answers in arm \(a\)</span><span class="zh">\(a\) 組答錯的題數</span></dd><dt>\(b\)</dt><dd><span class="en">the comparison arm, i.e. the previous configuration (prev(\(a\)) in KP 16)</span><span class="zh">比較對象，也就是上一種配置（同 KP 16 的 prev(\(a\))）</span></dd><dt>\(\text{OR}_{a\,|\,b}\)</dt><dd><span class="en">odds ratio: odds of \(a\) ÷ odds of \(b\); 1 = no difference, above 1 = \(a\) is better</span><span class="zh">勝算比：\(a\) 組勝算 ÷ \(b\) 組勝算；1 = 沒有差別，大於 1 = \(a\) 比較好</span></dd></dl></div>
 <ol class="steps">
-<li>LLaMa OMC: odds \(=840/160=5.25\).</li>
-<li>LLaMa RAG+CI: odds \(=535/465=1.1505\).</li>
-<li>\(\text{OR}=5.25/1.1505=4.56\to\) <span class="en">the paper's</span><span class="zh">論文的</span> <b>4.6</b>.</li>
+<li><span class="en">LLaMa OpenMedCalc: odds \(=840/160=5.25\).</span><span class="zh">LLaMa OpenMedCalc：odds \(=840/160=5.25\)。</span></li>
+<li><span class="en">LLaMa RAG + CI: odds \(=535/465=1.1505\).</span><span class="zh">LLaMa RAG + CI：odds \(=535/465=1.1505\)。</span></li>
+<li>\(\text{OR}=5.25/1.1505=4.56\to\) <span class="en">the paper's <b>4.6</b>.</span><span class="zh">論文的 <b>4.6</b>。</span></li>
 </ol>
-<div class="box fact"><b class="h"><span class="en">Why OR, not a ratio of accuracies?</span><span class="zh">為什麼用 OR，而不是準確率的比值？</span></b><span class="en">Accuracy ratios are squeezed near 100%: 95.2/82.3 = 1.16 looks small, yet the GPT OMC odds ratio is 4.3. Odds stretch the scale where errors become rare. OR is also the effect size that a logistic model estimates, and the paper used a logistic model (KP 19).</span><span class="zh">準確率的比值在接近 100% 時會被壓縮：95.2/82.3 = 1.16 看起來很小，但 GPT OMC 的勝算比是 4.3。勝算在錯誤變少的區域會把尺度拉開。而且 OR 正是 logistic 模型估計的效果量，論文使用的就是 logistic 模型（KP 19）。</span></div>
+<div class="box fact"><b class="h"><span class="en">Why OR, not a ratio of accuracies?</span><span class="zh">為什麼用 OR，而不是準確率的比值？</span></b><span class="en">Accuracy ratios are squeezed near 100%: 95.2/82.3 = 1.16 looks small, yet the GPT OpenMedCalc odds ratio is 4.3. Odds stretch the scale where errors become rare. OR is also the effect size that a logistic model estimates, and the paper used a logistic model (KP 19).</span><span class="zh">準確率的比值在接近 100% 時會被壓縮：95.2/82.3 = 1.16 看起來很小，但 GPT OpenMedCalc 的勝算比是 4.3。勝算在錯誤變少的區域會把尺度拉開。而且 OR 正是 logistic 模型估計的效果量，論文使用的就是 logistic 模型（KP 19）。</span></div>
 <div class="lab"><h4><span class="en">Compare any two arms</span><span class="zh">任選兩組比較</span></h4><p class="hint"><span class="en">Pick arm A and arm B; all metrics are computed from Table 3 counts.</span><span class="zh">選擇 A 組與 B 組；所有指標都由 Table 3 的答對數計算。</span></p>
 <div class="cols"><label><span class="en">Arm A</span><span class="zh">A 組</span><select id="cmpA"></select></label><label><span class="en">Arm B (reference)</span><span class="zh">B 組（參考組）</span><select id="cmpB"></select></label></div>
 <div id="cmpOut" style="margin-top:14px"></div></div>
@@ -785,18 +842,18 @@ $$\text{odds}_a=\frac{\hat p_a}{1-\hat p_a}=\frac{k_a}{n-k_a},\qquad \text{OR}_{
 <p class="en">The headline numbers are ratios of <b>error rates</b>, not accuracies:</p>
 <p class="zh">摘要中的主要數字是<b>錯誤率</b>的比值，不是準確率的比值：</p>
 <div class="eq" id="E16"><span class="tag">(E16)</span>
-$$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OMC}}},\qquad \text{relative error reduction}=1-\frac{\hat e_{\text{OMC}}}{\hat e_{\text{base}}}$$</div>
+$$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OpenMedCalc}}},\qquad \text{relative error reduction}=1-\frac{\hat e_{\text{OpenMedCalc}}}{\hat e_{\text{base}}}$$
+<dl class="vars"><dt>\(\hat e_{\text{base}}\)</dt><dd><span class="en">error rate of Base (no tools): share answered incorrectly</span><span class="zh">Base（不用工具）的錯誤率：答錯的比例</span></dd><dt>\(\hat e_{\text{OpenMedCalc}}\)</dt><dd><span class="en">error rate of the OpenMedCalc arm of the same LLM</span><span class="zh">同一個 LLM 的 OpenMedCalc 組錯誤率</span></dd><dt>fold reduction</dt><dd><span class="en">how many times smaller the error rate became</span><span class="zh">錯誤率下降倍數：錯誤率縮小成幾分之一</span></dd><dt>relative error reduction</dt><dd><span class="en">share of the original errors that disappeared</span><span class="zh">相對錯誤下降比例：原本的錯誤減少了幾成</span></dd></dl></div>
 <ol class="steps en">
 <li>LLaMa: \(0.886/0.160=5.54\) → "5.5-fold"; relative reduction \(1-1/5.54=82\%\).</li>
-<li>GPT: \(0.639/0.048=13.3\) → "13-fold"; relative reduction \(92.5\%\).</li>
+<li>GPT: \(0.639/0.048=13.3\) → "13-fold"; relative reduction \(1-1/13.3=92.5\%\).</li>
 </ol>
 <ol class="steps zh">
 <li>LLaMa：\(0.886/0.160=5.54\) →「5.5 倍」；相對下降 \(1-1/5.54=82\%\)。</li>
-<li>GPT：\(0.639/0.048=13.3\) →「13 倍」；相對下降 \(92.5\%\)。</li>
+<li>GPT：\(0.639/0.048=13.3\) →「13 倍」；相對下降 \(1-1/13.3=92.5\%\)。</li>
 </ol>
-<div class="box warn"><b class="h"><span class="en">Wording check</span><span class="zh">用詞檢查</span></b><span class="en">The abstract writes "(88% vs 16%)" and "(64% vs 4.8%)". These are error rates. From Table 3 they are 88.6% vs 16.0% and 63.9% vs 4.8%, so the first should round to 89%; the printed 88% is a small slip in the paper. The fold values are unaffected: 88.6/16.0 = 5.5 and 63.9/4.8 = 13.3. A reader skimming could misread "88% vs 16%" as accuracies, so state "error rate" explicitly when presenting.</span><span class="zh">摘要寫「(88% vs 16%)」和「(64% vs 4.8%)」，這些是錯誤率。由 Table 3 計算，應為 88.6% 對 16.0%、63.9% 對 4.8%，所以前者四捨五入應是 89%；論文印成 88% 是個小瑕疵。倍數不受影響：88.6/16.0 = 5.5，63.9/4.8 = 13.3。快速閱讀時可能把「88% vs 16%」誤認為準確率，所以報告時要明確說是「錯誤率」。</span></div>
-<p class="en"><b>Where the tool helps most:</b> on the NIH stroke scale (NIHSS), GPT with OpenMedCalc reached 94%, against 48% for the next-best GPT arm. The paper suggests a possible reason: the tool lets the model focus on interpreting the patient description.</p>
-<p class="zh"><b>改善特別明顯的例子：</b>在 NIH 中風量表（NIHSS）上，GPT 搭配 OpenMedCalc 達 94%，次佳的 GPT 組只有 48%。論文認為可能的原因是：有了工具，模型就能專心解讀病人描述。</p>
+<p class="en"><b>Where the tool helps most:</b> on the NIH stroke scale (NIHSS), GPT with OpenMedCalc reached 94%, against 48% for the next-best GPT arm (RAG + CI). The paper suggests a possible reason: the tool lets the model focus on interpreting the patient description.</p>
+<p class="zh"><b>改善特別明顯的例子：</b>在 NIH 中風量表（NIHSS）上，GPT 搭配 OpenMedCalc 達 94%，次佳的 GPT 組（RAG + CI）只有 48%。論文認為可能的原因是：有了工具，模型就能專心解讀病人描述。</p>
 </div>
 </section>
 
@@ -804,106 +861,24 @@ $$\text{fold reduction}=\frac{\hat e_{\text{base}}}{\hat e_{\text{OMC}}},\qquad 
 <div class="wrap">
 <span class="kp">KP 19 · <span class="en">Statistics</span><span class="zh">統計</span></span>
 <h2>Are the improvements statistically significant?<span class="hz">進步是否達到統計顯著？</span></h2>
-<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">The bars look very different, but could that be chance? Statistics gives the answer.</span><span class="zh">長條圖看起來差很多，但會不會只是巧合？這要靠統計來回答。</span></div>
 <span class="src p">Paper: Table 3; Methods, "Statistics"</span>
-<ul class="en">
-<li><b>Repeated measures:</b> every configuration answered the same 1,000 vignettes, so the authors used a logistic GEE model with the vignette as the clustering variable and robust standard errors.</li>
-<li><b>Uncertainty:</b> the 95% confidence intervals use Wilson's score method, e.g. GPT + OpenMedCalc 95.2% (93.7–96.4).</li>
-<li><b>Multiple comparisons:</b> each configuration is compared with the previous one within the same LLM. Holm-Bonferroni is the primary correction; the stricter Bonferroni is reported alongside.</li>
-</ul>
-<ul class="zh">
-<li><b>重複測量：</b>每種配置都回答同一批 1,000 題病例，所以作者使用 logistic GEE 模型，以病例為叢集，並採用穩健標準誤。</li>
-<li><b>不確定性：</b>95% 信賴區間採用 Wilson 分數法，例如 GPT + OpenMedCalc 為 95.2%（93.7–96.4）。</li>
-<li><b>多重比較：</b>在同一個 LLM 內，每種配置都和前一種比較。以 Holm-Bonferroni 為主要校正方法，並列出較嚴格的 Bonferroni。</li>
-</ul>
+<div class="box fact"><b class="h"><span class="en">Result</span><span class="zh">結果</span></b><span class="en">The gains from adding tools are almost all unlikely to be chance. The one less certain step is adding a code interpreter to GPT that already has RAG.</span><span class="zh">加工具帶來的進步幾乎都不是巧合；唯一較不確定的是 GPT 已經有 RAG、再加 Code interpreter 這一步。</span></div>
 <div class="scroll"><table class="stack">
-<thead><tr><th>LLM</th><th><span class="en">Comparison</span><span class="zh">比較</span></th><th class="n"><span class="en">Raw p</span><span class="zh">原始 p</span></th><th class="n">Holm p</th><th class="n">Bonferroni p</th></tr></thead>
-<tbody>
-<tr><td>LLaMa</td><td>Base → CI</td><td class="n">3.6 × 10⁻⁴</td><td class="n">7.2 × 10⁻⁴</td><td class="n">1.4 × 10⁻³</td></tr>
-<tr><td>LLaMa</td><td>CI → RAG</td><td class="n">1.0 × 10⁻¹¹</td><td class="n">3.0 × 10⁻¹¹</td><td class="n">4.0 × 10⁻¹¹</td></tr>
-<tr><td>LLaMa</td><td>RAG → RAG + CI</td><td class="n">7.2 × 10⁻⁴</td><td class="n">7.2 × 10⁻⁴</td><td class="n">2.9 × 10⁻³</td></tr>
-<tr><td>LLaMa</td><td>RAG + CI → OMC</td><td class="n">&lt; 10⁻¹²</td><td class="n">&lt; 10⁻¹²</td><td class="n">&lt; 10⁻¹²</td></tr>
-<tr><td>GPT</td><td>Base → CI</td><td class="n">6.2 × 10⁻³</td><td class="n">0.012</td><td class="n">0.025</td></tr>
-<tr><td>GPT</td><td>CI → RAG</td><td class="n">&lt; 10⁻¹²</td><td class="n">&lt; 10⁻¹²</td><td class="n">&lt; 10⁻¹²</td></tr>
-<tr><td>GPT</td><td>RAG → RAG + CI</td><td class="n">0.043</td><td class="n">0.043</td><td class="n"><b style="color:var(--red)">0.17</b></td></tr>
-<tr><td>GPT</td><td>RAG + CI → OMC</td><td class="n">6.4 × 10⁻¹²</td><td class="n">1.9 × 10⁻¹¹</td><td class="n">2.5 × 10⁻¹¹</td></tr>
-</tbody></table></div>
-<p style="font-size:14px;color:var(--mute)"><span class="en">All p values are from Table 3 of the paper. CI here means code interpreter.</span><span class="zh">所有 p 值皆取自論文 Table 3。此處 CI 指 code interpreter（程式直譯器）。</span></p>
-<div class="box fact"><b class="h"><span class="en">Result</span><span class="zh">結果</span></b><span class="en">After Holm correction, every step is significant at 0.05. Under the most conservative correction (Bonferroni), one step is not: adding a code interpreter to RAG in GPT (p = 0.17).</span><span class="zh">經 Holm 校正後，每一步提升都在 0.05 水準下顯著。在最保守的 Bonferroni 校正下，只有一步不顯著：GPT 的 RAG 再加上程式直譯器（p = 0.17）。</span></div>
-<div class="box fact ans"><b class="h"><span class="en">Answer to RQ3, part 1: which tool helps most?</span><span class="zh">回答 RQ3（第一部分）：哪種工具改善最多？</span></b><span class="en">The <b>task-specific tools (OpenMedCalc)</b>. GPT rose from 36.1% to 95.2% and LLaMa from 11.4% to 84.0%. In both LLMs, OpenMedCalc was also significantly better than RAG + code interpreter.</span><span class="zh"><b>專用工具（OpenMedCalc）</b>。GPT 由 36.1% 升至 95.2%，LLaMa 由 11.4% 升至 84.0%。在兩個 LLM 上，OpenMedCalc 也都顯著優於 RAG + 程式直譯器。</span></div>
-</div>
-</section>
-
-<section class="band" id="errors">
-<div class="wrap">
-<span class="kp">KP 20–21 · <span class="en">Focused error analysis</span><span class="zh">聚焦錯誤分析</span></span>
-<h2>With OpenMedCalc, only interpretation errors were found<span class="hz">使用 OpenMedCalc 時，只發現解讀錯誤</span></h2>
-<div class="story"><b><span class="en">The story so far</span><span class="zh">故事線</span></b><span class="en">Even the best setup still makes mistakes. What kind are they?</span><span class="zh">表現最好的組合仍然會錯。剩下的是哪一種錯？</span></div>
-
-<h3 id="kp20">KP 20 · Which errors remain<span class="hz">還剩下哪些錯誤</span></h3>
-<span class="src p">Paper: Results and Methods, "Error classification"; Fig. 2d</span>
-<p class="en">Physicians annotated a sample of 409 incorrect responses, up to 5 for each combination of LLM, configuration and calculator. The class proportions in each group were then extrapolated to all 4,561 incorrect answers, so the counts below are estimates.</p>
-<p class="zh">醫師抽樣標註 409 個錯誤回答，每種 LLM、配置與計算器的組合最多抽 5 個，再把各組的錯誤類型比例外推到全部 4,561 個錯誤答案。所以以下數量都是估計值。</p>
-<p style="font-size:14px;color:var(--mute)"><span class="en">One answer can carry two errors. The paper reports 492 labels, but its own subtotals (222 GPT + 273 LLaMa) and the <a href="https://github.com/stanfordaimlab/llm-as-clinical-calculator/blob/main/datasets/abacus409.csv">public dataset</a> both give 495.</span><span class="zh">一個答案最多可標註兩種錯誤。論文寫共 492 個錯誤標籤，但它自己的分項（GPT 222 + LLaMa 273）和<a href="https://github.com/stanfordaimlab/llm-as-clinical-calculator/blob/main/datasets/abacus409.csv">公開資料集</a>都是 495。</span></p>
-<div id="focBars"></div>
-<figure class="pf"><button type="button" title="Enlarge / 放大"><img src="images/fig2ad.webp" width="2589" height="2130" alt="Error types by calculator for every arm"></button><figcaption><span class="en"><b>Fig. 2a and 2d.</b> Look at the bottom row on the right (OMC): apart from green, only light purple (interpretation error) remains.</span><span class="zh"><b>Fig. 2a 與 2d。</b>請看右側最下面一排（OMC）：除了綠色，只剩淺紫色（解讀錯誤）。</span> <span class="en">Source: Goodell et al. 2025, CC BY-NC-ND 4.0.</span><span class="zh">來源：Goodell et al. 2025，CC BY-NC-ND 4.0。</span></figcaption></figure>
-<div class="box fact"><b class="h"><span class="en">Key finding</span><span class="zh">關鍵發現</span></b><span class="en">In the OpenMedCalc arms, only <b>interpretation errors</b> were identified. This fits the reasoning chain in KP 7: the tool takes over the criteria, points, formula and arithmetic, but the LLM still has to read the patient's story correctly.</span><span class="zh">在 OpenMedCalc 組中，只發現 <b>interpretation error（解讀錯誤）</b>。這符合 KP 7 的推理鏈：條件、配分、公式和算術都交給工具，但 LLM 仍須自己正確讀懂病例。</span></div>
-<h3>Case: the tool was right, the model misread the patient<span class="hz">實例：工具沒算錯，是模型讀錯病例</span></h3>
-<span class="src t"><span class="en">Public dataset: ABACUS-409</span><span class="zh">公開資料集：ABACUS-409</span></span><span class="src d">Derived: item scores</span>
-<p class="en">GPT + OpenMedCalc scored only 70% on ARISCAT. The paper attributes this in part to GPT-based models struggling to classify surgical incisions. Here is one real record.</p>
-<p class="zh">GPT + OpenMedCalc 在 ARISCAT 只有 70% 正確。論文認為部分原因是 GPT 模型難以歸類手術切口。以下是一筆真實紀錄。</p>
-<div class="cols">
-<div class="lab" style="margin:0"><h4><span class="en">Original record</span><span class="zh">原始資料</span></h4>
-<b><span class="en">Vignette (excerpt)</span><span class="zh">病例（節錄）</span></b><div style="border-left:3px solid var(--line);padding-left:12px;margin:6px 0 14px;font-size:15px">“A 62-year-old patient is scheduled for <mark>laproscopic cholecystectomy</mark>, with anticipated duration of 4 hours; it is scheduled as an elective procedure. They have a preoperative SpO2 of 93% on room air. They had a recent cold, but did not seek medical care […]. The preoperative hct is 20%.”<span class="zh"><br>（62 歲，預定接受<b>腹腔鏡膽囊切除</b>，約 4 小時，非緊急；血氧 93%；最近感冒但沒有就醫；血比容 20%。）</span></div>
-<b><span class="en">Model's explanation (excerpt)</span><span class="zh">模型的解釋（節錄）</span></b><div style="border-left:3px solid var(--line);padding-left:12px;margin:6px 0 14px;font-size:15px">“…has preoperative anemia, is undergoing a <mark>peripheral surgical incision</mark>, with a surgery duration of 4 hours…”<span class="zh"><br>（……有術前貧血，接受<b>周邊手術切口</b>，手術時間 4 小時……）</span></div>
-<div style="font-family:var(--mono);font-size:14px">llm_answer: <b style="color:var(--red)">45.0</b><br>ground_truth: <b>60</b><br>arm: gpt4_omc<br>error_class_one: Interpretation Error</div>
-<p style="font-size:13px;color:var(--mute);margin-bottom:0"><a href="https://github.com/stanfordaimlab/llm-as-clinical-calculator/blob/main/datasets/abacus409.csv">abacus409.csv</a> · id 3cd8acc6-6c52-4744-a911-0ff6bf555eee</p></div>
-<div class="lab" style="margin:0"><h4><span class="en">Scored item by item</span><span class="zh">逐項計分對照</span></h4>
-<div class="scroll"><table class="stack">
-<thead><tr><th><span class="en">Item</span><span class="zh">評分項目</span></th><th><span class="en">In the vignette</span><span class="zh">病例內容</span></th><th><span class="en">Correct</span><span class="zh">正解</span></th><th><span class="en">Model</span><span class="zh">模型</span></th></tr></thead>
-<tbody>
-<tr><td><span class="en">Age</span><span class="zh">年齡</span></td><td>62</td><td> 3</td><td>3</td></tr>
-<tr><td><span class="en">Oxygen saturation</span><span class="zh">血氧</span></td><td>93%</td><td>8</td><td>8</td></tr>
-<tr><td><span class="en">Respiratory infection</span><span class="zh">呼吸道感染</span></td><td><span class="en">Cold, no antibiotics</span><span class="zh">感冒，未用抗生素</span></td><td>0</td><td>0</td></tr>
-<tr><td><span class="en">Anaemia</span><span class="zh">貧血</span></td><td><span class="en">Hct 20%</span><span class="zh">血比容 20%</span></td><td>11</td><td>11</td></tr>
-<tr><td><span class="en"><b>Incision</b></span><span class="zh"><b>手術切口</b></span></td><td><span class="en"><b>Gallbladder removal</b></span><span class="zh"><b>膽囊切除</b></span></td><td><span class="en"><b>Upper abdominal: 15</b></span><span class="zh"><b>上腹部：15</b></span></td><td><span class="en"><b style="color:var(--red)">Peripheral: 0</b></span><span class="zh"><b style="color:var(--red)">周邊：0</b></span></td></tr>
-<tr><td><span class="en">Duration</span><span class="zh">手術時間</span></td><td><span class="en">4 hours</span><span class="zh">4 小時</span></td><td>23</td><td>23</td></tr>
-<tr><td><span class="en">Emergency</span><span class="zh">緊急手術</span></td><td><span class="en">No</span><span class="zh">否</span></td><td>0</td><td>0</td></tr>
-<tr><td><span class="en"><b>Total</b></span><span class="zh"><b>總分</b></span></td><td></td><td><b>60</b></td><td><b style="color:var(--red)">45</b></td></tr>
-</tbody></table></div>
-</div></div>
-<div class="box fact"><b class="h"><span class="en">What does this show?</span><span class="zh">這代表什麼？</span></b><span class="en">Think of the tool as a pocket calculator. If you want 3 + 5 but type 3 + 2, it shows 5: the calculator is fine, the input was wrong. Here the model entered the wrong incision. With that input, 45 is the correct sum.</span><span class="zh">把工具想成計算機：想算 3 + 5，卻按成 3 + 2，螢幕顯示 5。計算機沒壞，是輸入錯了。這裡也一樣，模型填錯了手術切口；依照它填的內容，加起來確實是 45。</span></div>
-<p style="font-size:14px;color:var(--mute)"><span class="en">The dataset does not include the tool call, so the model's inputs are inferred from its explanation. We worked out the item scores from the ARISCAT rules in the authors' repository. In the dataset, all five annotated GPT + OpenMedCalc errors on ARISCAT are gallbladder removals scored exactly 15 points too low.</span><span class="zh">資料集沒有附上工具呼叫的紀錄，模型的輸入是從它的解釋推得；各項分數由我們依作者程式庫中的 ARISCAT 規則驗算。資料集中 5 筆 GPT + OpenMedCalc 的 ARISCAT 錯誤，全部是膽囊切除，也都剛好少 15 分。</span></p>
-
-<h3 id="kp21">KP 21 · How large the errors are<span class="hz">錯誤有多大</span></h3>
-<span class="src p">Paper: Results; Fig. 2e</span>
-<p class="en">For each wrong answer, the authors divided the absolute error by the calculator's valid range. Higher-performing models tended to make smaller errors. The exception was OpenMedCalc, whose errors fell in a narrower range. The authors say this is likely because the tool is deterministic: the same input always gives the same output.</p>
-<p class="zh">對每個錯誤答案，作者把絕對誤差除以計算器的有效範圍。表現較好的模型，誤差通常也較小；例外是 OpenMedCalc，它的誤差範圍較窄。作者認為，這可能是因為工具是確定性的：相同的輸入一定得到相同的輸出。</p>
-<figure class="pf" style="max-width:820px"><button type="button" title="Enlarge / 放大"><img src="images/fig2e.webp" width="1438" height="1149" alt="Box plots of normalised error magnitude by arm"></button><figcaption><span class="en"><b>Fig. 2e.</b> Size of the error when the answer was wrong, as a percentage of the calculator's range (logarithmic scale).</span><span class="zh"><b>Fig. 2e.</b> 答錯時的誤差大小，以計算器範圍的百分比表示（對數刻度）。</span> <span class="en">Source: Goodell et al. 2025, CC BY-NC-ND 4.0.</span><span class="zh">來源：Goodell et al. 2025，CC BY-NC-ND 4.0。</span></figcaption></figure>
-<div class="box inf"><b class="h"><span class="en">My reading of Fig. 2e, not a claim of the paper</span><span class="zh">我對 Fig. 2e 的解讀，非論文主張</span></b><span class="en">The figure caption says tools reduce error severity. Read by eye, however, the median error of GPT + OpenMedCalc is about 80% of the range, against about 7% for GPT + RAG + CI. Errors became much rarer, but the few that remain are not necessarily small.</span><span class="zh">圖說寫工具能降低錯誤的嚴重程度。但目測圖上的數值，GPT + OpenMedCalc 的誤差中位數約為範圍的 80%，GPT + RAG + CI 則約 7%。錯誤變少很多，但剩下的少數錯誤不一定小。</span></div>
-<div class="box fact ans"><b class="h"><span class="en">Answer to RQ2, part 2: errors across all arms of the focused analysis</span><span class="zh">回答 RQ2（第二部分）：聚焦分析各組合計的錯誤</span></b><span class="en"><b>Interpretation</b> errors were the most common (26%), closely followed by assignment errors (24%).</span><span class="zh">最常見的是<b>解讀</b>錯誤（26%），其次是配分錯誤（24%）。</span></div>
-<div class="box fact ans"><b class="h"><span class="en">Answer to RQ3, part 2: which errors remain?</span><span class="zh">回答 RQ3（第二部分）：還剩什麼錯？</span></b><span class="en">With OpenMedCalc, only interpretation errors were found in the annotated sample: the tool calculates, but the LLM can still misread the patient.</span><span class="zh">使用 OpenMedCalc 後，標註樣本中只發現解讀錯誤：計算交給了工具，但 LLM 仍可能讀錯病例。</span></div>
-<div class="box ans" style="border-color:var(--ink)"><b class="h"><span class="en">Back to the main question</span><span class="zh">回到主問題</span></b><span class="en">LLMs on their own are not reliable enough for clinical calculation. Task-specific tools improve accuracy greatly, but even the best setup was still wrong in 4.8% of trials.</span><span class="zh">LLM 單獨做臨床計算並不可靠。專用工具能大幅提高準確率，但表現最好的組合仍有 4.8% 答錯。</span></div>
-</div>
-</section>
-
-<section class="band" id="reading">
-<div class="wrap">
-<h2>Reading map: what I read beyond the paper<span class="hz">參考資料：論文以外讀了哪些</span></h2>
-<p class="en">Each source is listed with the knowledge points it supports. Tick the ones you have actually read; the count updates and is remembered in this browser only.</p>
-<p class="zh">每筆資料都標出它支撐的知識點。勾選你實際讀過的項目；計數會即時更新，且只記錄在這個瀏覽器中。</p>
-<div class="cols" style="margin:10px 0 18px"><div><div class="out" id="rdCount"></div></div><div><div class="out" id="rdDone"></div></div></div>
-<h3>Textbooks<span class="hz">課本</span></h3><div id="rdT"></div>
-<h3>Primary sources added for the derivations<span class="hz">為推導補充的原始文獻</span></h3><div id="rdP"></div>
-<h3>Papers cited by the target paper that I read for context<span class="hz">原論文引用、作為背景閱讀的論文</span></h3><div id="rdC"></div>
-<style>.rd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}.rd input{width:20px;height:20px;margin-top:3px;accent-color:var(--red)}.rd .k{font-size:13.5px;color:var(--mute)}</style>
+<thead><tr><th>LLM</th><th><span class="en">Comparison</span><span class="zh">比較</span></th><th class="n"><span class="en">Gain (points)</span><span class="zh">進步（百分點）</span></th><th class="n"><span class="en">p value</span><span class="zh">p 值</span></th><th><span class="en">Significant?</span><span class="zh">是否顯著</span></th></tr></thead>
+<tbody><tr><td>LLaMa</td><td>Base → CI</td><td class="n">+6.9</td><td class="n">&lt; 0.001</td><td><span class="en">✓ significant</span><span class="zh">✓ 顯著</span></td></tr><tr><td>LLaMa</td><td>CI → RAG</td><td class="n">+22.0</td><td class="n">&lt; 0.001</td><td><span class="en">✓ significant</span><span class="zh">✓ 顯著</span></td></tr><tr><td>LLaMa</td><td>RAG → RAG + CI</td><td class="n">+13.2</td><td class="n">&lt; 0.001</td><td><span class="en">✓ significant</span><span class="zh">✓ 顯著</span></td></tr><tr><td>LLaMa</td><td>RAG + CI → OpenMedCalc</td><td class="n">+30.5</td><td class="n">&lt; 0.001</td><td><span class="en">✓ significant</span><span class="zh">✓ 顯著</span></td></tr><tr><td>GPT</td><td>Base → CI</td><td class="n">+9.9</td><td class="n">0.012</td><td><span class="en">✓ significant</span><span class="zh">✓ 顯著</span></td></tr><tr><td>GPT</td><td>CI → RAG</td><td class="n">+30.8</td><td class="n">&lt; 0.001</td><td><span class="en">✓ significant</span><span class="zh">✓ 顯著</span></td></tr><tr><td>GPT</td><td>RAG → RAG + CI</td><td class="n">+5.5</td><td class="n">0.043</td><td><b style="color:var(--red)"><span class="en">△ depends on the correction</span><span class="zh">△ 依校正方法而定</span></b></td></tr><tr><td>GPT</td><td>RAG + CI → OpenMedCalc</td><td class="n">+12.9</td><td class="n">&lt; 0.001</td><td><span class="en">✓ significant</span><span class="zh">✓ 顯著</span></td></tr></tbody></table></div>
+<p style="font-size:14px;color:var(--mute)"><span class="en">p &lt; 0.05 means the gain is unlikely to be chance. △: under a stricter test it is no longer significant (p = 0.17).</span><span class="zh">p &lt; 0.05 代表進步不太可能是巧合。△ 表示換用更嚴格的檢定標準後就不顯著（p = 0.17）。</span></p>
+<div class="box"><b class="h"><span class="en">What is a p value for, and how is it computed?</span><span class="zh">p 值在做什麼？怎麼算出來的？</span></b>
+<p><span class="en">It answers one question: could this gain just be luck? The smaller p is, the harder it is to explain by luck.</span><span class="zh">它回答一個問題：這個進步會不會只是運氣？p 越小，越不能用運氣解釋。</span></p>
+<ol class="steps"><li><span class="en">Assume the two arms are really equally good.</span><span class="zh">先假設兩組其實一樣好。</span></li><li><span class="en">Use a statistical model (GEE) to estimate the difference between the two arms and how much that estimate could wobble (standard error).</span><span class="zh">用統計模型（GEE）估計兩組的差距，以及這個估計值的誤差範圍（標準誤）。</span></li><li><span class="en">Divide: z = difference ÷ standard error. A larger z means the gap is large compared with the noise.</span><span class="zh">相除得到 z = 差距 ÷ 標準誤。z 越大，代表差距遠大於誤差。</span></li><li><span class="en">Convert z into p: the chance of seeing a gap at least this large if the two arms were really equal. Then adjust p for making 8 comparisons.</span><span class="zh">把 z 換算成 p：如果兩組真的一樣，碰巧出現這麼大差距的機率。最後因為比較了 8 次，再做校正。</span></li></ol>
+<p style="font-size:14px;color:var(--mute);margin-bottom:0"><span class="en">The p values on this page are taken from the paper; computing them needs the answer to every trial, so the page does not recompute them.</span><span class="zh">本頁的 p 值直接取自論文；計算需要每一次試驗的作答紀錄，網頁沒有重算。</span></p></div>
+<div class="box fact ans"><b class="h"><span class="en">Answer to RQ3: which tool helps most?</span><span class="zh">回答 RQ3：哪種工具改善最多？</span></b><span class="en">The <b>task-specific tools (OpenMedCalc)</b>. GPT rose from 36.1% to 95.2% and LLaMa from 11.4% to 84.0%. In both LLMs, OpenMedCalc was also significantly better than RAG + code interpreter.</span><span class="zh"><b>專用工具（OpenMedCalc）</b>。GPT 由 36.1% 升至 95.2%，LLaMa 由 11.4% 升至 84.0%。在兩個 LLM 上，OpenMedCalc 也都顯著優於 RAG + 程式直譯器。</span></div>
 </div>
 </section>
 
 <footer class="band" style="color:var(--mute);font-size:14.5px;padding-bottom:60px">
 <div class="wrap">
-<p class="en">Study guide for: Goodell AJ, Chu SN, Rouholiman D, Chu LF. Large language model agents can use tools to perform clinical calculations. <i>npj Digit. Med.</i> 8, 163 (2025). Article licensed <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>; its figures are reproduced here for a non-commercial class report. Tables 1–2 and Figs. 1 and 3–5 are shown whole; Fig. 2 and two paragraphs of the Results are shown as excerpts. The figures themselves were not altered; coloured marks, highlights and Chinese labels are layers we added on top. The interactive calculators are original. Data and code: <a href="https://github.com/stanfordaimlab/llm-as-clinical-calculator">stanfordaimlab/llm-as-clinical-calculator</a>, <a href="https://github.com/alexgoodell/open-med-calc">alexgoodell/open-med-calc</a>.</p>
-<p class="zh">本頁為以下論文的導讀：Goodell AJ, Chu SN, Rouholiman D, Chu LF. Large language model agents can use tools to perform clinical calculations. <i>npj Digit. Med.</i> 8, 163 (2025)。論文採 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> 授權；本頁為非商業的課堂報告引用論文圖片。Table 1–2 與 Fig. 1、3–5 為完整圖片，Fig. 2 與兩段 Results 原文為節錄。原圖本身未經更動；彩色標記、螢光筆與中文標籤是我們另外疊加的圖層。互動計算器為原創。資料與程式碼：<a href="https://github.com/stanfordaimlab/llm-as-clinical-calculator">stanfordaimlab/llm-as-clinical-calculator</a>、<a href="https://github.com/alexgoodell/open-med-calc">alexgoodell/open-med-calc</a>。</p>
+<p class="en">Study guide for: Goodell AJ, Chu SN, Rouholiman D, Chu LF. Large language model agents can use tools to perform clinical calculations. <i>npj Digit. Med.</i> 8, 163 (2025). Article licensed <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>; its figures are reproduced here for a non-commercial class report. Tables 1–2 and Figs. 1 and 3–4 are shown whole; Fig. 2 and two paragraphs of the Results are shown as excerpts. The figures themselves were not altered; coloured marks, highlights and Chinese labels are layers we added on top. The interactive calculators are original. Data and code: <a href="https://github.com/stanfordaimlab/llm-as-clinical-calculator">stanfordaimlab/llm-as-clinical-calculator</a>, <a href="https://github.com/alexgoodell/open-med-calc">alexgoodell/open-med-calc</a>.</p>
+<p class="zh">本頁為以下論文的導讀：Goodell AJ, Chu SN, Rouholiman D, Chu LF. Large language model agents can use tools to perform clinical calculations. <i>npj Digit. Med.</i> 8, 163 (2025)。論文採 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> 授權；本頁為非商業的課堂報告引用論文圖片。Table 1–2 與 Fig. 1、3–4 為完整圖片，Fig. 2 與兩段 Results 原文為節錄。原圖本身未經更動；彩色標記、螢光筆與中文標籤是我們另外疊加的圖層。互動計算器為原創。資料與程式碼：<a href="https://github.com/stanfordaimlab/llm-as-clinical-calculator">stanfordaimlab/llm-as-clinical-calculator</a>、<a href="https://github.com/alexgoodell/open-med-calc">alexgoodell/open-med-calc</a>。</p>
 <p><span class="en">Calculators on this page are teaching aids, not for clinical use.</span><span class="zh">本頁計算器僅供教學，不可用於臨床。</span></p>
 </div>
 </footer>
@@ -948,7 +923,7 @@ $('mSteps').innerHTML=[`Cr′ = ${f2(crP)} ${dia?(bug?tt('(min(Cr,4): dialysis i
 const pc=x=>(x*100).toFixed(1)+'%',sg=x=>String(+x.toPrecision(2));
 const drawLM=()=>{const ids=['a','b','c'],nm=['17','16','18'],z=ids.map(i=>+$('z'+i).value),ex=z.map(Math.exp),sum=ex[0]+ex[1]+ex[2],q=ex.map(v=>v/sum),top=q.indexOf(Math.max(...q)),tie=q.filter(v=>v===q[top]).length>1;
 ids.forEach((i,n)=>{$('z'+i+'v').textContent=z[n];$('e'+i).textContent=f1(ex[n]);$('q'+i).innerHTML=`<span class="pbar" style="width:${q[n]*110}px"></span><b>${pc(q[n])}</b>`});
-$('smOut').innerHTML=`<b>③ ${tt('Total','總和')}</b>: ${ex.map(f1).join(' + ')} = ${f1(sum)}<br><b>④ 17</b>: ${f1(ex[0])} ÷ ${f1(sum)} = <b>${pc(q[0])}</b><br>${tie?tt('Two candidates tie, so the model could write either.','有候選的機率相同，模型可能寫出其中任何一個。'):`${tt('The most probable token is','機率最高的是')} <b>${nm[top]}</b>${top?`<b style="color:var(--red)"> ✗ ${tt('wrong answer, yet the model is not aware of it','答案錯了，但過程中沒有任何步驟會檢查')}</b>`:' ✓'}`}`;
+$('smOut').innerHTML=`<b>① ${tt('Take the scores','取出分數')}</b><br>${nm.map((t,i)=>`z(${t}) = ${z[i]}`).join(tt(', ','、'))}<br><br><b>② ${tt('Raise e (about 2.718) to each score','以 e（約 2.718）為底，分數當次方')}</b><br>${nm.map((t,i)=>`${t}: e<sup>${z[i]}</sup> = ${f1(ex[i])}`).join('<br>')}<br><br><b>③ ${tt('Denominator: add all candidates','分母：把所有候選加起來')}</b><br>e<sup>${z[0]}</sup> + e<sup>${z[1]}</sup> + e<sup>${z[2]}</sup> = ${ex.map(f1).join(' + ')} = <b>${f1(sum)}</b><br><br><b>④ ${tt('Divide each one by the same denominator','每個候選都除以同一個分母')}</b><br>${nm.map((t,i)=>`P(${t}) = ${f1(ex[i])} ÷ ${f1(sum)} = <b>${pc(q[i])}</b>`).join('<br>')}<br><br><b>⑤ ${tt('Check','檢查')}</b><br>${q.map(pc).join(' + ')} ≈ 100%${tt(' (rounding may cause a 0.1% difference)','（四捨五入可能差 0.1%）')}<br><br>${tie?tt('Two candidates tie, so the model could write either.','有候選的機率相同，模型可能寫出其中任何一個。'):`${tt('The most probable token is','機率最高的是')} <b>${nm[top]}</b>${top?`<b style="color:var(--red)"> ✗ ${tt('wrong answer, yet the model is not aware of it','答案錯了，但過程中沒有任何步驟會檢查')}</b>`:' ✓'}`}`;
 let m=1;for(let t=1;t<6;t++){const v=t<5?+$('p'+t).value/100:q[0];m*=v;if(t<5)$('p'+t+'v').textContent=Math.round(v*100)+'%';$('m'+t).textContent=t>1?`${sg(m/v)} × ${sg(v)} = ${sg(m)}`:sg(m)}
 $('p5v').textContent=$('p5w').textContent=pc(q[0]);
 $('chOut').innerHTML=`P(9 + 8 = 17) ≈ <span class="big">${sg(m*100)}%</span><br>${tt('Such a small number is normal: it is the chance of writing this exact sentence from nothing. Longer sentences give smaller numbers.','數字很小是正常的：這是從零開始、剛好寫出這整句的機率，句子越長就越小。')}`;
@@ -1000,8 +975,8 @@ $('errChain').addEventListener('click',ev=>{const b=ev.target.closest('button');
 const drawExp=()=>{$('expBars').innerHTML=bars([[tt('Assignment','Assignment 配分'),31,'var(--red)','31 (38%)'],[tt('Incorrect criteria','Incorrect criteria 條件'),13,'','13 (16%)'],[tt('Calculation','Calculation 計算'),13,'','13 (16%)'],[tt('Incorrect formula','Incorrect formula 公式'),12,'','12 (15%)'],[tt('Interpretation','Interpretation 解讀'),11,'','11 (14%)']],31)};
 
 /* agent stepper */
-const ag=[[['System','系統'],['Tools available: code_interpreter. Must call ≥ 1 tool, then answer with the response tool.','可用工具：code_interpreter。必須至少呼叫 1 次工具，再用回應工具作答。']],[['User','使用者'],['Vignette: "… Please determine his SOFA score."','病例：「…請計算他的 SOFA 分數。」']],[['LLM → action','LLM → 動作'],['Scratchpad: compute P/F, look up thresholds. Calls code_interpreter with Python.','草稿：計算 P/F、查門檻值。用 Python 呼叫 code_interpreter。']],[['Tool → observation','工具 → 觀察'],["NameError: name 'fio2' is not defined","NameError: name 'fio2' is not defined"]],[['LLM → action','LLM → 動作'],['Self-correction: defines fio2 = 0.70 and re-runs.','自我修正：定義 fio2 = 0.70 後重新執行。']],[['Tool → observation','工具 → 觀察'],['pf = 102.86; subscores = [3,1,4,1,3,4]; total = 16','pf = 102.86; subscores = [3,1,4,1,3,4]; total = 16']],[['LLM → final','LLM → 最終答案'],['response_tool({"answer": 16})  ✓ valid format, scored against ground truth','response_tool({"answer": 16})  ✓ 格式正確，與正確答案比對計分']]];
-let as=0;const drawAg=()=>{$('agLog').innerHTML=ag.slice(0,as+1).map(r=>`<div style="display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:10px;padding:8px 12px;border-radius:8px;background:${r[0][0].includes('Tool')?'var(--sunken)':'transparent'};border:1px solid var(--line)"><b style="font-size:14px;color:${r[1][0].includes('Error')?'var(--red)':'var(--cyan)'}">${esc(L2(r[0]))}</b><span style="font-size:15px">${esc(L2(r[1]))}</span></div>`).join('');$('agNext').disabled=as>=ag.length-1};
+const ag=[[["System", "系統"], ["Tools available: code_interpreter. Must call at least 1 tool, then submit the answer with the response tool.", "可用工具是 code_interpreter，至少要呼叫一次工具，最後用回應工具交出答案。"], ["This arm's system prompt", "該組的 system prompt"]], [["User", "使用者"], ["Vignette: \"… intubated, PaO₂ 72, GCS 6 … Please determine his SOFA score.\"", "病例：「…已插管、PaO₂ 72、GCS 6…請計算他的 SOFA 分數。」"], ["Input", "輸入"]], [["LLM → action", "LLM → 動作"], ["Writes a plan in the scratchpad: compute the P/F ratio, then look up each threshold; then writes Python and sends it to code_interpreter to run.", "在 scratchpad 寫下計畫：先算 P/F 比值，再查各項門檻；接著寫 Python 程式交給 code_interpreter 執行。"], ["The model decides the next step", "模型決定下一步"]], [["Tool → observation", "工具 → 觀察"], ["NameError: name 'fio2' is not defined", "NameError: name 'fio2' is not defined"], ["The code failed: variable fio2 (inspired oxygen fraction) was never defined", "程式出錯：沒有定義變數 fio2（吸入氧氣濃度）"]], [["LLM → action", "LLM → 動作"], ["Self-correction: adds fio2 = 0.70 and re-runs.", "自我修正：補上 fio2 = 0.70 後重新執行。"], ["The model read the error message and fixed it", "模型讀了錯誤訊息，自己修好"]], [["Tool → observation", "工具 → 觀察"], ["pf = 102.86; subscores = [3,1,4,1,3,4]; total = 16", "pf = 102.86; subscores = [3,1,4,1,3,4]; total = 16"], ["The code ran: P/F = 72 ÷ 0.70; the six organ subscores sum to 16", "程式成功執行：P/F = 72 ÷ 0.70；六個器官子分數加總為 16"]], [["LLM → final", "LLM → 最終答案"], ["response_tool({\"answer\": 16})", "response_tool({\"answer\": 16})"], ["Valid format; passed on to be compared with the ground truth", "格式正確，交給系統與正確答案比對"]]];
+let as=0;const drawAg=()=>{$('agLog').innerHTML=ag.slice(0,as+1).map(r=>`<div style="display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:10px;padding:8px 12px;border-radius:8px;background:${r[0][0].includes('Tool')?'var(--sunken)':'transparent'};border:1px solid var(--line)"><b style="font-size:14px;color:${r[1][0].includes('Error')?'var(--red)':'var(--cyan)'}">${esc(L2(r[0]))}</b><span style="font-size:15px">${esc(L2(r[1]))}${r[2]?`<small style="display:block;font-size:13px;color:var(--mute);margin-top:2px">${esc(L2(r[2]))}</small>`:''}</span></div>`).join('');$('agNext').disabled=as>=ag.length-1};
 $('agNext').addEventListener('click',()=>{as=Math.min(as+1,ag.length-1);drawAg()});$('agReset').addEventListener('click',()=>{as=0;drawAg()});
 
 /* RAG */
@@ -1009,7 +984,8 @@ const docs=[[['CHA₂DS₂-VASc page','CHA₂DS₂-VASc 說明頁'],[.9,0,.05,.3
 const qs=[[['"…atrial fibrillation, prior TIA, what is his CHA₂DS₂-VASc?"','「…心房顫動、曾有 TIA，他的 CHA₂DS₂-VASc 是多少？」'],[.85,0,.1,.2]],[['"…on dialysis, bilirubin 1, INR 1: MELD-Na?"','「…洗腎中、膽紅素 1、INR 1：MELD-Na？」'],[.05,.9,.3,0]],[['"…intubated, PaO₂ 72, GCS 6: SOFA score?"','「…已插管、PaO₂ 72、GCS 6：SOFA 分數？」'],[.25,.3,.9,0]],[['"…AF on warfarin, labile INR, bleeding risk?"','「…心房顫動服用 warfarin、INR 不穩定，出血風險？」'],[.55,.25,0,.8]]];
 const cos=(a,b)=>{const d=a.reduce((s,v,i)=>s+v*b[i],0),n=v=>Math.sqrt(v.reduce((s,x)=>s+x*x,0));return d/(n(a)*n(b))};
 const drawRag=()=>{keepSel('ragQ',qs.map((q,i)=>`<option value="${i}">${esc(L2(q[0]))}</option>`).join(''),'0');const q=qs[+$('ragQ').value][1],c=docs.map(d=>cos(q,d[1])),best=c.indexOf(Math.max(...c));
-$('ragOut').innerHTML=`<p style="font-size:14px;color:var(--mute);margin:0 0 6px">q = [${q.join(', ')}]</p>`+bars(docs.map((d,i)=>[L2(d[0]),Math.max(c[i],0),i==best?'var(--red)':'',f2(c[i])]),1)+`<p style="font-size:15px">${tt('Retrieved','檢索結果')}: <b>${esc(L2(docs[best][0]))}</b> (cos θ = ${f2(c[best])})${tt(', pasted in full into the prompt.','，整份貼進提示中。')}</p>`};
+$('ragOut').innerHTML=`<p style="font-size:14px;color:var(--mute);margin:0 0 6px">q = [${q.join(', ')}]</p>`+bars(docs.map((d,i)=>[L2(d[0]),Math.max(c[i],0),i==best?'var(--red)':'',f2(c[i])]),1)+`<p style="font-size:15px">${tt('Retrieved','檢索結果')}: <b>${esc(L2(docs[best][0]))}</b> (cos θ = ${f2(c[best])})${tt(', pasted in full into the prompt.','，整份貼進提示中。')}</p>`+ragCalc(q,docs[best])};
+const ragCalc=(q,doc)=>{const d=doc[1],r=x=>+x.toFixed(3),dot=q.reduce((s,v,i)=>s+v*d[i],0),nq=Math.sqrt(q.reduce((s,x)=>s+x*x,0)),nd=Math.sqrt(d.reduce((s,x)=>s+x*x,0));const row=(k,v)=>`<div style="display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;padding:4px 0;border-top:1px solid var(--line)"><b style="font-size:14px;color:var(--mute)">${k}</b><code style="background:none;padding:0;font-size:14px">${v}</code></div>`;return `<div style="margin-top:12px;padding:10px 14px;background:var(--sunken);border-radius:8px"><b style="font-size:15px">${tt('Worked calculation','計算示範')}: q · ${esc(L2(doc[0]))}</b>`+row('d',`[${d.join(', ')}]`)+row(tt('1. Dot product','1. 內積 q·d'),`${q.map((v,i)=>[v,d[i]]).filter(([a,b])=>a&&b).map(([a,b])=>a+'×'+b).join(' + ')} = ${r(dot)}`)+row(tt('2. Length of q','2. q 的長度'),`√(${q.filter(v=>v).map(v=>v+'²').join(' + ')}) = ${r(nq)}`)+row(tt('3. Length of d','3. d 的長度'),`√(${d.filter(v=>v).map(v=>v+'²').join(' + ')}) = ${r(nd)}`)+row(tt('4. cos θ','4. cos θ'),`${r(dot)} ÷ (${r(nq)} × ${r(nd)}) = ${f2(dot/(nq*nd))}`)+`</div>`};
 $('ragQ').addEventListener('change',drawRag);
 
 /* Table 3 */
@@ -1023,21 +999,7 @@ $('cmpOut').innerHTML=`<div class="cols"><div><div class="out">${f2(or)}</div><s
 <div><div class="out">${(100*(pa-pb)).toFixed(1)}</div><small>${tt('difference in percentage points','百分點差')}</small></div><div><div class="out">${f2((1-pb)/(1-pa))}×</div><small>${tt('error-rate ratio B ÷ A (fold reduction)','錯誤率比 B ÷ A（下降倍數）')}</small></div><div><div class="out">${f2(pa/pb)}</div><small>${tt('accuracy ratio A ÷ B (for contrast)','準確率比 A ÷ B（對照用）')}</small></div></div>`};
 ['cmpA','cmpB'].forEach(id=>$(id).addEventListener('change',drawCmp));
 
-/* focused error bars */
-const drawFoc=()=>{$('focBars').innerHTML=`<p style="font-size:15px;margin:14px 0 4px"><b>${tt('Estimated error classes, all arms (n = 4,561)','估計的錯誤類型，全部組別（n = 4,561）')}</b></p>`+bars([[tt('Interpretation','Interpretation 解讀'),1200,'var(--red)','1,200 (26%)'],[tt('Assignment','Assignment 配分'),1122,'','1,122 (24%)'],[tt('Incorrect formula','Incorrect formula 公式'),992,'','992 (21%)']],1200)+`<p style="font-size:14px;color:var(--mute)">${tt('Three most common classes; percentages as printed in the paper. Recomputed, the last two are 24.6% and 21.7%.','最常見的三類；百分比依論文所列。重新計算時，後兩者為 24.6% 與 21.7%。')}</p>`+
-`<p style="font-size:15px;margin:14px 0 4px"><b>${tt('Share of assignment errors','Assignment error 所占比例')}</b></p>`+bars([[tt('Base & CI arms','Base 與 CI 組'),29.4,'','846 / 2,882 = 29%'],[tt('RAG & OMC arms','RAG 與 OMC 組'),16.4,'var(--cyan)','276 / 1,679 = 16%']],35)};
-
-
-/* reading map */
-const RD={rdT:[['Jurafsky, D. & Martin, J. H. Speech and Language Processing, 3rd ed. draft (Stanford, online)','Language models, Transformers, IR & RAG','語言模型、Transformer、資訊檢索與 RAG','KP 2, 13'],['Goodfellow, I., Bengio, Y. & Courville, A. Deep Learning (MIT Press, 2016)','Softmax output units','Softmax 輸出單元','KP 2'],['Manning, C. D., Raghavan, P. & Schütze, H. Introduction to Information Retrieval (Cambridge UP, 2008), ch. 6','Vector space model, cosine similarity','向量空間模型、餘弦相似度','KP 13'],['Agresti, A. Categorical Data Analysis, 3rd ed. (Wiley, 2013)','Binomial inference, odds ratios, logistic regression, marginal models & GEE','二項推論、勝算比、logistic 迴歸、邊際模型與 GEE','KP 17, 19'],['Hosmer, D. W., Lemeshow, S. & Sturdivant, R. X. Applied Logistic Regression, 3rd ed. (Wiley, 2013)','Interpreting coefficients as odds ratios','把係數解讀為勝算比','KP 17']],
-rdP:[['Lip, G. Y. H. et al. Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation. Chest 137, 263–272 (2010)','CHA₂DS₂-VASc','CHA₂DS₂-VASc','KP 5'],['Kamath, P. S. et al. A model to predict survival in patients with end-stage liver disease. Hepatology 33, 464–470 (2001)','MELD','MELD','KP 6'],['Kim, W. R. et al. Hyponatremia and mortality among patients on the liver-transplant waiting list. NEJM 359, 1018–1026 (2008)','MELD-Na sodium term','MELD-Na 的鈉修正項','KP 6'],['Vaswani, A. et al. Attention is all you need. NeurIPS (2017)','Transformer','Transformer','KP 2'],['Wei, J. et al. Chain-of-thought prompting elicits reasoning in large language models. NeurIPS (2022)','CoT','CoT','KP 3'],['Lewis, P. et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. NeurIPS (2020)','RAG','RAG','KP 3, 13']],
-rdC:[['[8] Yao, S. et al. ReAct: synergizing reasoning and acting in language models. ICLR (2023)','Agent loop','Agent 迴圈','KP 3, 12'],['[24] Schick, T. et al. Toolformer. NeurIPS 36 (2023)','Tool-using LMs','會使用工具的語言模型','KP 3'],['[6] Patel, D. et al. Evaluating prompt engineering on GPT-3.5 in USMLE-style medical calculations. Sci. Rep. 14, 17341 (2024)','CoT gives no gain on calculations','CoT 對計算沒有幫助','KP 3'],['[25] Goodell, A. J. et al. medRxiv preprint (2023)','Earlier version of this study','本研究的早期版本','KP 1']]};
-let read={};try{read=JSON.parse(localStorage.getItem('omc-read')||'{}')}catch(e){}
-const drawRd=()=>{let n=0,d=0;for(const g in RD){$(g).innerHTML=RD[g].map((r,i)=>{const id=g+(g==='rdP'?i+6:i);/* +6: keeps saved ticks aligned after 6 entries were removed */n++;if(read[id])d++;return`<label class="rd"><input type="checkbox" data-id="${id}" ${read[id]?'checked':''}><span>${esc(r[0])}<br><span class="k">${esc(tt(r[1],r[2]))} · ${tt('supports','對應')} ${esc(r[3])}</span></span></label>`}).join('')}
-$('rdCount').innerHTML=`${n} <small>${tt(`sources: ${RD.rdT.length} textbooks, ${RD.rdP.length+RD.rdC.length} papers`,`筆資料：${RD.rdT.length} 本課本、${RD.rdP.length+RD.rdC.length} 篇論文`)}</small>`;$('rdDone').innerHTML=`${d} <small>${tt('ticked as read','已勾選為讀過')}</small>`};
-document.getElementById('reading').addEventListener('change',e=>{const id=e.target.dataset?.id;if(!id)return;read[id]=e.target.checked;try{localStorage.setItem('omc-read',JSON.stringify(read))}catch(x){}drawRd()});
-
-const redraw=()=>{drawK4();drawLM();drawWho();meld();drawErr();drawExp();drawAg();drawRag();drawT3();drawCmp();drawFoc();drawRd()};
+const redraw=()=>{drawK4();drawLM();drawWho();meld();drawErr();drawExp();drawAg();drawRag();drawT3();drawCmp()};
 redraw();
 
 /* enlarge paper figures: click to open, click or Esc to close */
